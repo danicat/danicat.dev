@@ -66,7 +66,7 @@ To test this in practice, I migrated three of my Antigravity UI Extensions to na
 
 ![Speedgrapher running as a native MCP App beside Antigravity chat while editing this article](speedgrapher-mcp-app.png "Speedgrapher running as a native MCP App in the Antigravity side pane, editing and reviewing this article right beside chat")
 
-Working on all three side by side made it clear that a shared protocol alone does not give you a cohesive user experience. Each plugin had grown its own layout, popups, icon style, and way of sending messages back to chat. To fix that, I defined a shared design language for my plugins (the "Cat-Verse") and saved it as a personal skill: `/cat-verse-design`. Now any new plugin I build can load that skill and feel part of the same family from day one.
+Working on all three side by side made it clear that a shared protocol alone does not give you a cohesive user experience. Each plugin had grown its own layout, popups, icon style, and way of sending messages back to chat. To fix that, I defined a shared design language for my plugins (the "Cat-Verse") and saved it as a personal skill: [`/cat-verse-design`](https://skills.danicat.dev/design/cat-verse-design/). Now any new plugin I build can load that skill and feel part of the same family from day one.
 
 Building real apps on SEP-1865 also exposed a few rough edges. Go's official MCP SDK still lacks the typed UI helpers that TypeScript ships, and Antigravity currently renders programmatic chat messages as plain text rather than showing inline image thumbnails.
 
