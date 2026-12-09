@@ -1,5 +1,5 @@
 ---
-title: "MCPの死と再生：MCP AppsとSkills over MCP"
+title: "MCPの死と再生"
 date: 2026-12-04
 draft: false
 categories:
@@ -12,8 +12,8 @@ tags:
   - mcp
 heroStyle: big
 slug: "the-death-and-rebirth-of-mcp"
-description: "Model Context ProtocolがAgent Skillsと並び、エンタープライズ向けドキュメントサーバー、ポータブルなMCP Apps、Skills over MCPへと進化する姿を解説します。"
-summary: "誰もがAgent SkillsをMCPの終わりと語りました。しかし本当の物語は、MCP AppsとSkills over MCPを軸にMCPとSkillsが共に成長する姿にあります。"
+description: "MCPは終わったのか？いいえ。MCP Apps (SEP-1865) とSkills over MCP (SEP-2640) が、Agent Skillsと並びModel Context Protocolに第2の人生をもたらす仕組みを解説します。"
+summary: "MCPは終わったのか？いいえ。MCP Apps (SEP-1865) とSkills over MCP (SEP-2640) が、Agent Skillsと並びModel Context Protocolに第2の人生をもたらす仕組みを解説します。"
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Model Context Protocol (SEP-1865 & SEP-2640)"
@@ -50,7 +50,7 @@ MCPは、異なるモデルやエージェント間でツールやリソース�
 
 ドキュメントサーバーは、新しい拡張がなくてもMCP単体に確かな価値があることを証明しています。そんな生き残りを本格的な「再生」へと変えるのが、仕様への2つの新しい拡張、[MCP Apps](https://github.com/modelcontextprotocol/ext-apps) と [Skills over MCP](https://github.com/modelcontextprotocol/ext-skills) です。
 
-## MCP Appsで実現するポータブルなアプリケーション
+## MCP Appsで実現するポータブルなアプリケーション (SEP-1865)
 
 Specification Enhancement Proposal SEP-1865 で導入されたMCP Appは、独自のユーザーインターフェースを同梱したMCPツールです。サーバーは通常のツールに加えて、HTMLドキュメントを `ui://` リソースとして公開します。ツールが実行されると、ホストはそのリソースを取得してサンドボックス化されたiframe内（チャット内のインライン、サイドパネル、またはフルページ）に描画します。双方向のJSON-RPCブリッジにより、UIからMCPサーバーを呼び出したり、次のプロンプトに受動的なコンテキストを添付したり、会話へ直接メッセージを送ったりできます。
 
@@ -72,7 +72,7 @@ SEP-1865で実用アプリを作ってみると、まだ荒削りな部分も見
 
 自分でMCP Appを作ってみたい場合も、Antigravityには面倒な配線作業を肩代わりしてくれる組み込みスキルが用意されています。`ui://` リソース、ツールメタデータ、コンテンツセキュリティポリシー、JSON-RPCブリッジの配線には `/mcp-app-development`、プラグインとしてのパッケージングには `/plugin` を使えます。さらにChromeの [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) プラグイン（`/modern-web-guidance`）を組み合わせれば、最新のHTML・CSSパターンも押さえられます。
 
-## Skills over MCPによるスキル配信
+## Skills over MCPによるスキル配信 (SEP-2640)
 
 復活を支えるもう半分が [SEP-2640](https://github.com/modelcontextprotocol/ext-skills) です。Anthropicは最近、ClaudeおよびClaude Code向けにSkills over MCPのパブリックベータを公開し、クライアント側として初の本格的な展開に踏み出しました。執筆時点でAntigravityはまだ対応していないため、クライアント横断での普及はこれからです。
 
