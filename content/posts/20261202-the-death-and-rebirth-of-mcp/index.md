@@ -12,8 +12,8 @@ tags:
   - mcp
 heroStyle: big
 slug: "the-death-and-rebirth-of-mcp"
-description: "How the Model Context Protocol is evolving alongside Agent Skills with enterprise documentation servers, portable MCP Apps, and Skills over MCP."
-summary: "Everyone framed Agent Skills as the end of MCP. Turns out the real story is MCP and Skills growing together, led by MCP Apps and Skills over MCP."
+description: "Is MCP dead? No. See how MCP Apps (SEP-1865) and Skills over MCP (SEP-2640) give the Model Context Protocol a second life alongside Agent Skills."
+summary: "Is MCP dead? No. See how MCP Apps (SEP-1865) and Skills over MCP (SEP-2640) give the Model Context Protocol a second life alongside Agent Skills."
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Model Context Protocol (SEP-1865 & SEP-2640)"
@@ -50,7 +50,7 @@ The most successful MCP that follows this playbook is Google's [Developer Knowle
 
 Documentation servers prove MCP still has real value on its own, even without any new extensions. What turns survival into a full rebirth are two new additions to the spec: [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) and [Skills over MCP](https://github.com/modelcontextprotocol/ext-skills).
 
-## Portable applications with MCP Apps
+## Portable applications with MCP Apps (SEP-1865)
 
 An MCP App, introduced in Specification Enhancement Proposal SEP-1865, is an MCP tool that ships its own user interface. Alongside its regular tools, the server exposes an HTML document as a `ui://` resource. When the tool runs, the host fetches that resource and renders it inside a sandboxed iframe, either inline in chat, in the side pane, or full-page. A bidirectional JSON-RPC bridge lets the interface call back into the MCP server, attach passive context to your next prompt, or send a message straight into the conversation.
 
@@ -72,7 +72,7 @@ Building real apps on SEP-1865 also exposed a few rough edges. Go's official MCP
 
 If you want to build your own MCP App, Antigravity ships with built-in skills that handle most of that wiring for you. Invoke `/mcp-app-development` for the `ui://` resource, tool metadata, content security policy, and JSON-RPC bridge, and `/plugin` to bundle the server cleanly. You can also pair them with Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) plugin (`/modern-web-guidance`) for current HTML and CSS patterns.
 
-## Delivering Skills over MCP
+## Delivering Skills over MCP (SEP-2640)
 
 The second half of the revival comes from [SEP-2640](https://github.com/modelcontextprotocol/ext-skills). Anthropic recently launched Skills over MCP in public beta for Claude and Claude Code, giving the extension its first major client rollout. At the time of writing, Antigravity does not support it yet, so cross-client adoption is still early.
 
