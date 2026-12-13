@@ -22,7 +22,7 @@ dependencies:
   - "Go 1.24+"
   - "Gemini CLI / Antigravity CLI"
   - "MCP Go SDK"
-status: "deprecated"
+status: "obsolete"
 superseded_by:
   - "/posts/20260521-the-hitchhikers-guide-to-antigravity-2-0"
   - "/posts/20260817-gemini-for-go-developers-part-2-coding-with-gemini"

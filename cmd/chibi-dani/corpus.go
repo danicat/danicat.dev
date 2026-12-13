@@ -22,6 +22,7 @@ const (
 	defaultCorpusFetchTimeout    = 20 * time.Second
 	maxCorpusFileBytes           = 16 << 20
 	skillsCorpusCacheKey         = "__skills_llms__"
+	webringCorpusCacheKey        = "__webring_json__"
 )
 
 var (
@@ -36,11 +37,13 @@ var (
 
 // Corpus holds an immutable snapshot of published danicat.dev content and its prompt index.
 type Corpus struct {
-	Files        map[string]string
-	PromptIndex  string
-	PostCount    int
-	SectionCount int
-	LoadedAt     time.Time
+	Files            map[string]string
+	PromptIndex      string
+	Webring          *WebringIndex
+	PostCount        int
+	SectionCount     int
+	WebringPostCount int
+	LoadedAt         time.Time
 }
 
 // Lookup resolves a canonical URL, markdown URL, or relative path against the corpus snapshot.
@@ -115,10 +118,18 @@ func WithSkillsLLMSURL(rawURL string) CorpusOption {
 	}
 }
 
+// WithWebringURL configures the DevRel webring JSON URL to ingest alongside danicat.dev.
+func WithWebringURL(rawURL string) CorpusOption {
+	return func(s *CorpusStore) {
+		s.webringURL = strings.TrimSpace(rawURL)
+	}
+}
+
 // CorpusStore maintains a concurrency-safe, ETag-cached in-memory Corpus loaded from danicat.dev.
 type CorpusStore struct {
 	baseURL           string
 	skillsLLMSURL     string
+	webringURL        string
 	client            *http.Client
 	refreshInterval   time.Duration
 	retryBackoff      time.Duration
@@ -162,6 +173,13 @@ func NewRemoteCorpusStore(ctx context.Context, baseURL string, opts ...CorpusOpt
 			return nil, fmt.Errorf("invalid skills llms URL %q", s.skillsLLMSURL)
 		}
 		allowedOrigins[strings.ToLower(skillsParsed.Host)] = strings.ToLower(skillsParsed.Scheme)
+	}
+	if s.webringURL != "" {
+		webringParsed, err := url.Parse(s.webringURL)
+		if err != nil || (webringParsed.Scheme != "http" && webringParsed.Scheme != "https") || webringParsed.Host == "" {
+			return nil, fmt.Errorf("invalid webring URL %q", s.webringURL)
+		}
+		allowedOrigins[strings.ToLower(webringParsed.Host)] = strings.ToLower(webringParsed.Scheme)
 	}
 	clientCopy := *s.client
 	clientCopy.CheckRedirect = allowedOriginsCheckRedirect(allowedOrigins)
@@ -229,10 +247,10 @@ func (s *CorpusStore) RefreshIfStale(ctx context.Context) {
 	s.nextCheckUnixNano.Store(s.now().Add(s.refreshInterval).UnixNano())
 	snap := s.current.Load()
 	if !changed {
-		slog.Info("corpus_refresh_unchanged", "posts", snap.PostCount, "sections", snap.SectionCount)
+		slog.Info("corpus_refresh_unchanged", "posts", snap.PostCount, "sections", snap.SectionCount, "webring_posts", snap.WebringPostCount)
 		return
 	}
-	slog.Info("corpus_refreshed", "posts", snap.PostCount, "sections", snap.SectionCount)
+	slog.Info("corpus_refreshed", "posts", snap.PostCount, "sections", snap.SectionCount, "webring_posts", snap.WebringPostCount)
 }
 
 // refresh fetches all corpus paths concurrently. Caller must hold s.mu (or be in construction).
@@ -241,12 +259,15 @@ func (s *CorpusStore) refresh(ctx context.Context) (bool, error) {
 		key string
 		url string
 	}
-	targets := make([]target, 0, len(corpusPaths)+1)
+	targets := make([]target, 0, len(corpusPaths)+2)
 	for _, path := range corpusPaths {
 		targets = append(targets, target{key: path, url: s.baseURL + path})
 	}
 	if s.skillsLLMSURL != "" {
 		targets = append(targets, target{key: skillsCorpusCacheKey, url: s.skillsLLMSURL})
+	}
+	if s.webringURL != "" {
+		targets = append(targets, target{key: webringCorpusCacheKey, url: s.webringURL})
 	}
 
 	results := make([]fetchResult, len(targets))
@@ -361,12 +382,23 @@ func (s *CorpusStore) buildCorpus(resources map[string]cachedResource) (*Corpus,
 		files["skills"] = skillsLLMS
 	}
 
+	var webring *WebringIndex
+	if s.webringURL != "" {
+		parsedWebring, err := parseWebringJSON(resources[webringCorpusCacheKey].body)
+		if err != nil {
+			return nil, fmt.Errorf("parse webring %s: %w", s.webringURL, err)
+		}
+		webring = parsedWebring
+	}
+
 	return &Corpus{
-		Files:        files,
-		PromptIndex:  formatPromptIndexFromLLMS(llmsTxt, skillsLLMS),
-		PostCount:    postCount,
-		SectionCount: len(files),
-		LoadedAt:     s.now(),
+		Files:            files,
+		PromptIndex:      formatPromptIndexFromLLMS(llmsTxt, skillsLLMS),
+		Webring:          webring,
+		PostCount:        postCount,
+		SectionCount:     len(files),
+		WebringPostCount: webring.PostCount(),
+		LoadedAt:         s.now(),
 	}, nil
 }
 

@@ -29,7 +29,7 @@
 {{- $newTab := and $forceNewTab $isExternal -}}
 
 <a href="{{ $href }}" {{ with .Title }}title="{{ . }}"{{ end }}
-  {{- if $newTab }} target="_blank" rel="noopener"{{ end }}>
+  {{- if $newTab }} target="_blank" rel="noopener" referrerpolicy="unsafe-url"{{ end }}>
   {{- .Text | safeHTML -}}
 </a>
 {{- /* Trim EOF */ -}}

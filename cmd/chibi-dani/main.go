@@ -55,6 +55,8 @@ func run() error {
 	port := cmp.Or(strings.TrimSpace(os.Getenv("PORT")), "8080")
 	corpusBaseURL := cmp.Or(strings.TrimSpace(os.Getenv("CORPUS_BASE_URL")), defaultCorpusBaseURL)
 	skillsLLMSURL := cmp.Or(strings.TrimSpace(os.Getenv("SKILLS_LLMS_URL")), defaultSkillsLLMSURL)
+	defaultWebringURL := strings.TrimRight(corpusBaseURL, "/") + "/webring.json"
+	webringURL := cmp.Or(strings.TrimSpace(os.Getenv("WEBRING_URL")), defaultWebringURL)
 	refreshInterval := defaultCorpusRefreshInterval
 	if rawRefresh := strings.TrimSpace(os.Getenv("CORPUS_REFRESH_INTERVAL")); rawRefresh != "" {
 		parsed, err := time.ParseDuration(rawRefresh)
@@ -69,7 +71,11 @@ func run() error {
 		ProjectID: projectID,
 	})
 
-	corpusStore, err := NewRemoteCorpusStore(ctx, corpusBaseURL, WithRefreshInterval(refreshInterval), WithSkillsLLMSURL(skillsLLMSURL))
+	corpusStore, err := NewRemoteCorpusStore(ctx, corpusBaseURL,
+		WithRefreshInterval(refreshInterval),
+		WithSkillsLLMSURL(skillsLLMSURL),
+		WithWebringURL(webringURL),
+	)
 	if err != nil {
 		return fmt.Errorf("load corpus: %w", err)
 	}
@@ -117,6 +123,7 @@ func run() error {
 			return text, nil
 		},
 	)
+	searchWebring := defineSearchWebringTool(g, corpusStore.Snapshot)
 
 	sessions := newBoundedSessionStore[any](defaultMaxSessions, defaultSessionTTL)
 	chibi := genkitx.DefineAgent(g, "chibi-dani",
@@ -128,7 +135,7 @@ func run() error {
 				return strings.TrimSpace(baseSystemPrompt) + "\n" + c.PromptIndex, nil
 			}),
 			ai.WithMaxTurns(5),
-			ai.WithTools(readCorpus),
+			ai.WithTools(readCorpus, searchWebring),
 			ai.WithUse(
 				NewTelemetryMiddleware(fsClient, firestoreCollection),
 				decisionsMW,
@@ -156,10 +163,25 @@ func run() error {
 		"refresh_interval", refreshInterval.String(),
 		"posts", snap.PostCount,
 		"sections", snap.SectionCount,
+		"webring_posts", snap.WebringPostCount,
 		"port", port,
 		"allow_localhost", allowLocalhost,
 	)
 
 	mux := newHTTPMux(chibi.Name(), sessions, genkit.Handler(chibi), allowLocalhost)
 	return server.Start(ctx, ":"+port, mux)
+}
+
+func defineSearchWebringTool(g *genkit.Genkit, getSnapshot func() *Corpus) ai.Tool {
+	return genkit.DefineTool(g, "search_webring",
+		"Search posts from the DevRel webring blogs (glaforge.dev, atamel.dev, wietsevenema.eu, tomgreenaway.com) by topic, tag, or author.",
+		func(_ *ai.ToolContext, in searchWebringInput) (string, error) {
+			snap := getSnapshot()
+			if snap == nil || snap.Webring == nil {
+				return "DevRel webring index is not loaded.", nil
+			}
+			matches := snap.Webring.Search(in.Query, in.Author, in.Limit)
+			return formatWebringSearchResults(in.Query, in.Author, matches), nil
+		},
+	)
 }

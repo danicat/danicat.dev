@@ -21,17 +21,13 @@ dependencies:
   - "Ebitengine v2"
   - "Gemini CLI / Antigravity CLI"
   - "Google Cloud Run"
-status: "deprecated"
+status: "obsolete"
 superseded_by:
+  - "/codelabs/cloud-crush-agy"
   - "/posts/20260521-the-hitchhikers-guide-to-antigravity-2-0"
   - "/posts/20260722-the-rise-of-the-subagents"
 status_note: "A escolha da stack Go com Ebitengine, o papel de Analista de Software orientado à linguagem de domínio e os padrões de plan mode e auditor de segurança continuam atuais, mas a configuração @browser_agent do Gemini CLI, a sintaxe .gemini/agents/, os modelos preview e o codelab antigo foram descontinuados; use o codelab atualizado de Match-3 para Antigravity (CloudCrush)."
 ---
-
-
-{{< alert "circle-info" >}}
-**Codelab Atualizado:** Acompanhe a versão moderna deste tutorial atualizada para o Antigravity em [goo.gle/cloud-crush-agy](https://goo.gle/cloud-crush-agy).
-{{< /alert >}}
 
 O verdadeiro motivo de eu ter me tornado uma desenvolvedora de software foi o meu amor por videogames quando criança. Eu passava horas e horas jogando e ficava fascinada tentando entender como eles eram feitos. Meu pai fazia o melhor que podia para me explicar como televisores e computadores funcionavam, mas aquilo nunca entrava direito na minha cabeça.
 

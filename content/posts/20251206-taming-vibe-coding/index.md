@@ -21,7 +21,7 @@ dependencies:
   - "Gemini CLI"
   - "Antigravity CLI"
   - "Go / Python"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20260615-state-of-agentic-coding"
   - "/posts/20260829-the-pragmatic-guide-to-agent-skills"

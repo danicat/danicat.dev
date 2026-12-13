@@ -9,7 +9,10 @@
 {{- if .IsPage }}
 {{- $current := . }}
 {{- $site := .Site }}
-{{- $retiredStatuses := slice "deprecated" "superseded" }}
+{{- $currentStatus := lower (.Params.status | default "") }}
+{{- if eq $currentStatus "obsolete" }}
+<meta name="robots" content="noindex, follow" />
+{{- end }}
 {{- with .Params.superseded_by }}
   {{- $refs := slice }}
   {{- if reflect.IsSlice . }}{{- $refs = . }}{{- else }}{{- $refs = slice . }}{{- end }}
@@ -51,7 +54,7 @@
           {{- end }}
         {{- end }}
       {{- end }}
-      {{- if not (in $retiredStatuses (lower ($cur.Params.status | default ""))) }}
+      {{- if ne (lower ($cur.Params.status | default "")) "obsolete" }}
         {{- $latest = $cur }}
       {{- end }}
     {{- end }}

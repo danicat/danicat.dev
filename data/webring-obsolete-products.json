@@ -1,0 +1,9 @@
+{
+  "description": "Obsolete products excluded exclusively from external DevRel webring recommendations. Never applied to danicat.dev posts.",
+  "obsolete_products": [
+    "Gemini 1.5",
+    "Gemini 2.0",
+    "Gemini CLI",
+    "Jules"
+  ]
+}

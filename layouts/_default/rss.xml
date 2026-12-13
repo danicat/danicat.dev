@@ -10,7 +10,8 @@
 {{- end -}}
 {{- $validPages := slice -}}
 {{- range $pages -}}
-  {{- if and (.Permalink | default .Params.externalUrl) (not .Date.IsZero) -}}
+  {{- $isObsolete := eq (lower (.Params.status | default "")) "obsolete" -}}
+  {{- if and (.Permalink | default .Params.externalUrl) (not .Date.IsZero) (not $isObsolete) -}}
     {{- $validPages = $validPages | append . -}}
   {{- end -}}
 {{- end -}}

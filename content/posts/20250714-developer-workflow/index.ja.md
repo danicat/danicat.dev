@@ -18,7 +18,7 @@ dependencies:
   - "Gemini CLI"
   - "Jules AI Agent"
   - "Git"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20260615-state-of-agentic-coding"
   - "/posts/20260521-the-hitchhikers-guide-to-antigravity-2-0"

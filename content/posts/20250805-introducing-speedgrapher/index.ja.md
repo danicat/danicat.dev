@@ -19,7 +19,7 @@ proficiencyLevel: "Intermediate"
 dependencies:
   - "Go 1.24+"
   - "Gemini CLI / Antigravity CLI"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20260829-the-pragmatic-guide-to-agent-skills"
   - "/posts/20260615-state-of-agentic-coding"

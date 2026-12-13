@@ -2,7 +2,8 @@
 {{- $lang := .Site.Language.Lang -}}
 {{- range .Site.RegularPages -}}
   {{- $itemURL := .Permalink | default .Params.externalUrl -}}
-  {{- if $itemURL -}}
+  {{- $isObsolete := eq (lower (.Params.status | default "")) "obsolete" -}}
+  {{- if and $itemURL (not $isObsolete) -}}
     {{- $desc := (.Params.description | default (.Params.summary | default "")) | plainify | htmlUnescape | replaceRE "\\s+" " " -}}
     {{- $entry := dict
       "title" (.Title | plainify | htmlUnescape)

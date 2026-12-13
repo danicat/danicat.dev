@@ -84,8 +84,9 @@ chibi_starter_2: "skills.danicat.dev にはどんなスキルがありますか�
 chibi_starter_3: "Go と Gemini のおすすめチュートリアルは？"
 chibi_starter_4: "ちびダニはどのように作られましたか？"
 
-lifecycle_deprecated_title: "アーカイブ / 非推奨の記事"
-lifecycle_superseded_title: "更新版がある記事"
+lifecycle_obsolete_title: "旧版の記事"
+lifecycle_obsolete_default_note: "この記事は旧版であり、履歴参照のために残されています。記載されている API、ツール、推奨事項の一部は現在では適用されない場合があります。"
+lifecycle_superseded_title: "旧版の記事（更新版あり）"
 lifecycle_superseded_by_label: "最新の推奨記事:"
 lifecycle_skills_cta: "最新の Agent Skills は skills.danicat.dev で公開中。kungfu からオンデマンドで導入できます。"
 
@@ -103,6 +104,7 @@ article_cta_heading: "次のステップ"
 article_cta_rss: "RSS を購読"
 article_cta_skills: "Agent Skills を見る"
 article_cta_chibi: "ちびダニに聞く"
+webring_related_heading: "DevRel Webring の関連記事"
 
 locale_prompt_pt_br: "Este artigo também está disponível em Português (Brasil)."
 locale_prompt_ja: "この記事は日本語版でもお読みいただけます。"

@@ -108,10 +108,16 @@ url: {{ .Permalink }}
 {{ end }}
 
 {{- else if eq .Section "codelabs" }}
-
-## Interactive Codelabs & Workshops ({{ len .Pages }})
-
+{{- $activeCodelabs := slice }}
 {{- range .Pages.ByDate.Reverse }}
+  {{- if ne (lower (.Params.status | default "")) "obsolete" }}
+    {{- $activeCodelabs = $activeCodelabs | append . }}
+  {{- end }}
+{{- end }}
+
+## Interactive Codelabs & Workshops ({{ len $activeCodelabs }})
+
+{{- range $activeCodelabs }}
 {{- $extUrl := .Params.externalUrl }}
 ### {{ if $extUrl }}[{{ .Title | plainify | htmlUnescape }}]({{ $extUrl }}){{ else if .Permalink }}[{{ .Title | plainify | htmlUnescape }}]({{ .Permalink }}index.md){{ else }}{{ .Title | plainify | htmlUnescape }}{{ end }}
 
@@ -136,10 +142,16 @@ url: {{ .Permalink }}
 {{ end }}
 
 {{- else }}
-
-## Articles ({{ len .Pages }})
-
+{{- $activeArticles := slice }}
 {{- range .Pages.ByDate.Reverse }}
+  {{- if ne (lower (.Params.status | default "")) "obsolete" }}
+    {{- $activeArticles = $activeArticles | append . }}
+  {{- end }}
+{{- end }}
+
+## Articles ({{ len $activeArticles }})
+
+{{- range $activeArticles }}
 {{- $seriesOrder := .Params.series_order }}
 - **[{{ .Title | plainify | htmlUnescape }}]({{ .Permalink }}index.md)** ([HTML]({{ .Permalink }}) · {{ .Date.Format "2006-01-02" }}{{ with .Params.categories }} · Category: {{ delimit . ", " }}{{ end }}{{ with .Params.series }} · Series: {{ index . 0 }}{{ with $seriesOrder }} #{{ . }}{{ end }}{{ end }}{{ with .Params.tags }} · Tags: {{ delimit . ", " }}{{ end }}){{ with (.Params.description | default (.Summary | plainify | htmlUnescape)) }}: {{ . | replaceRE "\\s+" " " | plainify | htmlUnescape }}{{ end }}
 {{- end }}

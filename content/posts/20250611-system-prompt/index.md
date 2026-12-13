@@ -23,7 +23,7 @@ dependencies:
   - "google-cloud-aiplatform"
   - "osquery"
   - "LangChain"
-status: "deprecated"
+status: "obsolete"
 superseded_by:
   - "/posts/20261006-building-agentic-backends-with-genkit-go"
   - "/posts/20261120-ai-agents-from-scratch-with-google-adk"
