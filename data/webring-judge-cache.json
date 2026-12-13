@@ -90,59 +90,143 @@
       "model": "gemini-decision-1"
     },
     "https://wietsevenema.eu/blog/2025/2025-year-in-review/": {
-      "post_fingerprint": "a0efde5803ee1ef8",
+      "post_fingerprint": "e4bc24c9cadb0bdc",
       "obsolete_products_hash": "ff9952485b867acf",
       "rubric_hash": "9b1f92cd39ca6446",
       "matched_products": [
         "Gemini CLI"
       ],
-      "score": 0.039,
-      "confidence": 0.961,
+      "score": 0.0694,
+      "confidence": 0.9306,
       "exclude": false,
       "threshold": 0.5,
-      "judged_at": "2026-12-13T14:15:54Z",
+      "judged_at": "2026-12-13T15:10:35Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/exploring-gemini-cli/": {
+      "post_fingerprint": "80c90778a953e04e",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.961,
+      "confidence": 0.961,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:13:25Z",
       "model": "gemini-decision-1"
     },
     "https://wietsevenema.eu/blog/2025/forcing-analysis-mode-with-pseudo-code/": {
-      "post_fingerprint": "53cba638ec90283d",
+      "post_fingerprint": "8e4be56d5d042127",
       "obsolete_products_hash": "ff9952485b867acf",
       "rubric_hash": "9b1f92cd39ca6446",
       "matched_products": [
         "Gemini CLI"
       ],
-      "score": 0.8156,
-      "confidence": 0.8156,
+      "score": 0.8558,
+      "confidence": 0.8558,
       "exclude": true,
       "threshold": 0.5,
-      "judged_at": "2026-12-13T14:15:54Z",
+      "judged_at": "2026-12-13T15:13:25Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/gemini-cli-function-indexing/": {
+      "post_fingerprint": "cad8116329b47c6e",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9097,
+      "confidence": 0.9097,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:13:25Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/gemini-cli-shortcuts/": {
+      "post_fingerprint": "6b682befdafac5ee",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9328,
+      "confidence": 0.9328,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:13:25Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/how-gemini-cli-builds-context/": {
+      "post_fingerprint": "fe1cd307b616f1d5",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9688,
+      "confidence": 0.9688,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:13:25Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/teach-gemini-cli-inline-python-dependencies/": {
+      "post_fingerprint": "da84b419418bfe81",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8367,
+      "confidence": 0.8367,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:10:35Z",
       "model": "gemini-decision-1"
     },
     "https://wietsevenema.eu/blog/2025/visualizing-fit-files-with-gemini-cli-part-2/": {
-      "post_fingerprint": "6c66505808bd304b",
+      "post_fingerprint": "a1ef563b9c0d9816",
       "obsolete_products_hash": "ff9952485b867acf",
       "rubric_hash": "9b1f92cd39ca6446",
       "matched_products": [
         "Gemini CLI"
       ],
-      "score": 0.8394,
-      "confidence": 0.8394,
+      "score": 0.9158,
+      "confidence": 0.9158,
       "exclude": true,
       "threshold": 0.5,
-      "judged_at": "2026-12-13T14:15:54Z",
+      "judged_at": "2026-12-13T15:10:35Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/visualizing-fit-files-with-gemini-cli/": {
+      "post_fingerprint": "62936682b6ef18c6",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9642,
+      "confidence": 0.9642,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T15:10:35Z",
       "model": "gemini-decision-1"
     },
     "https://wietsevenema.eu/blog/2026/auto-format-python-with-ruff-in-gemini-cli/": {
-      "post_fingerprint": "96a3ad924eb8a208",
+      "post_fingerprint": "70d2f9899235c807",
       "obsolete_products_hash": "ff9952485b867acf",
       "rubric_hash": "9b1f92cd39ca6446",
       "matched_products": [
         "Gemini CLI"
       ],
-      "score": 0.9512,
-      "confidence": 0.9512,
+      "score": 0.9617,
+      "confidence": 0.9617,
       "exclude": true,
       "threshold": 0.5,
-      "judged_at": "2026-12-13T14:15:54Z",
+      "judged_at": "2026-12-13T15:10:35Z",
       "model": "gemini-decision-1"
     }
   }

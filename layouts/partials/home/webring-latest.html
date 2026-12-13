@@ -1,0 +1,47 @@
+{{- $limit := 3 -}}
+{{- $selected := slice -}}
+{{- $webring := site.Data.webring -}}
+
+{{- if and $webring $webring.posts -}}
+  {{- $seenSites := dict -}}
+  {{- $seenUrls := dict -}}
+
+  {{/* Pass 1: pick the newest post from each distinct DevRel blog first */}}
+  {{- range $post := $webring.posts -}}
+    {{- if lt (len $selected) $limit -}}
+      {{- $siteId := $post.site_id | default $post.domain -}}
+      {{- $url := $post.url -}}
+      {{- if and $url (not (index $seenUrls $url)) (not (index $seenSites $siteId)) -}}
+        {{- $selected = $selected | append $post -}}
+        {{- $seenSites = merge $seenSites (dict $siteId true) -}}
+        {{- $seenUrls = merge $seenUrls (dict $url true) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Pass 2: fill any remaining slots with next newest posts */}}
+  {{- if lt (len $selected) $limit -}}
+    {{- range $post := $webring.posts -}}
+      {{- if lt (len $selected) $limit -}}
+        {{- $url := $post.url -}}
+        {{- if and $url (not (index $seenUrls $url)) -}}
+          {{- $selected = $selected | append $post -}}
+          {{- $seenUrls = merge $seenUrls (dict $url true) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $selected) 0 -}}
+<section class="mt-10 webring-home-section">
+  <h2 class="mt-8 text-2xl font-extrabold mb-10">
+    {{ i18n "home_webring_heading" | default "New posts from Google Cloud Developer Relations" }}
+  </h2>
+  <div class="w-full grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+    {{- range $selected -}}
+      {{ partial "article-link/card-webring.html" . }}
+    {{- end -}}
+  </div>
+</section>
+{{- end -}}

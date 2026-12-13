@@ -1,36 +1,60 @@
-<article class="not-prose danicat-card webring-related-card relative flex flex-col min-h-full min-w-full overflow-hidden">
-  <div class="p-4 flex flex-col flex-grow">
-    <div class="webring-card-meta flex items-center justify-between gap-2 mb-2.5 text-xs">
-      <span class="webring-source-badge inline-flex items-center gap-1.5 font-semibold shrink-0">
-        <span class="webring-source-dot" aria-hidden="true"></span>
-        <span>{{ .domain }}</span>
-      </span>
+{{- $siteId := .site_id | default "default" -}}
+{{- $hasImage := ne (.image | default "") "" -}}
+<article
+  class="article-link--related webring-related-card relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  <div class="flex-none relative overflow-hidden thumbnail_card_related webring-cover webring-cover--{{ $siteId }}">
+    <div class="webring-cover-fallback not-prose" aria-hidden="true">
+      <span class="webring-cover-domain">{{ .domain }}</span>
       {{ with .author }}
-        <span class="text-neutral-500 dark:text-neutral-400 truncate">{{ . }}</span>
+        <span class="webring-cover-author">{{ . }}</span>
       {{ end }}
     </div>
+    {{ if $hasImage }}
+      <img
+        src="{{ .image }}"
+        alt=""
+        role="presentation"
+        loading="lazy"
+        decoding="async"
+        onerror="this.remove()"
+        class="not-prose webring-cover-img absolute inset-0 w-full h-full object-cover">
+    {{ end }}
+    <span class="webring-corner-pill not-prose" aria-hidden="true">
+      <span class="webring-source-dot"></span>
+      <span>{{ .domain }}</span>
+      <span class="webring-corner-arrow">&#8599;</span>
+    </span>
+  </div>
+  <div class="p-4">
     <header>
       <a
         href="{{ .url }}"
         target="_blank"
         rel="external noopener"
         referrerpolicy="unsafe-url"
-        class="webring-card-link before:absolute before:inset-0 decoration-primary-500 text-neutral-800 dark:text-neutral hover:underline hover:underline-offset-2">
-        <h4 class="mt-0 mb-1.5 text-lg font-bold leading-snug line-clamp-2">
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2 class="line-clamp-4">
           {{ .title }}
           <span class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500" aria-hidden="true">&#8599;</span>
-        </h4>
+        </h2>
       </a>
     </header>
-    {{ with .date }}
-      <div class="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
-        <time datetime="{{ . }}">{{ time.AsTime . | time.Format ":date_medium" }}</time>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1 flex flex-wrap items-center gap-x-1.5">
+      {{ with .author }}
+        <span>{{ . }}</span>
+      {{ end }}
+      {{ if and .author .date }}
+        <span class="text-primary-500" aria-hidden="true">&middot;</span>
+      {{ end }}
+      {{ with .date }}
+        <time datetime="{{ . }}">{{ time.AsTime . | time.Format ":date_long" }}</time>
+      {{ end }}
+    </div>
+    {{ with .summary }}
+      <div class="article-link__summary prose dark:prose-invert mt-1 line-clamp-5">
+        {{ . | plainify }}
       </div>
     {{ end }}
-    {{ with .summary }}
-      <p class="webring-related-summary mt-auto mb-0 text-sm text-neutral-600 dark:text-neutral-300 line-clamp-3">
-        {{ . | plainify }}
-      </p>
-    {{ end }}
   </div>
+  <div class="px-6 pt-4 pb-2"></div>
 </article>

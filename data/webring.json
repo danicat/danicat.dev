@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:17:08Z",
+  "generated_at": "2026-12-13T15:14:02Z",
   "sites": [
     {
       "id": "glaforge",
@@ -23,7 +23,7 @@
       "author": "Wietse Venema",
       "domain": "wietsevenema.eu",
       "url": "https://wietsevenema.eu",
-      "feed_url": "https://wietsevenema.eu/rss.xml"
+      "feed_url": "https://wietsevenema.eu/llms.txt"
     },
     {
       "id": "tomgreenaway",
@@ -43,6 +43,7 @@
       "url": "https://glaforge.dev/posts/2026/12/09/nano-banana-3-transparency-and-layers-for-parallax-scenes/",
       "date": "2026-12-09",
       "summary": "Exploring Nano Banana 3's native RGBA transparency and multi-layer image decomposition through Banana Parallax Studio: a Micronaut 5 + Java 25 app guarded by Gemini Decision 1 and planned by Gemini 4 Hydrogen.",
+      "image": "https://glaforge.dev/img/nano-banana/waikiki-wave-riders-parallax.gif",
       "tags": [
         "cloud-run",
         "decision-models",
@@ -90,33 +91,47 @@
       "title": "How Google Cloud spend caps work and how to set them",
       "url": "https://wietsevenema.eu/blog/2026/google-cloud-spend-caps/",
       "date": "2026-12-08",
-      "summary": "Google Cloud spend caps pause Gemini and Cloud Run automatically when monthly usage hits your limit, protecting your credit card from runaway loops and leaked keys.",
+      "summary": "A runaway agent loop, a sudden spike in requests, or a leaked API key can run up your bill before you notice a budget alert email. Google Cloud spend caps give you a hard monthly ceiling for a specific service in a project, automatically pausing new usage once spending hits…",
+      "image": "https://wietsevenema.eu/blog/2026/google-cloud-spend-caps/og-image.6aa10caa.png",
       "tags": [
         "cloud-run",
         "gemini",
         "google-cloud"
       ],
       "keywords": [
+        "agent",
+        "alert",
+        "api",
         "automatically",
+        "bill",
+        "budget",
         "caps",
-        "card",
+        "ceiling",
         "cloud",
         "cloud-run",
-        "credit",
+        "email",
         "gemini",
         "google",
         "google-cloud",
+        "hard",
         "hits",
-        "keys",
+        "key",
         "leaked",
-        "limit",
-        "loops",
+        "loop",
         "monthly",
-        "pause",
-        "protecting",
+        "notice",
+        "once",
+        "pausing",
+        "project",
+        "requests",
         "run",
         "runaway",
+        "service",
+        "specific",
         "spend",
+        "spending",
+        "spike",
+        "sudden",
         "usage"
       ]
     },
@@ -128,6 +143,7 @@
       "url": "https://glaforge.dev/posts/2026/12/07/when-to-use-decision-models-ranking-routing-filtering-judging/",
       "date": "2026-12-07",
       "summary": "A look back at four recent Java and Cloud Run projects using gemini-decision-1, organized around the four jobs where decision models shine: filtering, routing, ranking, and judging, plus the patterns that make them work in production.",
+      "image": "https://glaforge.dev/img/gemini/decision-primitives-noul-choice-score.jpg",
       "tags": [
         "ai-agents",
         "cloud-run",
@@ -177,6 +193,7 @@
       "url": "https://atamel.dev/posts/2026/12-07_mcp_apps_antigravity_hugo_preview/",
       "date": "2026-12-07",
       "summary": "MCP Apps recently landed in Antigravity, and they open up a really neat way to extend your agentic workflow beyond plain text and JSON tool outputs. If you're looking for a thorough introduction to the basics of MCP Apps and how to get started, Romin Irani wrote a great…",
+      "image": "https://atamel.dev/img/2026/mcp_apps_antigravity_hugo_preview.jpg",
       "tags": [
         "agents",
         "antigravity",
@@ -223,6 +240,7 @@
       "url": "https://glaforge.dev/posts/2026/12/04/reviving-bluesky-topic-trends-with-gemini-decision-1-antigravity-and-cloud-run/",
       "date": "2026-12-04",
       "summary": "How I turned a one-shot Bluesky firehose script into a real-time multi-language trend viewer on Cloud Run, using gemini-decision-1 for NSFW filtering and language reassignment, plus a 40x+ clustering speedup built with Antigravity's /swarm and /boost.",
+      "image": "https://glaforge.dev/img/bluesky/revival-architecture-before-after.svg",
       "tags": [
         "antigravity",
         "bluesky",
@@ -287,6 +305,7 @@
       "url": "https://tomgreenaway.com/blog/ai-generated-videos-for-devrel",
       "date": "2026-12-03",
       "summary": "I recently worked on some experiments in Google DevRel to explore AI generated video content for our YouTube channels working alongside colleagues including Billy Jacobson, Denise Kwan, Amanda Lewis, and others. In this blog post, I’ll cover some of our experiences, ethical…",
+      "image": "",
       "tags": [
         "ai",
         "demos",
@@ -336,6 +355,7 @@
       "url": "https://tomgreenaway.com/blog/nintendo-video-game-mythology",
       "date": "2026-12-01",
       "summary": "Nearly a decade ago, in the first few months after the launch of the Nintendo Switch 1, I wrote an article titled: Nintendo Switches It Up.",
+      "image": "https://tomgreenaway.com/blog/nintendo-myths.png",
       "tags": [
         "game-dev",
         "thoughts"
@@ -368,6 +388,7 @@
       "url": "https://atamel.dev/posts/2026/12-01_productionizing_mcp_a2a_adk/",
       "date": "2026-12-01",
       "summary": "In my previous Getting Started with MCP & A2A with ADK codelab, I walked through building a 3-tier travel assistant from scratch using MCP, A2A, and ADK and deploying it to Cloud Run.",
+      "image": "https://atamel.dev/img/2026/productionizing_mcp_a2a_adk_hero.png",
       "tags": [
         "a2a",
         "adk",
@@ -412,6 +433,7 @@
       "url": "https://glaforge.dev/posts/2026/11/30/reranking-rag-results-with-gemini-decision-1-and-langchain4j/",
       "date": "2026-11-30",
       "summary": "How to use Google's gemini-decision-1 model with LangChain4j's DecisionScoringModel and ReRankingContentAggregator to rerank retrieved RAG chunks in a single forward pass.",
+      "image": "https://glaforge.dev/img/rag/gemini-decision-1-rag-reranking-pipeline.svg",
       "tags": [
         "decision-models",
         "gemini",
@@ -453,6 +475,7 @@
       "url": "https://tomgreenaway.com/blog/whats-worth-doing",
       "date": "2026-11-26",
       "summary": "\"We may need to develop the taste to actually not use technology to its maximum.\" - Bill Gates",
+      "image": "https://tomgreenaway.com/blog/whats-worth-meme.png",
       "tags": [
         "ai",
         "builders",
@@ -485,6 +508,7 @@
       "url": "https://glaforge.dev/posts/2026/11/25/seeing-what-your-coding-agents-are-doing-antigravity-swarms-and-generative-ui/",
       "date": "2026-11-25",
       "summary": "How Antigravity's Swarm UI and /generativeui slash command let you track parallel agent teams, monitor long-running tests and cloud backfills, analyze multi-model LLM costs, and explore hardware and code architectures visually.",
+      "image": "https://glaforge.dev/img/antigravity-visualizations/swarm-overview-threads.png",
       "tags": [
         "ai-agents",
         "antigravity",
@@ -537,33 +561,41 @@
       "title": "Deploying FastAPI to Cloud Run without writing a Dockerfile",
       "url": "https://wietsevenema.eu/blog/2026/deploying-fastapi-to-cloud-run-without-writing-a-dockerfile/",
       "date": "2026-11-24",
-      "summary": "Google Cloud's Python buildpack reads pyproject.toml directly, installs packages with uv on Python 3.14, and detects your web server entrypoint without a Dockerfile or Procfile.",
+      "summary": "Deploying a service built with FastAPI (a Python web framework for building APIs) from source to Cloud Run takes only your Python project files: pyproject.toml, uv.lock, and main.py. You don't need a Dockerfile, a Procfile, or an exported requirements.txt file.",
+      "image": "https://wietsevenema.eu/blog/2026/deploying-fastapi-to-cloud-run-without-writing-a-dockerfile/og-image.96e7e1f6.png",
       "tags": [
         "cloud-run",
         "google-cloud",
-        "python"
+        "python",
+        "uv"
       ],
       "keywords": [
-        "buildpack",
+        "apis",
         "cloud",
         "cloud-run",
         "deploying",
-        "detects",
-        "directly",
         "dockerfile",
-        "entrypoint",
+        "don",
+        "exported",
         "fastapi",
-        "google",
+        "file",
+        "files",
+        "framework",
         "google-cloud",
-        "installs",
-        "packages",
+        "lock",
+        "main",
         "procfile",
+        "project",
         "pyproject",
         "python",
-        "reads",
+        "requirements",
         "run",
-        "server",
+        "service",
+        "source",
+        "takes",
         "toml",
+        "txt",
+        "uv",
         "web"
       ]
     },
@@ -575,6 +607,7 @@
       "url": "https://glaforge.dev/posts/2026/11/23/reviving-my-sci-fi-story-agent-with-consistent-characters-and-narrative/",
       "date": "2026-11-23",
       "summary": "How I modernized short-genai-stories to Java 25, the official google-genai SDK, Gemini 4, Nano Banana 2.1, and Gemini Decision 1, and redesigned the agentic workflow with a Story Bible, style-chained character sheets, and a reference-aware multimodal LLM-as-a-Judge.",
+      "image": "https://glaforge.dev/img/short-ai-stories-v2/cloud-architecture.svg",
       "tags": [
         "ai-agents",
         "cloud-run",
@@ -630,6 +663,7 @@
       "url": "https://atamel.dev/posts/2026/11-23_catching_up_missed_automations_agy/",
       "date": "2026-11-23",
       "summary": "In my Scheduling Tasks in Antigravity and Where does Antigravity look for Sidecars? posts, I looked at how recurring tasks in Antigravity (now under the Automations panel and /automation command) run as \"builtin\": \"schedule\" sidecars that survive app restarts.",
+      "image": "https://atamel.dev/img/2026/catching_up_missed_automations_agy.png",
       "tags": [
         "agents",
         "antigravity",
@@ -666,6 +700,7 @@
       "url": "https://tomgreenaway.com/blog/markdown-blog-studio",
       "date": "2026-11-19",
       "summary": "My blog is a simple static files hosted website deployed on Cloudflare. All my pages and articles are simple markdown files which are built into the final HTML pages. Nothing fancy.",
+      "image": "https://tomgreenaway.com/blog/assets/screenshot-2026-11-23-at-12-19-43-2fe4831a86d1.png",
       "tags": [
         "ai",
         "antigravity",
@@ -704,28 +739,37 @@
       "title": "Skipping Cloud Build when deploying from source to Cloud Run",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-no-build/",
       "date": "2026-11-18",
-      "summary": "Pass --no-build to gcloud beta run deploy to skip Cloud Build and deploy from your local directory to Cloud Run in seconds.",
+      "summary": "Deploying from source with gcloud run deploy --source lets you skip writing a Dockerfile, though by default it still runs a build. Every time you deploy, Cloud Run uses a virtual machine (VM) in Cloud Build to build a container image and push it to Artifact Registry. However…",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-no-build/og-image.45cebbe9.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
-        "beta",
+        "artifact",
         "cloud",
         "cloud-run",
+        "container",
+        "default",
         "deploy",
         "deploying",
-        "directory",
+        "dockerfile",
         "gcloud",
         "google-cloud",
-        "local",
-        "no-build",
-        "pass",
+        "however",
+        "image",
+        "lets",
+        "machine",
+        "push",
+        "registry",
         "run",
-        "seconds",
+        "runs",
         "skip",
         "skipping",
-        "source"
+        "source",
+        "though",
+        "uses",
+        "virtual"
       ]
     },
     {
@@ -735,31 +779,42 @@
       "title": "Using ephemeral disks on Cloud Run for temporary storage",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-ephemeral-disk/",
       "date": "2026-11-17",
-      "summary": "Attach an ephemeral disk to your Cloud Run container so large temporary files stay out of memory for a fraction of the cost of extra RAM.",
+      "summary": "Writing files to disk on Cloud Run has a catch: by default, the entire writable container filesystem lives in memory, so every byte you write inside the container counts directly against its memory limit. If your app downloads a 1 GiB video file before transcoding it, a…",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-ephemeral-disk/og-image.9d3d6315.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
-        "attach",
+        "app",
+        "byte",
+        "catch",
         "cloud",
         "cloud-run",
         "container",
-        "cost",
+        "counts",
+        "default",
+        "directly",
         "disk",
         "disks",
+        "downloads",
+        "entire",
         "ephemeral",
-        "extra",
+        "file",
         "files",
-        "fraction",
+        "filesystem",
+        "gib",
         "google-cloud",
-        "large",
+        "inside",
+        "limit",
+        "lives",
         "memory",
-        "ram",
         "run",
-        "stay",
         "storage",
-        "temporary"
+        "temporary",
+        "transcoding",
+        "video",
+        "writable"
       ]
     },
     {
@@ -770,6 +825,7 @@
       "url": "https://atamel.dev/posts/2026/11-16_gemini_decisions_api/",
       "date": "2026-11-16",
       "summary": "Generative models are built to stream text for humans to read. In real applications and agentic workflows, however, your code often just needs a bounded judgment to branch on—routing a query to the right model tier, verifying a customer's return photo against a policy…",
+      "image": "https://atamel.dev/img/2026/gemini_decisions_api.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -819,6 +875,7 @@
       "url": "https://glaforge.dev/posts/2026/11/13/multimodal-decisions-with-gemini-decision-1-and-the-interactions-java-sdk/",
       "date": "2026-11-13",
       "summary": "Using Google DeepMind's new Gemini Decision 1 model and the Gemini Interactions API Java SDK v2.2.0 for fast, zero-output-token multimodal classification, routing, and rubric scoring on Cloud Run.",
+      "image": "https://glaforge.dev/img/gemini/interactions/purrfect-match-calico-cat.png",
       "tags": [
         "cloud-run",
         "decision-models",
@@ -866,6 +923,7 @@
       "url": "https://glaforge.dev/posts/2026/11/12/evaluating-adk-java-and-kotlin-agents-with-dokimos/",
       "date": "2026-11-12",
       "summary": "I contributed Google ADK for Java and Kotlin integrations to Dokimos 0.31.0 so you can evaluate agent tool calls, multi-agent trajectories, token costs, and task completion right inside JUnit.",
+      "image": "",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -914,6 +972,7 @@
       "url": "https://glaforge.dev/posts/2026/11/10/restoring-lecture-slides-with-prompt-benchmarking-and-llm-as-judge/",
       "date": "2026-11-10",
       "summary": "How I built FixSlidePic, a Micronaut and ADK Java application that turns washed-out amphitheater and conference slide photos into clean 16:9 PDF handouts, combining offline prompt benchmarking with a runtime LLM-as-a-Judge loop.",
+      "image": "https://glaforge.dev/img/fix-slide-pic/med-exercice6-comparison.png",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -966,6 +1025,7 @@
       "url": "https://atamel.dev/posts/2026/11-10_a2ui_express_inference_formats/",
       "date": "2026-11-10",
       "summary": "In my Agent Protocols - MCP, A2A, A2UI, AG-UI and Agent to UI Protocol (A2UI) with Agent Development Kit (ADK) posts, I introduced A2UI—Google's declarative generative UI protocol that lets AI agents return rich, interactive user interfaces across web, mobile, and desktop using…",
+      "image": "https://atamel.dev/img/2026/a2ui_express_inference_formats.png",
       "tags": [
         "a2a",
         "a2ui",
@@ -1017,6 +1077,7 @@
       "url": "https://tomgreenaway.com/blog/hello-agentic-world",
       "date": "2026-11-09",
       "summary": "A few days ago I read a great post by my colleague Guillaume Laforge about turning his blog into something AI agents can read cleanly. His blog was built with Hugo but mine is a from scratch static site generator I built myself.",
+      "image": "",
       "tags": [
         "ai",
         "builders",
@@ -1059,6 +1120,7 @@
       "url": "https://glaforge.dev/posts/2026/11/09/comparing-java-formatters-why-open-java-format-is-my-new-favorite/",
       "date": "2026-11-09",
       "summary": "A practical comparison of Google Java Format 2.0, Palantir Java Format, Open Java Format, Prince of Space, and Netflix jfmt across Java 21 to 25 codebases, the edge-case bugs I uncovered, and how to configure and use them in your builds, IDEs, and AI coding workflows.",
+      "image": "",
       "tags": [
         "agent-experience",
         "ai-agents",
@@ -1104,27 +1166,38 @@
       "title": "How to create .cloud.run URLs for Cloud Run services",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-custom-urls/",
       "date": "2026-11-06",
-      "summary": "Use these gcloud commands to give your Cloud Run service a shorter .cloud.run URL instead of the default .run.app URL.",
+      "summary": "Every Cloud Run service gets a default .run.app URL that embeds your project number and region, such as https://web-123456789012.europe-west1.run.app. That works great, but it's a bit of a mouthful. Cloud Run now lets you claim a unique https:// .cloud.run URL directly from the…",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-custom-urls/og-image.60ab47c8.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
         "app",
+        "bit",
+        "claim",
         "cloud",
         "cloud-run",
-        "commands",
         "create",
         "default",
-        "gcloud",
+        "directly",
+        "embeds",
+        "europe-west1",
+        "gets",
         "google-cloud",
-        "instead",
+        "https",
+        "lets",
+        "mouthful",
+        "number",
+        "project",
+        "region",
         "run",
         "service",
         "services",
-        "shorter",
+        "unique",
         "url",
-        "urls"
+        "urls",
+        "web-123456789012"
       ]
     },
     {
@@ -1135,6 +1208,7 @@
       "url": "https://atamel.dev/posts/2026/11-04_agentic_commerce_protocols_ucp_ap2/",
       "date": "2026-11-04",
       "summary": "In my Agent Protocols - MCP, A2A, A2UI, AG-UI post back in March, I provided a high-level overview of the main agent protocols for tool use (MCP), agent-to-agent communication (A2A), and agent-to-UI interactions (AG-UI and A2UI).",
+      "image": "https://raw.githubusercontent.com/meteatamel/genai-beyond-basics/main/samples/protocols/images/mcp-a2a-ucp-ap2-a2ui-agui.png",
       "tags": [
         "a2a",
         "a2ui",
@@ -1179,6 +1253,7 @@
       "url": "https://glaforge.dev/posts/2026/11/02/automating-monday-morning-sdk-updates-with-antigravity/",
       "date": "2026-11-02",
       "summary": "How I use Antigravity scheduled automations and repository-level AGENTS.md runbooks to check upstream API changes every Monday at 9:00 AM and keep my two Java SDKs up to date.",
+      "image": "https://glaforge.dev/img/antigravity/antigravity-automations-panel.png",
       "tags": [
         "agent-skills",
         "ai-agents",
@@ -1221,6 +1296,7 @@
       "url": "https://glaforge.dev/posts/2026/10/30/agent-experience-in-practice-serving-this-hugo-blog-as-markdown/",
       "date": "2026-10-30",
       "summary": "Improving the Agent eXperience (AX) of a Hugo blog on GitHub Pages by serving clean Markdown twin files for every article alongside llms.txt.",
+      "image": "",
       "tags": [
         "advocacy",
         "agent-experience",
@@ -1264,6 +1340,7 @@
       "url": "https://atamel.dev/posts/2026/10-30_agy_plugin_marketplace_slides/",
       "date": "2026-10-30",
       "summary": "Back in August, I wrote Where does Antigravity look for Plugins? to explain how plugins bundle skills, rules, subagents, hooks, MCP servers, and sidecars into a single unit. At the time, installing a plugin meant pointing Antigravity to a GitHub repository or a local directory…",
+      "image": "https://atamel.dev/img/2026/agy_plugin_marketplace_slides.png",
       "tags": [
         "agents",
         "antigravity",
@@ -1313,6 +1390,7 @@
       "url": "https://tomgreenaway.com/blog/whats-a-programmer",
       "date": "2026-10-29",
       "summary": "Actually, let's start with a different question... do you remember the above ad campaign from 8 years ago?",
+      "image": "",
       "tags": [
         "ai",
         "builders",
@@ -1342,28 +1420,34 @@
       "title": "First look at Cloud Run instances",
       "url": "https://wietsevenema.eu/blog/2026/first-look-at-cloud-run-instances/",
       "date": "2026-10-28",
-      "summary": "Cloud Run instances let you run a container with built-in SSH, explicit stop and start controls, and zero compute charges while stopped.",
+      "summary": "Sometimes you want to run a container on Google Cloud without an autoscaler spinning up extra copies or shutting down the instance while you work on it. With standalone Cloud Run instances in public preview, you can start an instance, connect over SSH, and stop and start it on…",
+      "image": "https://wietsevenema.eu/blog/2026/first-look-at-cloud-run-instances/og-image.cef8d000.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
-        "built-in",
-        "charges",
+        "autoscaler",
         "cloud",
         "cloud-run",
-        "compute",
+        "connect",
         "container",
-        "controls",
-        "explicit",
+        "copies",
+        "extra",
+        "google",
         "google-cloud",
+        "instance",
         "instances",
+        "preview",
+        "public",
         "run",
+        "shutting",
+        "sometimes",
+        "spinning",
         "ssh",
+        "standalone",
         "start",
-        "stop",
-        "stopped",
-        "zero"
+        "stop"
       ]
     },
     {
@@ -1374,6 +1458,7 @@
       "url": "https://atamel.dev/posts/2026/10-26_testing_a2a_agents_with_a2a_cli/",
       "date": "2026-10-26",
       "summary": "In my Agent Protocols - MCP, A2A, A2UI, AG-UI post, I provided a high-level overview of the main agent protocols, including the Agent2Agent (A2A) Protocol. When building an A2A server, you need an easy way to test that its agent card is published properly and that it responds…",
+      "image": "https://atamel.dev/img/2026/a2a_cli_demo.gif",
       "tags": [
         "a2a",
         "a2ui",
@@ -1421,6 +1506,7 @@
       "url": "https://tomgreenaway.com/blog/gdpr-ai-skill",
       "date": "2026-10-25",
       "summary": "\"Everyone wants AI to do their laundry and not their art. Well, in the world of software engineering the equivalevnt of laundry is... GDPR compliance. So voilà, let's write an AI skill to do my proverbial laundry.\"",
+      "image": "",
       "tags": [
         "ai",
         "builders",
@@ -1452,23 +1538,42 @@
       "title": "Building rebaseable container images with Docker from scratch",
       "url": "https://wietsevenema.eu/blog/2026/building-rebaseable-images-with-docker/",
       "date": "2026-10-23",
-      "summary": "A hands-on look at how rebaseable container images are structured on Cloud Run, using Docker and FROM scratch.",
+      "summary": "When you enable automatic base image updates (or runtime rebasing) on Cloud Run, the platform patches operating system packages and language runtimes (such as Node.js or Python) without rebuilding your container image. The recommended way to use base image updates is to omit…",
+      "image": "https://wietsevenema.eu/blog/2026/building-rebaseable-images-with-docker/og-image.374b7166.png",
       "tags": [
         "cloud-run",
-        "google-cloud"
+        "google-cloud",
+        "python"
       ],
       "keywords": [
+        "automatic",
+        "base",
         "cloud",
         "cloud-run",
         "container",
         "docker",
+        "enable",
         "google-cloud",
-        "hands-on",
+        "image",
         "images",
+        "language",
+        "node",
+        "omit",
+        "operating",
+        "packages",
+        "patches",
+        "platform",
+        "python",
         "rebaseable",
+        "rebasing",
+        "rebuilding",
+        "recommended",
         "run",
+        "runtime",
+        "runtimes",
         "scratch",
-        "structured"
+        "system",
+        "updates"
       ]
     },
     {
@@ -1478,37 +1583,46 @@
       "title": "Cutting context window pollution with silent test runners",
       "url": "https://wietsevenema.eu/blog/2026/cutting-context-window-pollution-with-silent-makefiles/",
       "date": "2026-10-22",
-      "summary": "Dumping verbose test logs into an AI coding agent wastes context window space. Wrapping test commands in a silent Make macro suppresses noise on success while preserving full stack traces on failure.",
+      "summary": "Most AI coding agents send terminal output straight to the LLM context window. While human developers enjoy watching green checkmarks scroll past, an agent consumes every passing assertion as input tokens, which degrades performance and increases costs. To keep the context…",
+      "image": "https://wietsevenema.eu/blog/2026/cutting-context-window-pollution-with-silent-makefiles/og-image.b06fcdd9.png",
       "tags": [
+        "python",
         "testing"
       ],
       "keywords": [
         "agent",
+        "agents",
+        "assertion",
+        "checkmarks",
         "coding",
-        "commands",
+        "consumes",
         "context",
+        "costs",
         "cutting",
-        "dumping",
-        "failure",
-        "full",
-        "logs",
-        "macro",
-        "noise",
+        "degrades",
+        "developers",
+        "enjoy",
+        "green",
+        "human",
+        "increases",
+        "input",
+        "llm",
+        "output",
+        "passing",
+        "performance",
         "pollution",
-        "preserving",
+        "python",
         "runners",
+        "scroll",
+        "send",
         "silent",
-        "space",
-        "stack",
-        "success",
-        "suppresses",
+        "straight",
+        "terminal",
         "test",
         "testing",
-        "traces",
-        "verbose",
-        "wastes",
-        "window",
-        "wrapping"
+        "tokens",
+        "watching",
+        "window"
       ]
     },
     {
@@ -1519,6 +1633,7 @@
       "url": "https://glaforge.dev/posts/2026/10/21/the-emudhra-ca-compromise-why-your-jvm-is-vulnerable-and-how-to-fix-it/",
       "date": "2026-10-21",
       "summary": "Why browsers are already protected against the October 2026 eMudhra intermediate CA private key compromise while Java installations remain exposed, why deleting emSign from cacerts is not enough, and how to block all 16 compromised certificates via blocked.certs.",
+      "image": "",
       "tags": [
         "java",
         "security"
@@ -1562,6 +1677,7 @@
       "url": "https://atamel.dev/posts/2026/10-20_google_chat_unread_brief/",
       "date": "2026-10-20",
       "summary": "Coming to work every morning often means facing a wall of unread Google Chat messages from the night before across colleagues in different time zones. Skimming through every space and thread to catch up takes time.",
+      "image": "https://atamel.dev/img/2026/google_chat_unread_brief.png",
       "tags": [
         "apps-script",
         "gemini",
@@ -1605,6 +1721,7 @@
       "url": "https://tomgreenaway.com/blog/dynamicware",
       "date": "2026-10-16",
       "summary": "\"As tools become cheaper to build, they become more bespoke, more ephemeral, and finally more disposable... but thankfully games are not tools...\"",
+      "image": "",
       "tags": [
         "ai",
         "builders",
@@ -1638,6 +1755,7 @@
       "url": "https://atamel.dev/posts/2026/10-16_multi_conversation_agy_workspace/",
       "date": "2026-10-16",
       "summary": "Beyond coding projects, I use Antigravity (AGY) all the time for personal tasks and random day-to-day questions—like trip planning, tax research, quick scripts, or brainstorming. Rather than creating a separate project folder for every little topic, I keep a single project…",
+      "image": "https://atamel.dev/img/2026/multi_conversation_agy_workspace.png",
       "tags": [
         "agents",
         "antigravity",
@@ -1684,6 +1802,7 @@
       "url": "https://tomgreenaway.com/blog/eiffel-tower/paris-in-3d",
       "date": "2026-10-15",
       "summary": "When you live in Paris, you experience the city in two completely separate ways: the overground streets and the underground metro first created in 1900.",
+      "image": "https://tomgreenaway.com/blog/eiffel-tower/1.png",
       "tags": [
         "ai",
         "demos",
@@ -1717,26 +1836,29 @@
       "title": "Preventing port conflicts in git worktrees using directory hashing",
       "url": "https://wietsevenema.eu/blog/2026/avoiding-port-conflicts-when-using-git-worktree/",
       "date": "2026-10-14",
-      "summary": "Deterministic directory hashing calculates unique local port numbers from absolute filesystem paths, preventing port collisions in git worktrees without manual configuration.",
+      "summary": "Coding agents are making git worktree popular because worktrees let multiple agents work on the same repository at the same time without interfering with each other. Each branch is checked out in its own directory: if your main branch lives in main/, a feature-1 branch can sit…",
+      "image": "https://wietsevenema.eu/blog/2026/avoiding-port-conflicts-when-using-git-worktree/og-image.d4544111.png",
       "tags": [],
       "keywords": [
-        "absolute",
-        "calculates",
-        "collisions",
-        "configuration",
+        "agents",
+        "branch",
+        "checked",
+        "coding",
         "conflicts",
-        "deterministic",
         "directory",
-        "filesystem",
+        "feature-1",
         "git",
         "hashing",
-        "local",
-        "manual",
-        "numbers",
-        "paths",
+        "interfering",
+        "lives",
+        "main",
+        "multiple",
+        "popular",
         "port",
         "preventing",
-        "unique",
+        "repository",
+        "sit",
+        "worktree",
         "worktrees"
       ]
     },
@@ -1748,6 +1870,7 @@
       "url": "https://atamel.dev/posts/2026/10-13_modernizing_6_year_old_app_gemini_4/",
       "date": "2026-10-13",
       "summary": "Back in early 2020, I wrote a 4-part blog series on how a friend and I modernized Amathus, a Cyprus news aggregator app, using Google Cloud's serverless technologies.",
+      "image": "https://atamel.dev/img/2020/1____4YLe9k9T637eT1BI6r2wg.png",
       "tags": [
         "app-modernization",
         "cloud-run",
@@ -1796,6 +1919,7 @@
       "url": "https://tomgreenaway.com/blog/js13p",
       "date": "2026-10-09",
       "summary": "\"Every great game jam is defined by its constraint. When the tools evolve, the constraint has to evolve too.\"",
+      "image": "",
       "tags": [
         "ai",
         "game-dev",
@@ -1825,6 +1949,7 @@
       "url": "https://tomgreenaway.com/blog/new-race-condition/a2ui-and-the-planner-ladder",
       "date": "2026-10-07",
       "summary": "When we started building Race Condition for the Google Cloud Next Developer Keynote, one of the technologies we wanted to show off in a real application was A2UI (Agent-to-User Interface) – the declarative protocol where an AI agent streams structured UI components back to the…",
+      "image": "",
       "tags": [
         "a2ui",
         "ai",
@@ -1869,6 +1994,7 @@
       "url": "https://tomgreenaway.com/blog/adventure-io22/adventure-io22-accessibility",
       "date": "2026-10-01",
       "summary": "Most video games don't do much for blind and low-vision players. That's not a criticism, just the reality of the medium. Games are visual, real-time and spatial, and the usual accessibility toolkit (semantic HTML, alt text, a sensible tab order) assumes a document, not a world…",
+      "image": "",
       "tags": [
         "demos",
         "game-dev"
@@ -1913,6 +2039,7 @@
       "url": "https://tomgreenaway.com/blog/aiventure/robot-agentic-npcs",
       "date": "2026-09-30",
       "summary": "There's a pit of lava between you and a switch, and the only thing that can cross it is a small robot who follows you around like an overly keen puppy.",
+      "image": "",
       "tags": [
         "ai",
         "demos",
@@ -1945,6 +2072,7 @@
       "url": "https://glaforge.dev/posts/2026/09/28/crafting-a-devoxx-schedule-with-gemini-langchain4j-and-micronaut/",
       "date": "2026-09-28",
       "summary": "How I built an AI agent workflow using Gemini 3.5 Flash-Lite, LangChain4j parallel mappers on Java 25 virtual threads, and Micronaut to curate personalized, conflict-free conference schedules for Devoxx Belgium 2026.",
+      "image": "https://glaforge.dev/img/devoxx/devoxx-ai-schedule-architecture.svg",
       "tags": [
         "agents",
         "devoxx",
@@ -1987,6 +2115,7 @@
       "url": "https://glaforge.dev/posts/2026/09/24/multimodal-decision-models-with-diffusiongemma-jev-and-langchain4j/",
       "date": "2026-09-24",
       "summary": "How I adapted Matt Mastracci's djev and Daniel Lee's Cloud Run deployment to run multimodal visual classification on Blackwell GPUs, and proposed multimodal extensions to LangChain4j's StructuredDecisionModel.",
+      "image": "https://glaforge.dev/img/gemma/jev-question-types.svg",
       "tags": [
         "cloud-run",
         "decision-models",
@@ -2037,6 +2166,7 @@
       "url": "https://glaforge.dev/posts/2026/09/24/gemini-3-8-flash-tts-and-custom-voices-with-the-interactions-java-sdk/",
       "date": "2026-09-24",
       "summary": "How to use the newly released Gemini 3.8 Flash TTS models, design custom voices, clone voices, and synthesize speech using the Gemini Interactions Java SDK v2.0.2.",
+      "image": "",
       "tags": [
         "audio",
         "gemini",
@@ -2076,6 +2206,7 @@
       "url": "https://glaforge.dev/posts/2026/09/23/running-local-gemma-models-with-litert-and-antigravity-java-sdk/",
       "date": "2026-09-23",
       "summary": "How to run local Gemma models on-device using LiteRT-LM and connect to them with the newly released Antigravity Java SDK v0.2.17, reaching full parity with Python SDK v0.1.18.",
+      "image": "",
       "tags": [
         "ai-agents",
         "antigravity",
@@ -2116,6 +2247,7 @@
       "url": "https://atamel.dev/posts/2026/09-22_scheduling_tasks_agy/",
       "date": "2026-09-22",
       "summary": "Antigravity (AGY) allows you to schedule instructions to run on a recurring schedule or one-time timer. However, it has two different ways of scheduling that results in two different behaviors.",
+      "image": "https://atamel.dev/img/2026/scheduling_tasks_in_antigravity.png",
       "tags": [
         "agents",
         "antigravity",
@@ -2150,6 +2282,7 @@
       "url": "https://atamel.dev/posts/2026/09-14_agent_permissions_agy/",
       "date": "2026-09-14",
       "summary": "Antigravity (AGY) has an extensive permission system that defines how the agent should behave and what it has access to. However, these permissions are scattered across different settings and saved in various files that might make reasoning them difficult.",
+      "image": "https://atamel.dev/img/2026/agent_permissions_summary.png",
       "tags": [
         "agents",
         "antigravity",
@@ -2188,6 +2321,7 @@
       "url": "https://glaforge.dev/posts/2026/09/13/sharing-a-git-backed-obsidian-vault-across-computers/",
       "date": "2026-09-12",
       "summary": "How to avoid constant merge conflicts, line ending discrepancies, and sync friction when sharing an Obsidian vault across multiple computers using Git.",
+      "image": "",
       "tags": [
         "git",
         "obsidian",
@@ -2224,6 +2358,7 @@
       "url": "https://glaforge.dev/posts/2026/09/07/antigravity-brain-visualizer-v0-6-0-single-pass-analysis-artifacts-and-diffs/",
       "date": "2026-09-07",
       "summary": "Upgrading the Antigravity Brain Visualizer to v0.6.0 with single-pass conversation analysis via Gemini 3.8 Flash, a dedicated artifacts viewer, git checkpoint diffs, subagent navigation, and token cost estimation.",
+      "image": "https://glaforge.dev/img/antigravity-brain-visualizer/banner-v060.png",
       "tags": [
         "agentic-development",
         "ai-agents",
@@ -2274,6 +2409,7 @@
       "url": "https://glaforge.dev/posts/2026/09/02/comparing-the-official-google-genai-sdk-and-my-gemini-interactions-java-sdk/",
       "date": "2026-09-02",
       "summary": "Comparing the official Google GenAI Java SDK's support of Gemini Interactions with my unofficial Java SDK.",
+      "image": "",
       "tags": [
         "ai-agents",
         "gemini",
@@ -2307,6 +2443,7 @@
       "url": "https://atamel.dev/posts/2026/08-21_where_agy_configuration_summary/",
       "date": "2026-08-21",
       "summary": "Where does Antigravity look for Skills?",
+      "image": "",
       "tags": [
         "agents",
         "antigravity",
@@ -2329,6 +2466,7 @@
       "url": "https://atamel.dev/posts/2026/08-20_where_agy_agents/",
       "date": "2026-08-20",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "https://atamel.dev/img/2026/agy_agents_chat.png",
       "tags": [
         "agents",
         "antigravity",
@@ -2351,6 +2489,7 @@
       "url": "https://atamel.dev/posts/2026/08-18_where_agy_plugins/",
       "date": "2026-08-18",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "https://atamel.dev/img/2026/agy_plugins_token_usage.png",
       "tags": [
         "agents",
         "antigravity",
@@ -2374,6 +2513,7 @@
       "url": "https://atamel.dev/posts/2026/08-13_where_agy_sidecars/",
       "date": "2026-08-13",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "",
       "tags": [
         "agents",
         "antigravity",
@@ -2397,6 +2537,7 @@
       "url": "https://glaforge.dev/posts/2026/07/31/the-unofficial-antigravity-sdk-for-java/",
       "date": "2026-07-31",
       "summary": "An unofficial Java SDK for Google Antigravity, enabling Java developers to build custom AI agents with native harness integration, tool calling, reactive token streaming, and MCP support.",
+      "image": "https://glaforge.dev/img/antigravity/antigravity-surfaces.jpg",
       "tags": [
         "agent-skills",
         "ai-agents",
@@ -2440,6 +2581,7 @@
       "url": "https://glaforge.dev/posts/2026/07/25/running-gemma-4-locally-on-mac-benchmarking-qxotic-jinfer-llama-cpp-mlx-and-connecting-java-25-with-langchain4j/",
       "date": "2026-07-25",
       "summary": "Benchmark Gemma 4 locally on Apple Silicon using Qxotic Jinfer, llama.cpp, and MLX, and connect Java 25 with LangChain4j.",
+      "image": "",
       "tags": [
         "artificial-intelligence",
         "gemma",
@@ -2481,6 +2623,7 @@
       "url": "https://glaforge.dev/posts/2026/07/24/antigravity-brain-visualizer-now-with-a-contextual-smart-chat/",
       "date": "2026-07-24",
       "summary": "Transforming the Antigravity Brain Visualizer from a log viewer into an interactive diagnostic co-pilot with contextual AI chat and automatic Agent Skill generation.",
+      "image": "https://glaforge.dev/img/antigravity-brain-visualizer/session_assistant_drawer.png",
       "tags": [
         "agent-skills",
         "agentic-development",
@@ -2527,6 +2670,7 @@
       "url": "https://glaforge.dev/posts/2026/07/21/open-reasoning-format-encoding-and-remembering-agentic-behavior/",
       "date": "2026-07-21",
       "summary": "Discover the Open Reasoning Format (ORF), a file-based specification enabling AI coding agents to record and retrieve operational playbooks across sessions without servers.",
+      "image": "https://glaforge.dev/img/open-reasoning-format/logo.png",
       "tags": [
         "agentic-development",
         "ai-agents",
@@ -2568,6 +2712,7 @@
       "url": "https://glaforge.dev/posts/2026/07/16/selfware-building-my-own-text-editor-without-knowing-swift/",
       "date": "2026-07-16",
       "summary": "Explore the concept of Selfware by building SwiftEd, a tailored native macOS text editor, using Antigravity without prior Swift knowledge.",
+      "image": "https://glaforge.dev/img/antigravity/screenshot.png",
       "tags": [
         "antigravity",
         "generative-ai",
@@ -2600,6 +2745,7 @@
       "url": "https://atamel.dev/posts/2026/07-16_where_agy_hooks/",
       "date": "2026-07-16",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "",
       "tags": [
         "agents",
         "antigravity",
@@ -2623,6 +2769,7 @@
       "url": "https://atamel.dev/posts/2026/07-13_where_agy_rules_workflows/",
       "date": "2026-07-13",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "https://atamel.dev/img/2026/agy_ide_rules_workflows.png",
       "tags": [
         "agents",
         "antigravity",
@@ -2647,6 +2794,7 @@
       "url": "https://atamel.dev/posts/2026/07-10_where_agy_mcp_servers/",
       "date": "2026-07-10",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "",
       "tags": [
         "agents",
         "antigravity",
@@ -2671,24 +2819,35 @@
       "title": "A fast way to get started with Antigravity SDK on Google Cloud",
       "url": "https://wietsevenema.eu/blog/2026/a-fast-way-to-get-started-with-antigravity-sdk/",
       "date": "2026-07-08",
-      "summary": "Learn how to run an interactive agent loop with Antigravity SDK.",
+      "summary": "Antigravity SDK by Google is a framework for building AI agents that uses the same underlying agent harness powering the Antigravity CLI, IDE, and desktop application. I'll show you how to get started with it on Google Cloud and run an interactive agent loop locally for…",
+      "image": "https://wietsevenema.eu/blog/2026/a-fast-way-to-get-started-with-antigravity-sdk/og-image.f9d983ef.png",
       "tags": [
         "antigravity",
         "google-cloud"
       ],
       "keywords": [
         "agent",
+        "agents",
         "antigravity",
+        "application",
+        "cli",
         "cloud",
+        "desktop",
         "fast",
+        "framework",
         "google",
         "google-cloud",
+        "harness",
+        "ide",
         "interactive",
-        "learn",
+        "locally",
         "loop",
+        "powering",
         "run",
         "sdk",
-        "started"
+        "started",
+        "underlying",
+        "uses"
       ]
     },
     {
@@ -2699,6 +2858,7 @@
       "url": "https://atamel.dev/posts/2026/07-01_where_agy_agent_skills/",
       "date": "2026-07-02",
       "summary": "This post blog is part of a series, see Summary : Where does Antigravity look for configurations?",
+      "image": "",
       "tags": [
         "agent-skills",
         "agents",
@@ -2725,6 +2885,7 @@
       "url": "https://glaforge.dev/posts/2026/07/01/of-skills-and-loops-with-ai-assistance/",
       "date": "2026-07-01",
       "summary": "Learn how Agent Skills and Loop Engineering with Antigravity dramatically accelerate technical writing and automated codelab validation.",
+      "image": "",
       "tags": [
         "agent-skills",
         "ai-agents",
@@ -2761,6 +2922,7 @@
       "url": "https://glaforge.dev/posts/2026/06/30/creating-images-and-videos-in-java-with-the-new-nano-banana-and-omni-models/",
       "date": "2026-06-30",
       "summary": "Generate images with Nano Banana 2 Lite and videos with Gemini Omni Flash in Java using the Gemini Interactions API SDK.",
+      "image": "https://glaforge.dev/img/gemini/interactions/nano-banana.png",
       "tags": [
         "gemini",
         "gemini-interactions-api",
@@ -2797,6 +2959,7 @@
       "url": "https://glaforge.dev/posts/2026/06/24/gemini-interactions-api-now-ga-exploring-the-release-candidate-of-my-java-sdk/",
       "date": "2026-06-24",
       "summary": "Explore v1.0.0-RC1 of the Gemini Interactions API Java SDK, featuring Google Cloud Vertex AI support, simplified output helpers, remote sandbox file management, and Agent Skills.",
+      "image": "",
       "tags": [
         "agent-skills",
         "ai-agents",
@@ -2848,6 +3011,7 @@
       "url": "https://glaforge.dev/posts/2026/06/14/how-i-vibecoded-a-philosophy-prep-app-with-ai-studio-and-gemini/",
       "date": "2026-06-14",
       "summary": "Build an interactive study web app for exam prep by vibe coding with Google AI Studio and Gemini multimodal handwritten OCR.",
+      "image": "https://glaforge.dev/img/philosophia-app/match-quiz.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -2884,6 +3048,7 @@
       "url": "https://glaforge.dev/posts/2026/06/11/antigravity-brain-visualizer/",
       "date": "2026-06-11",
       "summary": "Understand autonomous AI behavior by visually parsing and exploring long session transcripts with the interactive Antigravity Brain Visualizer.",
+      "image": "https://glaforge.dev/img/antigravity-brain-visualizer/session-sidebar.png",
       "tags": [
         "agentic-development",
         "ai-agents",
@@ -2923,6 +3088,7 @@
       "url": "https://glaforge.dev/posts/2026/06/07/customizing-antigravity-cli-title-and-statusline/",
       "date": "2026-06-07",
       "summary": "Customize the Antigravity CLI terminal title and status line dynamically using shell scripts, jq, and real-time JSON telemetry payloads.",
+      "image": "https://glaforge.dev/img/antigravity/cli-status-idle.webp",
       "tags": [
         "agentic-development",
         "ai-agents",
@@ -2963,6 +3129,7 @@
       "url": "https://glaforge.dev/posts/2026/05/31/iterating-on-frontend-design-with-stitch-and-antigravity-cli/",
       "date": "2026-05-31",
       "summary": "Overhaul a web application's frontend UI rapidly with Google Stitch and Antigravity CLI, bridging the gap between backend logic and modern design.",
+      "image": "https://glaforge.dev/img/gwc/gwc-old.jpg",
       "tags": [
         "agentic-development",
         "ai-agents",
@@ -3004,35 +3171,45 @@
       "title": "How runtime rebasing works on Cloud Run",
       "url": "https://wietsevenema.eu/blog/2026/how-rebasing-works-on-cloud-run/",
       "date": "2026-05-28",
-      "summary": "Cloud Run patches operating system packages and language runtimes without rebuilding your container image by keeping your application layers separate and rebasing them onto a patched base image at startup.",
+      "summary": "The endless cycle of monitoring container images for security vulnerabilities, rebuilding, and redeploying is a chore I try to skip. When you enable automatic base image updates, Cloud Run patches operating system (OS) packages and language runtimes (such as Node.js or Python)…",
+      "image": "https://wietsevenema.eu/blog/2026/how-rebasing-works-on-cloud-run/og-image.0915a32e.png",
       "tags": [
         "cloud-run",
-        "google-cloud"
+        "google-cloud",
+        "python"
       ],
       "keywords": [
-        "application",
+        "automatic",
         "base",
+        "chore",
         "cloud",
         "cloud-run",
         "container",
+        "cycle",
+        "enable",
+        "endless",
         "google-cloud",
         "image",
-        "keeping",
+        "images",
         "language",
-        "layers",
-        "onto",
+        "monitoring",
+        "node",
         "operating",
         "packages",
-        "patched",
         "patches",
+        "python",
         "rebasing",
         "rebuilding",
+        "redeploying",
         "run",
         "runtime",
         "runtimes",
-        "separate",
-        "startup",
-        "system"
+        "security",
+        "skip",
+        "system",
+        "try",
+        "updates",
+        "vulnerabilities"
       ]
     },
     {
@@ -3043,6 +3220,7 @@
       "url": "https://glaforge.dev/posts/2026/05/21/wiring-adk-kotlin-agents-in-an-android-application/",
       "date": "2026-05-21",
       "summary": "A step-by-step guide to integrating AI agents into an Android application using ADK for Kotlin, from configuring dependencies to ViewModel binding.",
+      "image": "https://glaforge.dev/img/adk/io-session-android-adk-kotlin.jpg",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -3076,6 +3254,7 @@
       "url": "https://glaforge.dev/posts/2026/05/21/managed-agents-with-the-gemini-interactions-java-sdk/",
       "date": "2026-05-21",
       "summary": "Run autonomous AI agents inside secure, ephemeral cloud sandboxes with the Gemini API Managed Agents feature using the Interactions Java SDK.",
+      "image": "",
       "tags": [
         "ai-agents",
         "gemini",
@@ -3111,29 +3290,39 @@
       "title": "How to set up a custom domain and HTTPS redirects on Cloud Run",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-external-lb-http-to-https/",
       "date": "2026-05-18",
-      "summary": "Use these gcloud commands to configure a custom domain for a Cloud Run service with a managed SSL certificate and an HTTP-to-HTTPS redirect.",
+      "summary": "I'll show you how to set up a custom domain for a Cloud Run service using Cloud Load Balancing instead of the default .run.app URL. Other options include Firebase Hosting or a third-party CDN (Cloud Run's built-in domain mapping is in preview and not recommended for production).",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-external-lb-http-to-https/og-image.38c277d5.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
-        "certificate",
+        "app",
+        "balancing",
+        "built-in",
+        "cdn",
         "cloud",
         "cloud-run",
-        "commands",
-        "configure",
         "custom",
+        "default",
         "domain",
-        "gcloud",
+        "firebase",
         "google-cloud",
-        "http-to-https",
+        "hosting",
         "https",
-        "managed",
-        "redirect",
+        "include",
+        "instead",
+        "load",
+        "mapping",
+        "options",
+        "preview",
+        "production",
+        "recommended",
         "redirects",
         "run",
         "service",
-        "ssl"
+        "third-party",
+        "url"
       ]
     },
     {
@@ -3144,6 +3333,7 @@
       "url": "https://glaforge.dev/posts/2026/04/16/streaming-gemini-3-1-expressive-new-tts-model-in-java/",
       "date": "2026-04-16",
       "summary": "Stream expressive text-to-speech audio in Java using Gemini 3.1 Flash TTS, steering emotion and tone with inline tags and director notes.",
+      "image": "",
       "tags": [
         "gemini",
         "gemini-interactions-api",
@@ -3179,7 +3369,8 @@
       "title": "Cloud Run at Cloud Next 2026",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-at-cloud-next-2026/",
       "date": "2026-04-13",
-      "summary": "A guide to the most promising Cloud Run sessions at Google Cloud Next 2026 in Las Vegas.",
+      "summary": "Google Cloud Next 2026 is just around the corner, and I've spent the morning filtering through the hundreds of sessions to find the ones most relevant to Cloud Run, so you don't have to!",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-at-cloud-next-2026/og-image.c621147c.png",
       "tags": [
         "cloud-run",
         "google-cloud"
@@ -3187,14 +3378,19 @@
       "keywords": [
         "cloud",
         "cloud-run",
+        "corner",
+        "don",
+        "filtering",
+        "find",
         "google",
         "google-cloud",
-        "guide",
-        "las",
-        "promising",
+        "hundreds",
+        "morning",
+        "ones",
+        "relevant",
         "run",
         "sessions",
-        "vegas"
+        "spent"
       ]
     },
     {
@@ -3205,6 +3401,7 @@
       "url": "https://glaforge.dev/posts/2026/04/11/a-simple-coding-agent-in-a-loop-with-langchain4j-jbang-and-gemini/",
       "date": "2026-04-11",
       "summary": "Build a minimalist, autonomous coding agent loop in Java using Gemini, LangChain4j, and JBang while balancing simplicity and execution security.",
+      "image": "https://glaforge.dev/img/gemini-cli/aiservice-vs-agentic-supervisor.jpg",
       "tags": [
         "ai-agents",
         "gemini",
@@ -3240,29 +3437,39 @@
       "title": "Automating OS patches on Cloud Run",
       "url": "https://wietsevenema.eu/blog/2026/cloud-run-automatic-base-image-updates/",
       "date": "2026-04-02",
-      "summary": "Cloud Run's automatic base image updates keep your services patched against OS vulnerabilities with zero downtime and zero developer intervention.",
+      "summary": "I've always liked Cloud Run because it lets me mostly ignore managing container infrastructure. All I have to do is provide a container image, and Cloud Run makes sure it starts when needed. If I'm deploying a web service, it provides me with an HTTPS endpoint and load…",
+      "image": "https://wietsevenema.eu/blog/2026/cloud-run-automatic-base-image-updates/og-image.8369e419.png",
       "tags": [
         "cloud-run",
         "google-cloud"
       ],
       "keywords": [
-        "automatic",
         "automating",
-        "base",
         "cloud",
         "cloud-run",
-        "developer",
-        "downtime",
+        "container",
+        "deploying",
+        "endpoint",
         "google-cloud",
+        "https",
+        "ignore",
         "image",
-        "intervention",
-        "patched",
+        "infrastructure",
+        "lets",
+        "liked",
+        "load",
+        "makes",
+        "managing",
+        "mostly",
+        "needed",
         "patches",
+        "provide",
+        "provides",
         "run",
-        "services",
-        "updates",
-        "vulnerabilities",
-        "zero"
+        "service",
+        "starts",
+        "sure",
+        "web"
       ]
     },
     {
@@ -3273,6 +3480,7 @@
       "url": "https://glaforge.dev/posts/2026/04/02/an-adk-java-agent-powered-by-gemma-4/",
       "date": "2026-04-02",
       "summary": "Explore three methods to configure ADK Java agents with DeepMind's powerful Gemma 4 model, including Google AI Studio and LangChain4j integration.",
+      "image": "",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -3311,6 +3519,7 @@
       "url": "https://glaforge.dev/posts/2026/03/30/building-my-comic-trip-agent-with-adk-java-1-0/",
       "date": "2026-03-30",
       "summary": "Discover how to build a creative AI agent in Java using ADK 1.0, Gemini, and Google Maps to transform travel photos into vibrant comic strips.",
+      "image": "https://glaforge.dev/img/comic-trip/comic-trip-1.jpg",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -3350,6 +3559,7 @@
       "url": "https://atamel.dev/posts/2026/03-30_a2ui_with_adk/",
       "date": "2026-03-30",
       "summary": "In my Agent Protocols - MCP, A2A, A2UI, AG-UI post, I provided a high-level overview of some of the main agent protocols: MCP, A2A, A2UI, and AG-UI. In the Agent-User Interaction Protocol (AG-UI) with Agent Development Kit (ADK) post, I zoomed into the AG-UI protocol and showed…",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/raw/main/samples/protocols/a2ui/images/a2ui.png",
       "tags": [
         "a2a",
         "a2ui",
@@ -3389,6 +3599,7 @@
       "url": "https://glaforge.dev/posts/2026/03/25/generating-music-with-lyria-3-and-the-gemini-interactions-java-sdk/",
       "date": "2026-03-25",
       "summary": "Create engaging songs and instrumental tracks using DeepMind's Lyria 3 model in Java with the Gemini Interactions API SDK.",
+      "image": "https://storage.googleapis.com/generativeai-downloads/images/groceries.jpeg",
       "tags": [
         "gemini",
         "gemini-interactions-api",
@@ -3423,6 +3634,7 @@
       "url": "https://atamel.dev/posts/2026/03-23_agui_with_adk/",
       "date": "2026-03-23",
       "summary": "In my previous post, I provided a high-level overview of some of the main agent protocols: MCP, A2A, A2UI, and AG-UI. In this post, I will zoom into the AG-UI protocol and show how it can be used with Google's Agent Development Kit (ADK).",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/raw/main/samples/protocols/ag-ui/adk/images/agui-and-adk.png",
       "tags": [
         "a2a",
         "a2ui",
@@ -3464,6 +3676,7 @@
       "url": "https://glaforge.dev/posts/2026/03/22/extracting-json-from-llm-chatter-with-jsonspotter/",
       "date": "2026-03-22",
       "summary": "Extract clean, balanced JSON data from messy LLM conversational output effortlessly in Java with the JsonSpotter recursive descent parser library.",
+      "image": "",
       "tags": [
         "generative-ai",
         "java",
@@ -3501,6 +3714,7 @@
       "url": "https://atamel.dev/posts/2026/03-17_agent_protocols_mcp_a2a_a2ui_agui/",
       "date": "2026-03-17",
       "summary": "It feels like every other month, there is a new agent protocol and it’s getting hard to keep track of which protocol is used when. Recently, I looked into some of the main agent protocols and in this post, I will provide a high-level overview of MCP, A2A, A2UI, and AG-UI.",
+      "image": "https://raw.githubusercontent.com/meteatamel/genai-beyond-basics/main/samples/protocols/images/mcp-a2a-a2ui-agui.png",
       "tags": [
         "a2a",
         "a2ui",
@@ -3539,6 +3753,7 @@
       "url": "https://atamel.dev/posts/2026/02-13_codelab_gemini_for_developers/",
       "date": "2026-02-13",
       "summary": "The Gemini ecosystem has evolved into a comprehensive suite of models, tools, and APIs. Whether you are \"vibe-coding\" a web app or deploying enterprise-grade agents, navigating the options can be overwhelming.",
+      "image": "https://atamel.dev/img/2026/codelab_gemini_for_developers.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -3578,6 +3793,7 @@
       "url": "https://glaforge.dev/posts/2026/02/11/zero-boilerplate-java-stdio-mcp-servers-with-langchain4j-and-jbang/",
       "date": "2026-02-11",
       "summary": "Build standalone, zero-boilerplate local MCP servers over STDIO in Java using LangChain4j and JBang for seamless agentic integration.",
+      "image": "https://glaforge.dev/img/mcp/mcp-jbang-lc4j.jpg",
       "tags": [
         "generative-ai",
         "java",
@@ -3615,6 +3831,7 @@
       "url": "https://glaforge.dev/posts/2026/02/10/advanced-rag-understanding-reciprocal-rank-fusion-in-hybrid-search/",
       "date": "2026-02-10",
       "summary": "Improve Retrieval-Augmented Generation outcomes by merging vector and BM25 scores using Reciprocal Rank Fusion (RRF) in Hybrid Search pipelines.",
+      "image": "https://glaforge.dev/img/rag/rrf-simulator.jpg",
       "tags": [
         "generative-ai",
         "java",
@@ -3655,6 +3872,7 @@
       "url": "https://glaforge.dev/posts/2026/02/09/decoded-how-google-ai-studio-securely-proxies-gemini-api-requests/",
       "date": "2026-02-09",
       "summary": "A deep dive into how Google AI Studio’s transparent proxy architecture securely hides your Gemini API key from the frontend on Cloud Run.",
+      "image": "https://glaforge.dev/img/nano-banana/gloops-tokens-consumed.jpg",
       "tags": [
         "architecture",
         "cloud-run",
@@ -3694,6 +3912,7 @@
       "url": "https://glaforge.dev/posts/2026/02/06/latest-gemini-and-nano-banana-enhancements-in-langchain4j/",
       "date": "2026-02-06",
       "summary": "Discover the latest LangChain4j enhancements, featuring new GoogleAiGeminiImageModel integrations for Nano Banana image generation and editing.",
+      "image": "https://glaforge.dev/img/nano-banana/paris_weather_illustration.jpg",
       "tags": [
         "gemini",
         "generative-ai",
@@ -3728,6 +3947,7 @@
       "url": "https://glaforge.dev/posts/2026/02/04/researching-topics-in-the-age-of-ai-rock-solid-webhooks-case-study/",
       "date": "2026-02-04",
       "summary": "Revisiting Webhook best practices by testing the capabilities of the Deep Research AI agent to explore resilient deployment architectures.",
+      "image": "https://glaforge.dev/img/gemini/webhooks-sketchnote.jpg",
       "tags": [
         "gemini",
         "generative-ai",
@@ -3768,6 +3988,7 @@
       "url": "https://atamel.dev/posts/2026/02-03_gemini_interactions_api/",
       "date": "2026-02-03",
       "summary": "GenAI is rapidly moving from simple \"prompt-and-response\" patterns to complex, agentic workflows. To support this shift, Google recently introduced the Interactions API, a new unified foundation designed specifically for building with both models and agents.",
+      "image": "https://raw.githubusercontent.com/meteatamel/genai-samples/main/vertexai/interactions-api/hero_gemini_interactions_api.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -3810,6 +4031,7 @@
       "url": "https://glaforge.dev/posts/2026/01/30/a-javelit-frontend-for-the-deep-research-agent/",
       "date": "2026-01-30",
       "summary": "Create a user-friendly Java-based frontend for a Deep Research AI agent workflow using Javelit, integrating topic exploration and sketch generation.",
+      "image": "https://glaforge.dev/img/gemini/interactions/dr-jt/agent-1.jpg",
       "tags": [
         "generative-ai",
         "java",
@@ -3844,6 +4066,7 @@
       "url": "https://cloud.google.com/blog/topics/developers-practitioners/introducing-google-cloud-vertex-ai-extensions-for-net",
       "date": "2026-01-30",
       "summary": "In October 2024, Microsoft announced the Microsoft.Extensions.AI.Abstractions and Microsoft.Extensions.AI libraries for .NET. These libraries provide the .NET ecosystem with essential abstractions for integrating AI services into .NET applications from various providers such as…",
+      "image": "https://cloud.google.com/img/2026/introducing_vertexai_extensions_msft.png",
       "tags": [
         "dotnet",
         "generative-ai",
@@ -3882,6 +4105,7 @@
       "url": "https://atamel.dev/posts/2026/01-19_parallel_agents_antigravity/",
       "date": "2026-01-19",
       "summary": "Google Antigravity transforms your regular IDE into an agentic development platform. In my previous blog posts, I showed some of the unique features of Antigravity compared to a regular IDE. In today’s blog post, I’ll talk about what makes Antigravity truly unique: Its ability…",
+      "image": "https://atamel.dev/img/2026/parallel_agents_antigravity.jpg",
       "tags": [
         "antigravity",
         "generative-ai",
@@ -3919,6 +4143,7 @@
       "url": "https://glaforge.dev/posts/2026/01/18/implementing-an-arxiv-mcp-server-with-quarkus-in-java/",
       "date": "2026-01-18",
       "summary": "Build an arXiv MCP server using Quarkus in Java to seamlessly share resources, tools, and prompts with AI agents and Large Language Models.",
+      "image": "https://glaforge.dev/img/gemini-cli/mcp-server/arxiv-mcp-0.png",
       "tags": [
         "generative-ai",
         "java",
@@ -3955,15 +4180,22 @@
       "title": "More writing in 2026",
       "url": "https://wietsevenema.eu/blog/2026/more-writing-in-2026/",
       "date": "2026-01-06",
-      "summary": "I decided to commit to writing more on this blog in 2026 because writing helps me think clearly, and I've not been doing it enough lately.",
+      "summary": "It's the first week of January, the usual time to reflect and make plans. I've decided to spend 2026 writing more, here, on this blog. I need the discipline of writing to help me think clearly, and I haven't been doing it enough.",
+      "image": "https://wietsevenema.eu/blog/2026/more-writing-in-2026/og-image.53f3b641.png",
       "tags": [],
       "keywords": [
         "clearly",
-        "commit",
         "decided",
+        "discipline",
         "enough",
-        "helps",
-        "lately"
+        "haven",
+        "help",
+        "january",
+        "plans",
+        "reflect",
+        "spend",
+        "usual",
+        "week"
       ]
     },
     {
@@ -3974,6 +4206,7 @@
       "url": "https://glaforge.dev/posts/2026/01/03/building-a-research-assistant-with-the-interactions-api-in-java/",
       "date": "2026-01-03",
       "summary": "Follow a comprehensive tutorial to build a powerful AI research assistant in Java using the Gemini 3 Interactions API and Deep Research agent.",
+      "image": "https://glaforge.dev/img/gemini/interactions/research_agent_workflow_infographic.png",
       "tags": [
         "gemini",
         "gemini-interactions-api",
@@ -4006,27 +4239,30 @@
       "title": "2025 in review",
       "url": "https://wietsevenema.eu/blog/2025/2025-year-in-review/",
       "date": "2025-12-28",
-      "summary": "A summary of my 2025 writing, focusing on Gemini CLI, Agent Development Kit, and Python data visualization.",
+      "summary": "I started 2025 being rather skeptical about LLMs, and now I use them all the time. The most impactful moment for me was when I realized how capable frontier models have become at coding. Today, I do most of my coding with Gemini 3 and in Gemini CLI, which has allowed me to…",
+      "image": "https://wietsevenema.eu/blog/2025/2025-year-in-review/og-image.9188fb6b.png",
       "tags": [
-        "adk",
         "gemini",
-        "gemini-cli",
-        "python"
+        "gemini-cli"
       ],
       "keywords": [
-        "adk",
-        "agent",
+        "allowed",
+        "become",
+        "capable",
         "cli",
-        "data",
-        "development",
-        "focusing",
+        "coding",
+        "frontier",
         "gemini",
         "gemini-cli",
-        "kit",
-        "python",
+        "impactful",
+        "llms",
+        "models",
+        "moment",
+        "rather",
+        "realized",
         "review",
-        "summary",
-        "visualization"
+        "skeptical",
+        "started"
       ]
     },
     {
@@ -4037,6 +4273,7 @@
       "url": "https://glaforge.dev/posts/2025/12/15/implementing-the-interactions-api-with-antigravity/",
       "date": "2025-12-15",
       "summary": "Implement Google's Interactions API for Gemini agents, simplifying state management with a Java solution built using Antigravity.",
+      "image": "https://glaforge.dev/img/antigravity/inbox.png",
       "tags": [
         "ai-agents",
         "antigravity",
@@ -4074,6 +4311,7 @@
       "url": "https://atamel.dev/posts/2025/12-10_antigravity_provide_feedback/",
       "date": "2025-12-10",
       "summary": "At the heart of Google Antigravity is its ability to effortlessly gather your feedback at every stage of the experience. In this blog post, I will show you all the different ways you can provide feedback to Antigravity.",
+      "image": "https://atamel.dev/img/2025/antigravity_provide_feedback_outline.png",
       "tags": [
         "antigravity",
         "generative-ai",
@@ -4104,6 +4342,7 @@
       "url": "https://atamel.dev/posts/2025/12-01_antigravity_editor_tips/",
       "date": "2025-12-01",
       "summary": "Google Antigravity is an agentic development platform where you have your familiar code editor along with a powerful agent on the side. In today's post, I want to show you some tips and tricks for the code editor.",
+      "image": "https://atamel.dev/img/2025/antigravity_tips_and_tricks.png",
       "tags": [
         "antigravity",
         "generative-ai",
@@ -4136,6 +4375,7 @@
       "url": "https://atamel.dev/posts/2025/11-25_customize_antigravity_rules_workflows/",
       "date": "2025-11-25",
       "summary": "Google Antigravity was announced last week as the next generation agentic IDE. I'm very impressed with it so far. It already helped me to upgrade my blog to the latest Hugo (that I've been putting off for a long time). It even recognized that some of the shortcodes (eg…",
+      "image": "https://antigravity.google/assets/image/blog/introducing-antigravity-1.jpg",
       "tags": [
         "antigravity",
         "generative-ai",
@@ -4173,29 +4413,31 @@
       "title": "Prototyping better charts with Gemini 3 and Nano Banana Pro",
       "url": "https://wietsevenema.eu/blog/2025/prototyping-better-charts-with-gemini-3-and-nano-banana-pro/",
       "date": "2025-11-24",
-      "summary": "I used the newly released Gemini 3 to redesign a confusing sleep tracker chart. Here is how it analyzed the flaws and generated a clearer visualization.",
+      "summary": "I check my sleep tracker app every morning. I love data visualization, and one chart in this app always confuses me. Here is a screenshot:",
+      "image": "https://wietsevenema.eu/blog/2025/prototyping-better-charts-with-gemini-3-and-nano-banana-pro/og-image.cafecd76.png",
       "tags": [
+        "data-visualization",
         "gemini",
         "nano-banana"
       ],
       "keywords": [
-        "analyzed",
+        "app",
         "banana",
         "better",
         "chart",
         "charts",
-        "clearer",
-        "confusing",
-        "flaws",
+        "check",
+        "confuses",
+        "data",
+        "data-visualization",
         "gemini",
-        "generated",
+        "love",
+        "morning",
         "nano",
         "nano-banana",
-        "newly",
         "pro",
         "prototyping",
-        "redesign",
-        "released",
+        "screenshot",
         "sleep",
         "tracker",
         "visualization"
@@ -4209,6 +4451,7 @@
       "url": "https://glaforge.dev/posts/2025/11/21/gemini-is-cooking-bananas-under-antigravity/",
       "date": "2025-11-21",
       "summary": "Discover Google's latest announcements, featuring Gemini 3 Pro's advanced multimodal, agentic AI capabilities and widespread integration.",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/gemini_3_table_final_HLE_Tools_on.gif",
       "tags": [
         "ai-agents",
         "antigravity",
@@ -4248,6 +4491,7 @@
       "url": "https://atamel.dev/posts/2025/11-14_easy_rag_file_search_tool_gemini/",
       "date": "2025-11-13",
       "summary": "The Gemini team at Google recently announced the File Search Tool, a fully managed RAG system built directly into the Gemini API as a simple, integrated, and scalable way to ground Gemini. I gave it a try and I’m impressed how easy it is to use to ground Gemini with your own…",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FileSearch-Keyword_RD2-V01.width-1200.format-webp.webp",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4293,6 +4537,7 @@
       "url": "https://glaforge.dev/posts/2025/11/12/finding-related-articles-with-vector-embedding-models/",
       "date": "2025-11-12",
       "summary": "Learn to implement a 'Similar Articles' section on your blog using AI vector embeddings and Gemini for powerful semantic document similarity.",
+      "image": "",
       "tags": [
         "embedding-models",
         "gemini",
@@ -4333,6 +4578,7 @@
       "url": "https://atamel.dev/posts/2025/11-03_quick_guide_adk_callbacks/",
       "date": "2025-11-03",
       "summary": "I've been exploring the Agent Developer Kit (ADK) and its powerful callbacks feature. In this blog post, I want to outline what callbacks are and provide a sample agent with all the callbacks implemented for a quick reference and testing.",
+      "image": "https://camo.githubusercontent.com/ac83e8fdc420783c1b61db0bdbb4ce5d8aba4a60d81a423f604ee688c5337558/68747470733a2f2f676f6f676c652e6769746875622e696f2f61646b2d646f63732f6173736574732f63616c6c6261636b5f666c6f772e706e67",
       "tags": [
         "adk",
         "gemini",
@@ -4372,6 +4618,7 @@
       "url": "https://glaforge.dev/posts/2025/11/03/driving-a-web-browser-with-gemini-computer-use-model-in-java/",
       "date": "2025-11-02",
       "summary": "Master programmatic web browser interaction using Gemini 2.5 Pro's Computer Use model and Playwright in Java, automating tasks with AI.",
+      "image": "https://glaforge.dev/img/gemini/browser-use/computer-use-flow.png",
       "tags": [
         "ai-agents",
         "gemini",
@@ -4407,6 +4654,7 @@
       "url": "https://atamel.dev/posts/2025/10-27_vibe_code_ai_trivia_ai_studio/",
       "date": "2025-10-27",
       "summary": "A few days ago, I saw Logan Kilpatrick’s Tweet about the new AI-first vibe coding experience in AI Studio:",
+      "image": "https://atamel.dev/img/2025/ai_trivia_quest.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4445,6 +4693,7 @@
       "url": "https://glaforge.dev/posts/2025/10/26/a-javelit-frontend-for-an-adk-agent/",
       "date": "2025-10-26",
       "summary": "Discover how to create an interactive Javelit frontend for an ADK agent powered by Google Search and Google Maps tools.",
+      "image": "https://glaforge.dev/img/adk/adk-javelit.png",
       "tags": [
         "adk",
         "agent-development-kit",
@@ -4482,6 +4731,7 @@
       "url": "https://glaforge.dev/posts/2025/10/25/creating-a-javelit-chat-interface-for-langchain4j/",
       "date": "2025-10-25",
       "summary": "Learn to build an interactive AI chat interface using Javelit and LangChain4j with the Gemini model for rapid Java development.",
+      "image": "https://glaforge.dev/img/misc/javelit-langchain4j.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4513,6 +4763,7 @@
       "url": "https://glaforge.dev/posts/2025/10/24/javelit-to-create-quick-interactive-app-frontends-in-java/",
       "date": "2025-10-24",
       "summary": "Discover Javelit, the Streamlit-like tool for Java developers to quickly build interactive app frontends with rapid prototyping and live-reload.",
+      "image": "https://glaforge.dev/img/nano-banana/javelit-nano-banana-playground.png",
       "tags": [
         "generative-ai",
         "java",
@@ -4547,6 +4798,7 @@
       "url": "https://cloud.google.com/blog/topics/developers-practitioners/introducing-google-gen-ai-net-sdk",
       "date": "2025-10-23",
       "summary": "Last year, we announced the Google Gen AI SDK as the new unified library for Gemini on Google AI (via the Gemini Developer API) and Vertex AI (via the Vertex AI API). At the time, it was only a Python SDK. Since then, the team has been busy adding support for Go, Node.js, and…",
+      "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/image.max-2500x2500.jpg",
       "tags": [
         "dotnet",
         "gemini",
@@ -4591,6 +4843,7 @@
       "url": "https://atamel.dev/posts/2025/10-20_gemini_computer_use_flights/",
       "date": "2025-10-20",
       "summary": "Earlier this month, the Gemini 2.5 Computer Use model was announced. This model is specialized in interacting with graphical user interfaces (UI). This is useful in scenarios where a structured API does not exist for the model to interact with (via function calling). Instead…",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/CTU-Diagram-RD4-V01.width-1000.format-webp.webp",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4634,6 +4887,7 @@
       "url": "https://atamel.dev/posts/2025/08-11_secure_llm_model_armor/",
       "date": "2025-08-11",
       "summary": "It’s crucial to secure inputs and outputs to and from your Large Language Model (LLM). Failure to do so can result in prompt injections, jailbreaking, sensitive information exposure, and more (as detailed in OWASP Top 10 for Large Language Model Applications).",
+      "image": "https://atamel.dev/img/2025/model-armor.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4679,6 +4933,7 @@
       "url": "https://atamel.dev/posts/2025/08-05_genai_eval_service_multimodal_metrics/",
       "date": "2025-08-05",
       "summary": "This is the sixth and final post in my Vertex AI Gen AI Evaluation Service blog post series. In the previous posts, we covered computation-based, model-based, tool-use, and agent metrics. These metrics measure different aspects of an LLM response in different ways but one thing…",
+      "image": "https://atamel.dev/img/2025/multimodal-metrics.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4725,6 +4980,7 @@
       "url": "https://atamel.dev/posts/2025/08-01_genai_eval_service_agent_metrics/",
       "date": "2025-08-01",
       "summary": "In my previous Gen AI Evaluation Service - Tool-Use Metrics post, we talked about LLMs calling external tools and how you can use tool-use metrics to evaluate how good those tool calls are. In today’s fifth post of my Vertex AI Gen AI Evaluation Service blog post series, we…",
+      "image": "https://atamel.dev/img/2025/agent-metrics.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4768,6 +5024,7 @@
       "url": "https://atamel.dev/posts/2025/07-28_genai_eval_service_tool_metrics/",
       "date": "2025-07-28",
       "summary": "I’m continuing my Vertex AI Gen AI Evaluation Service blog post series. In today’s fourth post of the series, I will talk about tool-use metrics.",
+      "image": "https://atamel.dev/img/2025/tool-use-metrics.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4796,6 +5053,43 @@
       ]
     },
     {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "How to add a tool to your ADK agent",
+      "url": "https://wietsevenema.eu/blog/2025/adding-a-tool-to-your-adk-agent/",
+      "date": "2025-07-08",
+      "summary": "AI agents become more useful when they can interact with the world around them. By adding tools to an agent, you can give it the ability to fetch real-time data, interact with APIs, and perform tasks beyond basic text generation.",
+      "image": "https://wietsevenema.eu/blog/2025/adding-a-tool-to-your-adk-agent/og-image.e804f1a8.png",
+      "tags": [
+        "adk"
+      ],
+      "keywords": [
+        "ability",
+        "add",
+        "adding",
+        "adk",
+        "agent",
+        "agents",
+        "apis",
+        "basic",
+        "become",
+        "beyond",
+        "data",
+        "fetch",
+        "generation",
+        "interact",
+        "perform",
+        "real-time",
+        "tasks",
+        "text",
+        "tool",
+        "tools",
+        "useful",
+        "world"
+      ]
+    },
+    {
       "site_id": "atamel",
       "author": "Mete Atamel",
       "domain": "atamel.dev",
@@ -4803,6 +5097,7 @@
       "url": "https://atamel.dev/posts/2025/07-08_genai_eval_service_model_metrics/",
       "date": "2025-07-08",
       "summary": "In the Gen AI Evaluation Service \\- An Overview post, I introduced Vertex AI’s Gen AI evaluation service and talked about the various classes of metrics it supports. In the Gen AI Evaluation Service \\- Computation-Based Metrics post, we delved into computation-based metrics…",
+      "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/1_s3RjOGV.max-1700x1700.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4835,6 +5130,42 @@
       ]
     },
     {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "A fast way to get started with Agent Development Kit on Google Cloud",
+      "url": "https://wietsevenema.eu/blog/2025/a-fast-way-to-get-started-with-adk/",
+      "date": "2025-07-03",
+      "summary": "Agent Development Kit (ADK) by Google is an open-source framework for creating AI agents. I'll show you how to get started with it using Gemini on Google Cloud and run the included local web interface for development.",
+      "image": "https://wietsevenema.eu/blog/2025/a-fast-way-to-get-started-with-adk/og-image.846f6a71.png",
+      "tags": [
+        "adk",
+        "gemini",
+        "google-cloud"
+      ],
+      "keywords": [
+        "adk",
+        "agent",
+        "agents",
+        "cloud",
+        "creating",
+        "development",
+        "fast",
+        "framework",
+        "gemini",
+        "google",
+        "google-cloud",
+        "included",
+        "interface",
+        "kit",
+        "local",
+        "open-source",
+        "run",
+        "started",
+        "web"
+      ]
+    },
+    {
       "site_id": "atamel",
       "author": "Mete Atamel",
       "domain": "atamel.dev",
@@ -4842,6 +5173,7 @@
       "url": "https://atamel.dev/posts/2025/07-02_genai_eval_service_comp_metrics/",
       "date": "2025-07-02",
       "summary": "In my Gen AI Evaluation Service \\- An Overview post, I introduced Vertex AI’s Gen AI evaluation service and talked about the various classes of metrics it supports. In today’s post, I want to dive into computation-based metrics, what they provide, and discuss their limitations.",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/blob/main/samples/evaluation/vertexai_genai_eval/images/vertexai_exp2.png?raw=true",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4876,6 +5208,39 @@
       ]
     },
     {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Figuring out how Audio Overviews are structured",
+      "url": "https://wietsevenema.eu/blog/2025/figuring-out-how-audio-overviews-are-structured/",
+      "date": "2025-07-01",
+      "summary": "I love the Audio Overviews in the Gemini app. These are podcast-style conversations based on documents. To start, you upload a file in the Gemini app, and a button to generate the overview appears.",
+      "image": "https://wietsevenema.eu/blog/2025/figuring-out-how-audio-overviews-are-structured/og-image.a7932060.png",
+      "tags": [
+        "gemini"
+      ],
+      "keywords": [
+        "app",
+        "appears",
+        "audio",
+        "based",
+        "button",
+        "conversations",
+        "documents",
+        "figuring",
+        "file",
+        "gemini",
+        "generate",
+        "love",
+        "overview",
+        "overviews",
+        "podcast-style",
+        "start",
+        "structured",
+        "upload"
+      ]
+    },
+    {
       "site_id": "atamel",
       "author": "Mete Atamel",
       "domain": "atamel.dev",
@@ -4883,6 +5248,7 @@
       "url": "https://atamel.dev/posts/2025/06-30_genai_eval_service_overview/",
       "date": "2025-06-30",
       "summary": "Generating content with Large Language Models (LLMs) is easy. Determining whether the generated content is good is hard. That’s why evaluating LLM outputs with metrics is crucial. Previously, I talked about DeepEval and Promptfoo as some of the tools you can use for LLM…",
+      "image": "",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4931,6 +5297,7 @@
       "url": "https://javapro.io/2025/05/14/evaluating-rag-pipelines-with-the-rag-triad/",
       "date": "2025-05-14",
       "summary": "Retrieval-Augmented Generation (RAG) emerged as a dominant framework for feeding Large Language Models (LLMs) the context beyond the scope of their training data and enabling LLMs to respond with more grounded answers and fewer hallucinations based on that context.",
+      "image": "",
       "tags": [
         "gemini",
         "generative-ai",
@@ -4981,6 +5348,7 @@
       "url": "https://atamel.dev/posts/2025/04-29_deepeval_native_gemini_judge/",
       "date": "2025-04-29",
       "summary": "In my previous post on DeepEval and Vertex AI, I introduced DeepEval, an open-source evaluation framework for LLMs. I also demonstrated how to use Gemini (on Vertex AI) as an LLM Judge in DeepEval, replacing the default OpenAI judge to evaluate outputs from other LLMs. At that…",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/raw/main/samples/evaluation/deepeval/images/deepeval_gemini.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5025,6 +5393,7 @@
       "url": "https://atamel.dev/posts/2025/04-08_simplified_function_calling_gemini/",
       "date": "2025-04-08",
       "summary": "Last year, in my Deep dive into function calling in Gemini post, I talked about how to do function calling in Gemini. More specifically, I showed how to call two functions (locationtolatlong and latlongtoweather) to get the weather information for a location from Gemini. It…",
+      "image": "",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5055,6 +5424,35 @@
       ]
     },
     {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Cloud Run at Cloud Next 2025",
+      "url": "https://wietsevenema.eu/blog/2025/cloud-run-at-cloud-next-2025/",
+      "date": "2025-04-07",
+      "summary": "Cloud Run is has a large presence at Cloud Next this year! Here's an overview of all our team's sessions, by date so you don't miss anything.",
+      "image": "https://wietsevenema.eu/blog/2025/cloud-run-at-cloud-next-2025/og-image.90af81fd.png",
+      "tags": [
+        "cloud-run",
+        "google-cloud"
+      ],
+      "keywords": [
+        "anything",
+        "cloud",
+        "cloud-run",
+        "date",
+        "don",
+        "google-cloud",
+        "large",
+        "miss",
+        "overview",
+        "presence",
+        "run",
+        "sessions",
+        "team"
+      ]
+    },
+    {
       "site_id": "atamel",
       "author": "Mete Atamel",
       "domain": "atamel.dev",
@@ -5062,6 +5460,7 @@
       "url": "https://atamel.dev/posts/2025/03-24_rag_llamaindex_vertexai/",
       "date": "2025-03-24",
       "summary": "Previously, I showed how to do RAG with a PDF using LangChain and Annoy Vector Store and RAG with a PDF using LangChain and Firestore Vector Store. Both used a PDF as the RAG backend and used LangChain as the LLM framework to orchestrate RAG ingestion and retrieval.",
+      "image": "https://atamel.dev/img/2024/llamaindex_vertexai.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5106,6 +5505,7 @@
       "url": "https://atamel.dev/posts/2025/03-04_ensure_code_quality_sonarqube_gemini/",
       "date": "2025-03-04",
       "summary": "In my previous Code Quality in the Age of AI-Assisted Development blog post, I talked about how generative AI is changing the way we code and its potential impact on code quality. I recommended using static code analysis tools to monitor AI-generated code, ensuring its security…",
+      "image": "https://atamel.dev/img/2025/sonarqube.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5150,6 +5550,7 @@
       "url": "https://atamel.dev/posts/2025/01-28_code_quality_ai_development/",
       "date": "2025-01-28",
       "summary": "As developers transition from manual coding to AI-assisted coding, an increasing share of code is now being generated by AI. This shift has significantly boosted productivity and efficiency, but it raises an important question: how does AI-assisted development impact code…",
+      "image": "https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Facfb97f3-8ae1-4901-93ca-d443b49d510a_7166x4029.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5194,6 +5595,7 @@
       "url": "https://atamel.dev/posts/2025/01-21_improve-rag-with-rag-triad-metrics/",
       "date": "2025-01-21",
       "summary": "In my previous RAG Evaluation - A Step-by-Step Guide with DeepEval post, I showed how to evaluate a RAG pipeline with the RAG triad metrics using DeepEval and Vertex AI. As a recap, these were the results:",
+      "image": "https://atamel.dev/img/2025/rag_deepeval_results3.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5237,6 +5639,7 @@
       "url": "https://atamel.dev/posts/2025/01-14_rag_evaluation_deepeval/",
       "date": "2025-01-14",
       "summary": "In my previous Evaluating RAG pipelines post, I introduced two approaches to evaluating RAG pipelines. In this post, I will show you how to implement these two approaches in detail. The implementation will naturally depend on the framework you use. In my case, I’ll be using…",
+      "image": "https://atamel.dev/img/2025/rag_deepeval_results1.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5280,6 +5683,7 @@
       "url": "https://atamel.dev/posts/2025/01-09_evaluating_rag_pipelines/",
       "date": "2025-01-09",
       "summary": "Retrieval-Augmented Generation (RAG) emerged as a dominant framework to feed LLMs the context beyond the scope of its training data and enable LLMs to respond with more grounded answers with less hallucinations based on that context.",
+      "image": "https://atamel.dev/img/2025/rag_pipeline.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5328,6 +5732,7 @@
       "url": "https://atamel.dev/posts/2024/12-17_vertexai_googleai_united_with_new_genai_sdk/",
       "date": "2024-12-17",
       "summary": "If you've been working with Gemini, you've likely encountered the two separate client libraries for Gemini: the Gemini library for Google AI vs. Vertex AI in Google Cloud. Even though the two libraries are quite similar, there are slight differences that make the two libraries…",
+      "image": "https://atamel.dev/img/2024/gemini2_logo.png",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5370,6 +5775,7 @@
       "url": "https://atamel.dev/posts/2024/12-09_control_llm_output_langchain_structured_pydantic/",
       "date": "2024-12-09",
       "summary": "In my previous Control LLM output with response type and schema post, I talked about how you can define a JSON response schema and Vertex AI makes sure the output of the Large Language Model (LLM) conforms to that schema.",
+      "image": "",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5416,6 +5822,7 @@
       "url": "https://atamel.dev/posts/2024/11-27_tracing_langtrace_gemini/",
       "date": "2024-11-27",
       "summary": "Large Language Models (LLMs) feel like a totally new technology with totally new problems. It's true to some extent but at the same time, they also have the same old problems that we had to tackle in traditional technology.",
+      "image": "https://github.com/Scale3-Labs/langtrace/blob/main/public/langtrace-tracing-ss.png?raw=true",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5453,6 +5860,7 @@
       "url": "https://atamel.dev/posts/2024/11-18_batch_prediction_gemini/",
       "date": "2024-11-18",
       "summary": "LLMs are great in generating content on demand but if left unchecked, you can be left with a large bill at the end of the day. In my Control LLM costs with context caching post, I talked about how to limit costs by using context caching. Batch generation is another technique…",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/blob/main/samples/batch-generation/images/batch_generation_before.png?raw=true",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5496,6 +5904,7 @@
       "url": "https://atamel.dev/posts/2024/11-11_llmguard_vertexai/",
       "date": "2024-11-11",
       "summary": "I've been focusing on evaluation frameworks lately because I believe that the hardest problem while using LLMs is to make sure they behave properly. Are you getting the right outputs grounded with your data? Are outputs free of harmful or PII data? When you make a change to…",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/blob/main/samples/guardrails/llmguard/images/llm_guard.png?raw=true",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5544,6 +5953,7 @@
       "url": "https://atamel.dev/posts/2024/11-04_promptfoo_vertexai/",
       "date": "2024-11-04",
       "summary": "In my previous DeepEval and Vertex AI blog post, I talked about how crucial it is to have an evaluation framework in place when working with Large Language Models (LLMs) and introduced DeepEval as one of such evaluation frameworks.",
+      "image": "https://github.com/meteatamel/genai-beyond-basics/blob/main/samples/evaluation/promptfoo/images/promptfoo_vertexai.png?raw=true",
       "tags": [
         "gemini",
         "generative-ai",
@@ -5586,6 +5996,7 @@
       "url": "https://atamel.dev/posts/2024/10-29_firestore_for_image_embeddings/",
       "date": "2024-10-29",
       "summary": "In my previous Firestore for Text Embedding and Similarity Search post, I talked about how Firestore and LangChain can help you to store text embeddings and do similarity searches against them. With multimodal embedding models, you can generate embeddings not only for text but…",
+      "image": "https://atamel.dev/img/2024/firestore_langchain.png",
       "tags": [
         "firestore",
         "gemini",
@@ -5626,6 +6037,7 @@
       "url": "https://atamel.dev/posts/2024/10-09_firestore_text_embedding_search/",
       "date": "2024-10-09",
       "summary": "In my previous Persisting LLM chat history to Firestore post, I showed how to persist chat messages in Firestore for more meaningful and context-aware conversations. Another common requirement in LLM applications is to ground responses in data for more relevant answers. For…",
+      "image": "https://atamel.dev/img/2024/firestore_langchain.png",
       "tags": [
         "firestore",
         "gemini",
@@ -5667,6 +6079,251 @@
       ]
     },
     {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Cloud Run GPUs",
+      "url": "https://wietsevenema.eu/blog/2024/cloud-run-adds-gpus/",
+      "date": "2024-08-21",
+      "summary": "Cloud Run, the scale-to-zero, fully managed container platform on Google Cloud, provides on-demand access to NVIDIA GPUs across services, jobs, and worker pools for AI inference, batch processing, and compute-intensive workloads.",
+      "image": "https://wietsevenema.eu/blog/2024/cloud-run-adds-gpus/og-image.1c9f26c9.png",
+      "tags": [
+        "cloud-run",
+        "google-cloud"
+      ],
+      "keywords": [
+        "access",
+        "across",
+        "batch",
+        "cloud",
+        "cloud-run",
+        "compute-intensive",
+        "container",
+        "fully",
+        "google",
+        "google-cloud",
+        "gpus",
+        "inference",
+        "jobs",
+        "managed",
+        "nvidia",
+        "on-demand",
+        "platform",
+        "pools",
+        "processing",
+        "provides",
+        "run",
+        "scale-to-zero",
+        "services",
+        "worker",
+        "workloads"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Is cosine similarity always the best choice for text embedding search?",
+      "url": "https://wietsevenema.eu/blog/2024/is-cosine-similarity-always-the-best-choice-for-text-embedding-search/",
+      "date": "2024-05-29",
+      "summary": "While implementing text embedding search for a Retrieval-Augmented Generation (RAG) demo, I wondered if cosine similarity is always the best similarity measure to use. There are other measures, including dot product and Euclidean distance (L2). I learned that all these three…",
+      "image": "https://wietsevenema.eu/blog/2024/is-cosine-similarity-always-the-best-choice-for-text-embedding-search/og-image.fb7b38de.png",
+      "tags": [
+        "rag"
+      ],
+      "keywords": [
+        "best",
+        "choice",
+        "cosine",
+        "demo",
+        "distance",
+        "dot",
+        "embedding",
+        "euclidean",
+        "generation",
+        "implementing",
+        "including",
+        "learned",
+        "measure",
+        "measures",
+        "product",
+        "rag",
+        "retrieval-augmented",
+        "search",
+        "similarity",
+        "text",
+        "wondered"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "TEQNation 2024: using RAG and ReAct to extend your LLM app",
+      "url": "https://wietsevenema.eu/blog/2024/teqnation-2024-using-rag-and-react-to-augment-your-llm-app/",
+      "date": "2024-05-03",
+      "summary": "I always love speaking at TEQNation. This year, I showed how to use Retrieval-Augmented Generation (RAG) and ReAct to build an LLM-powered app. TEQNation is a great conference with a high-quality speaker lineup every year, and since I live in the Netherlands, it's a short trip…",
+      "image": "https://wietsevenema.eu/blog/2024/teqnation-2024-using-rag-and-react-to-augment-your-llm-app/og-image.8d71188c.png",
+      "tags": [
+        "cloud-run",
+        "google-cloud",
+        "rag"
+      ],
+      "keywords": [
+        "app",
+        "cloud-run",
+        "conference",
+        "extend",
+        "generation",
+        "google-cloud",
+        "high-quality",
+        "lineup",
+        "live",
+        "llm",
+        "llm-powered",
+        "love",
+        "netherlands",
+        "rag",
+        "react",
+        "retrieval-augmented",
+        "short",
+        "showed",
+        "speaker",
+        "speaking",
+        "teqnation",
+        "trip"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Build and deploy a LangChain app with a vector database",
+      "url": "https://codelabs.developers.google.com/codelabs/build-and-deploy-a-langchain-app-on-cloud-run",
+      "date": "2024-04-27",
+      "summary": "You can build and deploy a Retrieval-Augmented Generation (RAG) service on Cloud Run that queries real-time release notes using a vector database. Here is the step-by-step walkthrough covering the architecture, LangChain pipeline, and container deployment.",
+      "image": "https://wietsevenema.eu/blog/2024/build-and-deploy-a-langchain-app-with-a-vector-database/app-arch.png",
+      "tags": [
+        "cloud-run",
+        "gemini",
+        "google-cloud",
+        "rag"
+      ],
+      "keywords": [
+        "app",
+        "architecture",
+        "cloud",
+        "cloud-run",
+        "container",
+        "covering",
+        "database",
+        "deploy",
+        "deployment",
+        "gemini",
+        "generation",
+        "google-cloud",
+        "langchain",
+        "notes",
+        "pipeline",
+        "queries",
+        "rag",
+        "real-time",
+        "release",
+        "retrieval-augmented",
+        "run",
+        "service",
+        "step-by-step",
+        "vector",
+        "walkthrough"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Installing Python on your development workstation",
+      "url": "https://wietsevenema.eu/blog/2024/installing-python-on-your-development-workstation/",
+      "date": "2024-04-19",
+      "summary": "Documenting what I did to get my local Python development setup working:",
+      "image": "https://wietsevenema.eu/blog/2024/installing-python-on-your-development-workstation/og-image.f0084c59.png",
+      "tags": [
+        "python"
+      ],
+      "keywords": [
+        "development",
+        "documenting",
+        "installing",
+        "local",
+        "python",
+        "setup",
+        "workstation"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Building generative AI apps on Google Cloud with LangChain",
+      "url": "https://wietsevenema.eu/blog/2024/building-generative-ai-apps-on-google-cloud-with-langchain/",
+      "date": "2024-04-11",
+      "summary": "This was a great session to do at Cloud Next 2024! Thanks Harrison Chase, Steren Giannini, and Thomas Menard. I really enjoyed this! The recording of the session is now up (find it below).",
+      "image": "https://wietsevenema.eu/blog/2024/building-generative-ai-apps-on-google-cloud-with-langchain/og-image.2c3325b9.png",
+      "tags": [
+        "cloud-run",
+        "google-cloud"
+      ],
+      "keywords": [
+        "apps",
+        "below",
+        "chase",
+        "cloud",
+        "cloud-run",
+        "enjoyed",
+        "find",
+        "generative",
+        "giannini",
+        "google",
+        "google-cloud",
+        "harrison",
+        "langchain",
+        "menard",
+        "recording",
+        "session",
+        "steren",
+        "thanks",
+        "thomas"
+      ]
+    },
+    {
+      "site_id": "wietsevenema",
+      "author": "Wietse Venema",
+      "domain": "wietsevenema.eu",
+      "title": "Run Gemma with Ollama on Cloud Run",
+      "url": "https://wietsevenema.eu/blog/2024/gemma-on-cloud-run-with-cpu/",
+      "date": "2024-02-27",
+      "summary": "I created a sample that shows how to deploy the Ollama API with gemma:2b on Cloud Run, to run inference using CPU only.",
+      "image": "https://wietsevenema.eu/blog/2024/gemma-on-cloud-run-with-cpu/og-image.00ed203a.png",
+      "tags": [
+        "cloud-run",
+        "google-cloud"
+      ],
+      "keywords": [
+        "api",
+        "cloud",
+        "cloud-run",
+        "cpu",
+        "created",
+        "deploy",
+        "gemma",
+        "google-cloud",
+        "inference",
+        "ollama",
+        "run",
+        "sample",
+        "shows"
+      ]
+    },
+    {
       "site_id": "tomgreenaway",
       "author": "Tom Greenaway",
       "domain": "tomgreenaway.com",
@@ -5674,6 +6331,7 @@
       "url": "https://tomgreenaway.com/blog/duet-lessons",
       "date": "2019-06-17",
       "summary": "Recently someone asked me what the key lessons I learned from Duet were. I had never tried writing a definitive list before. Now seemed like as good a time as ever. So here are the key lessons from Duet:",
+      "image": "",
       "tags": [
         "game-dev",
         "thoughts"
@@ -5703,6 +6361,7 @@
       "url": "https://tomgreenaway.com/blog/nintendo-switch",
       "date": "2017-03-17",
       "summary": "Nintendo has a long history of innovation in hardware. Since its start in video game consoles they have innovated in hardware alongside their software offerings.",
+      "image": "https://tomgreenaway.com/resources/blog/switch-graph.png",
       "tags": [
         "game-dev",
         "thoughts"

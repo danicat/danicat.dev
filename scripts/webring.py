@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import email.utils
 import hashlib
 import html
 import json
@@ -23,8 +22,8 @@ import sys
 import time
 from typing import Any
 import urllib.error
+import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 WEBRING_JSON_PATH = ROOT_DIR / "data" / "webring.json"
@@ -92,7 +91,7 @@ SITES: list[dict[str, str]] = [
         "author": "Wietse Venema",
         "domain": "wietsevenema.eu",
         "url": "https://wietsevenema.eu",
-        "feed_url": "https://wietsevenema.eu/rss.xml",
+        "feed_url": "https://wietsevenema.eu/llms.txt",
     },
     {
         "id": "tomgreenaway",
@@ -263,13 +262,75 @@ def extract_first_paragraph(body: str) -> str:
         if not stripped:
             continue
         # Skip headings, images, callouts, horizontal rules, code fences, HTML figures, metadata lines
-        if stripped.startswith(("#", "![", "---", "```", "<figure", "<img", "<div", "<iframe", "Author:")):
+        if stripped.startswith(
+            ("#", "![", "---", "```", "<figure", "<img", "<div", "<iframe", "Author:", "Published:", "Canonical:")
+        ):
             continue
         if stripped.startswith("> [!"):
             continue
         cleaned = clean_markdown_text(stripped)
+        if cleaned.startswith("Note: This post was published on"):
+            continue
         if len(cleaned) >= 40:
             return cleaned
+    return ""
+
+
+GENERIC_OG_IMAGES: set[str] = {
+    "https://atamel.dev/img/mete-512.jpg",
+    "https://tomgreenaway.com/resources/portrait.png",
+}
+
+SKIP_IMAGE_SUBSTRINGS: tuple[str, ...] = (
+    "shields.io",
+    "badgen.net",
+    "gravatar.com",
+)
+
+
+def resolve_image_url(raw_url: str, base_url: str) -> str:
+    """Resolve a relative or absolute image URL to a clean https:// URL, or '' if unusable."""
+    candidate = html.unescape(raw_url.strip().strip("<>\"'"))
+    if not candidate or candidate.startswith("data:"):
+        return ""
+    resolved = urllib.parse.urljoin(base_url, candidate)
+    parsed = urllib.parse.urlparse(resolved)
+    if parsed.scheme != "https" or not parsed.netloc:
+        return ""
+    if resolved in GENERIC_OG_IMAGES:
+        return ""
+    lowered = resolved.lower()
+    if any(skip in lowered for skip in SKIP_IMAGE_SUBSTRINGS):
+        return ""
+    return resolved
+
+
+def extract_markdown_image(body: str, base_url: str) -> str:
+    """Return the first usable image URL from markdown (![alt](url) or <img src=...>)."""
+    without_code = re.sub(r"```.*?```", "", body, flags=re.S)
+    for match in re.finditer(r'!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)', without_code):
+        resolved = resolve_image_url(match.group(1), base_url)
+        if resolved:
+            return resolved
+    for match in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', without_code, re.I):
+        resolved = resolve_image_url(match.group(1), base_url)
+        if resolved:
+            return resolved
+    return ""
+
+
+def fetch_og_image(page_url: str) -> str:
+    """Fetch a page's HTML and extract its non-generic og:image URL, or '' if absent."""
+    html_text = fetch_text(page_url)
+    for pattern in (
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+    ):
+        match = re.search(pattern, html_text, re.I)
+        if match:
+            resolved = resolve_image_url(match.group(1), page_url)
+            if resolved:
+                return resolved
     return ""
 
 
@@ -283,7 +344,9 @@ def extract_judge_excerpt(body: str, max_len: int = JUDGE_EXCERPT_MAX_LEN) -> st
         stripped = block.strip()
         if not stripped:
             continue
-        if stripped.startswith(("![", "---", "<figure", "<img", "<div", "<iframe", "Author:")):
+        if stripped.startswith(
+            ("![", "---", "<figure", "<img", "<div", "<iframe", "Author:", "Published:", "Canonical:")
+        ):
             continue
         if stripped.startswith("#"):
             heading = re.sub(r"\s+", " ", stripped).strip()
@@ -383,6 +446,7 @@ def parse_markdown_twin(
         )
 
     tags, keywords = build_tags_and_keywords(raw_tags, title, summary)
+    image = extract_markdown_image(body, canonical_url)
     return {
         "site_id": site["id"],
         "author": site["author"],
@@ -391,6 +455,7 @@ def parse_markdown_twin(
         "url": canonical_url,
         "date": date_str,
         "summary": summary,
+        "image": image,
         "tags": tags,
         "keywords": keywords,
         "_judge_excerpt": extract_judge_excerpt(body),
@@ -420,44 +485,89 @@ def fetch_llms_txt_site(
     return posts
 
 
-def fetch_wietsevenema(site: dict[str, str]) -> list[dict[str, Any]]:
-    xml_txt = fetch_text(site["feed_url"])
-    try:
-        root = ET.fromstring(xml_txt)
-    except ET.ParseError as err:
-        raise RuntimeError(f"Invalid RSS XML from {site['feed_url']}: {err}") from err
+def parse_wietsevenema_post(
+    site: dict[str, str], md_url: str, fallback_title: str
+) -> dict[str, Any]:
+    md = fetch_text(md_url)
+    lines = md.splitlines()
 
-    items = root.findall(".//item")
-    if not items:
-        raise RuntimeError(f"Zero <item> entries in {site['feed_url']}")
+    title = fallback_title
+    date_str = ""
+    canonical_url = ""
+    raw_tags: list[str] = []
+    body_start_idx = 0
 
-    posts: list[dict[str, Any]] = []
-    for item in items[:MAX_POSTS_PER_SITE]:
-        title = clean_markdown_text(item.findtext("title") or "", max_len=200)
-        url = (item.findtext("link") or "").strip()
-        pub_date = (item.findtext("pubDate") or "").strip()
-        desc = clean_markdown_text(item.findtext("description") or "")
-        raw_tags = [(c.text or "").strip() for c in item.findall("category") if (c.text or "").strip()]
+    for idx, line in enumerate(lines[:15]):
+        stripped = line.strip()
+        if stripped.startswith("# ") and idx < 5:
+            title = clean_markdown_text(stripped[2:], max_len=200) or fallback_title
+            body_start_idx = max(body_start_idx, idx + 1)
+        elif stripped.startswith("Published:"):
+            if m_pub := re.search(r"Published:\s*([A-Z][a-z]+\s+\d{1,2},\s+\d{4})", stripped):
+                date_str = datetime.strptime(m_pub.group(1), "%B %d, %Y").strftime("%Y-%m-%d")
+            if m_top := re.search(r"Topics:\s*([^|]+)", stripped):
+                topics_plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m_top.group(1))
+                raw_tags = [t.strip() for t in topics_plain.split(",") if t.strip()]
+            body_start_idx = max(body_start_idx, idx + 1)
+        elif stripped.startswith("Canonical:"):
+            if m_can := re.search(r"Canonical:\s*(https://\S+)", stripped):
+                canonical_url = m_can.group(1).strip()
+            body_start_idx = max(body_start_idx, idx + 1)
 
-        if not title or not url or not pub_date:
-            raise RuntimeError(f"Incomplete RSS item in {site['feed_url']}: {title!r}, {url!r}, {pub_date!r}")
-
-        dt = email.utils.parsedate_to_datetime(pub_date)
-        date_str = dt.strftime("%Y-%m-%d")
-        tags, keywords = build_tags_and_keywords(raw_tags, title, desc)
-        posts.append(
-            {
-                "site_id": site["id"],
-                "author": site["author"],
-                "domain": site["domain"],
-                "title": title,
-                "url": url,
-                "date": date_str,
-                "summary": desc,
-                "tags": tags,
-                "keywords": keywords,
-            }
+    if not canonical_url:
+        canonical_url = re.sub(r"/index\.md$", "/", md_url)
+    if not title or not canonical_url or not date_str:
+        raise RuntimeError(
+            f"Incomplete metadata for {md_url}: title={title!r}, url={canonical_url!r}, date={date_str!r}"
         )
+
+    body = "\n".join(lines[body_start_idx:])
+    summary = extract_first_paragraph(body)
+    image = fetch_og_image(canonical_url) or extract_markdown_image(body, canonical_url)
+    tags, keywords = build_tags_and_keywords(raw_tags, title, summary)
+    return {
+        "site_id": site["id"],
+        "author": site["author"],
+        "domain": site["domain"],
+        "title": title,
+        "url": canonical_url,
+        "date": date_str,
+        "summary": summary,
+        "image": image,
+        "tags": tags,
+        "keywords": keywords,
+        "_judge_excerpt": extract_judge_excerpt(body),
+    }
+
+
+def fetch_wietsevenema(site: dict[str, str]) -> list[dict[str, Any]]:
+    llms_txt = fetch_text(site["feed_url"])
+    m_archive = re.search(
+        r"\[Archive\]\((https://wietsevenema\.eu/archive/index\.md)\)", llms_txt
+    )
+    if not m_archive:
+        raise RuntimeError(f"Could not find Archive link in {site['feed_url']}")
+
+    archive_url = m_archive.group(1)
+    archive_md = fetch_text(archive_url)
+    matches = re.findall(
+        r"^- .+?\[(.+?)\]\((https://wietsevenema\.eu/blog/.+?/index\.md)\)",
+        archive_md,
+        re.M,
+    )
+    if not matches:
+        raise RuntimeError(f"Zero blog post links matched in {archive_url}")
+
+    targets = matches[:MAX_POSTS_PER_SITE]
+    posts: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {
+            pool.submit(parse_wietsevenema_post, site, md_url, title): md_url
+            for title, md_url in targets
+        }
+        for future in as_completed(futures):
+            posts.append(future.result())
+
     return posts
 
 
@@ -482,6 +592,7 @@ def fetch_tomgreenaway(site: dict[str, str]) -> list[dict[str, Any]]:
         stripped_body = re.sub(r"^\s*---\n.*?\n---\s*", "", body, count=1, flags=re.S)
         summary = extract_first_paragraph(stripped_body)
         tags, keywords = build_tags_and_keywords(raw_tags, title, summary)
+        image = extract_markdown_image(stripped_body, canonical_url.strip())
         posts.append(
             {
                 "site_id": site["id"],
@@ -491,6 +602,7 @@ def fetch_tomgreenaway(site: dict[str, str]) -> list[dict[str, Any]]:
                 "url": canonical_url.strip(),
                 "date": date_str,
                 "summary": summary,
+                "image": image,
                 "tags": tags,
                 "keywords": keywords,
                 "_judge_excerpt": extract_judge_excerpt(stripped_body),
@@ -498,7 +610,17 @@ def fetch_tomgreenaway(site: dict[str, str]) -> list[dict[str, Any]]:
         )
     if not posts:
         raise RuntimeError(f"Zero /blog/ articles found in {site['feed_url']}")
-    return posts[:MAX_POSTS_PER_SITE]
+
+    posts = posts[:MAX_POSTS_PER_SITE]
+    missing_img = [p for p in posts if not p["image"]]
+    if missing_img:
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            futures = {pool.submit(fetch_og_image, p["url"]): p for p in missing_img}
+            for future in as_completed(futures):
+                post = futures[future]
+                post["image"] = future.result()
+
+    return posts
 
 
 def load_obsolete_product_patterns(path: Path = OBSOLETE_PRODUCTS_PATH) -> list[tuple[str, re.Pattern[str]]]:
