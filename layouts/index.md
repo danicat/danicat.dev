@@ -38,7 +38,12 @@ url: {{ .Permalink }}
 - [Videos & Screencasts]({{ "videos/index.md" | absLangURL }}) ([HTML]({{ "videos/" | absLangURL }}))
 - [About {{ $author.name | default "Daniela Petruzalek" }}]({{ "about/index.md" | absLangURL }}) ([HTML]({{ "about/" | absLangURL }}))
 
-{{- $all_posts_sorted := (where .Site.RegularPages "Type" "posts").ByDate.Reverse -}}
+{{- $all_posts_sorted := slice -}}
+{{- range (where .Site.RegularPages "Type" "posts").ByDate.Reverse -}}
+  {{- if ne (lower (.Params.status | default "")) "obsolete" -}}
+    {{- $all_posts_sorted = $all_posts_sorted | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- if gt (len $all_posts_sorted) 0 }}
 {{- $latest_post := index $all_posts_sorted 0 }}
 

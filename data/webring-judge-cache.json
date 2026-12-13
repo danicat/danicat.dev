@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "model": "gemini-decision-1",
+  "threshold": 0.5,
+  "obsolete_products_hash": "ff9952485b867acf",
+  "rubric_hash": "9b1f92cd39ca6446",
+  "entries": {
+    "https://glaforge.dev/posts/2026/01/26/executable-markdown-files-with-gcli-mdrun-and-gemini-cli/": {
+      "post_fingerprint": "07e998a778c9d6af",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9412,
+      "confidence": 0.9412,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://glaforge.dev/posts/2026/02/01/how-to-integrate-gemini-cli-with-intellij-idea-using-acp/": {
+      "post_fingerprint": "fe1ad1e5655d8ccb",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8755,
+      "confidence": 0.8755,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://glaforge.dev/posts/2026/02/21/easily-build-a-local-mcp-server-in-java-with-a-skill-in-gemini-cli/": {
+      "post_fingerprint": "6d1728d92e1e1004",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8974,
+      "confidence": 0.8974,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://glaforge.dev/posts/2026/03/08/fixing-ai-slop-with-a-skill-in-gemini-cli/": {
+      "post_fingerprint": "712dc7a0651e3152",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8609,
+      "confidence": 0.8609,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://glaforge.dev/posts/2026/04/02/creating-a-wikipedia-mcp-server-in-java-in-a-few-prompts/": {
+      "post_fingerprint": "d57203d77d29e606",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9411,
+      "confidence": 0.9411,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://glaforge.dev/posts/2026/04/11/a-simple-coding-agent-in-a-loop-with-langchain4j-jbang-and-gemini/": {
+      "post_fingerprint": "20b1ffe4322b55fb",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.0884,
+      "confidence": 0.9116,
+      "exclude": false,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/2025-year-in-review/": {
+      "post_fingerprint": "a0efde5803ee1ef8",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.039,
+      "confidence": 0.961,
+      "exclude": false,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/forcing-analysis-mode-with-pseudo-code/": {
+      "post_fingerprint": "53cba638ec90283d",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8156,
+      "confidence": 0.8156,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2025/visualizing-fit-files-with-gemini-cli-part-2/": {
+      "post_fingerprint": "6c66505808bd304b",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.8394,
+      "confidence": 0.8394,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    },
+    "https://wietsevenema.eu/blog/2026/auto-format-python-with-ruff-in-gemini-cli/": {
+      "post_fingerprint": "96a3ad924eb8a208",
+      "obsolete_products_hash": "ff9952485b867acf",
+      "rubric_hash": "9b1f92cd39ca6446",
+      "matched_products": [
+        "Gemini CLI"
+      ],
+      "score": 0.9512,
+      "confidence": 0.9512,
+      "exclude": true,
+      "threshold": 0.5,
+      "judged_at": "2026-12-13T14:15:54Z",
+      "model": "gemini-decision-1"
+    }
+  }
+}

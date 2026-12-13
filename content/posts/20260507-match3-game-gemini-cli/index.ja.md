@@ -21,17 +21,13 @@ dependencies:
   - "Ebitengine v2"
   - "Gemini CLI / Antigravity CLI"
   - "Google Cloud Run"
-status: "deprecated"
+status: "obsolete"
 superseded_by:
+  - "/codelabs/cloud-crush-agy"
   - "/posts/20260521-the-hitchhikers-guide-to-antigravity-2-0"
   - "/posts/20260722-the-rise-of-the-subagents"
 status_note: "Go と Ebitengine の技術選定、ドメイン言語を活かすソフトウェアアナリストの視点、プランモードやセキュリティ監査パターンは今も有効ですが、Gemini CLI の @browser_agent 設定、.gemini/agents/ 構文、プレビューモデル、旧コードラボのリンクは非推奨です。代わりに更新版の Antigravity マッチ3 コードラボ（CloudCrush）をご利用ください。"
 ---
-
-
-{{< alert "circle-info" >}}
-**最新コードラボ:** Antigravity 向けにアップデートされた本チュートリアルの最新バージョンは [goo.gle/cloud-crush-agy](https://goo.gle/cloud-crush-agy) をご覧ください。
-{{< /alert >}}
 
 私がそもそもソフトウェア開発者になったきっかけは、子どもの頃にビデオゲームに夢中になったことでした。数え切れないほどの時間をゲームのプレイに費やし、それがどうやって作られているのかに強く惹かれていました。父はテレビやコンピューターの仕組みについて一生懸命説明してくれましたが、当時の私には全く理解できませんでした。
 

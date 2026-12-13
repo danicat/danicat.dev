@@ -1654,6 +1654,59 @@ html.dark #chibi-input {
   }
 }
 
+/* ==========================================================================
+   DevRel Webring Related Recommendations
+   ========================================================================== */
+
+.webring-related-block {
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgb(var(--color-neutral-300));
+}
+
+html.dark .webring-related-block {
+  border-top-color: rgb(var(--color-neutral-700));
+}
+
+.webring-source-badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: rgb(var(--color-primary-700));
+  background-color: rgba(var(--color-primary-500), 0.1);
+  border: 1px solid rgba(var(--color-primary-500), 0.25);
+}
+
+html.dark .webring-source-badge {
+  color: rgb(var(--color-primary-300));
+  background-color: rgba(var(--color-primary-400), 0.14);
+  border-color: rgba(var(--color-primary-400), 0.3);
+}
+
+.webring-source-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--color-primary-500));
+}
+
+html.dark .webring-source-dot {
+  background-color: rgb(var(--color-primary-400));
+}
+
+.webring-card-link {
+  text-decoration: none;
+}
+
+.webring-related-card:hover .webring-card-link h4 {
+  color: rgb(var(--color-primary-600));
+}
+
+html.dark .webring-related-card:hover .webring-card-link h4 {
+  color: rgb(var(--color-primary-400));
+}
+
+
 
 
 

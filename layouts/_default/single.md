@@ -1,6 +1,6 @@
 {{- $summary := (.Params.description | default (.Summary | plainify | htmlUnescape)) | replaceRE "\\s+" " " -}}
 {{- $site := .Site -}}
-{{- $statusLabels := dict "evergreen" "Evergreen" "historical" "Historical" "superseded" "Superseded" "deprecated" "Deprecated" -}}
+{{- $statusLabels := dict "evergreen" "Evergreen" "historical" "Historical" "obsolete" "Obsolete" -}}
 {{- $status := lower (.Params.status | default "") -}}
 {{- $supersededUrls := slice -}}
 {{- $supersededLinks := slice -}}
@@ -82,7 +82,7 @@ translations:
 url: {{ .Permalink }}
 ---
 
-# {{ .Title | plainify | htmlUnescape }}{{ if eq $status "deprecated" }} [DEPRECATED]{{ else if eq $status "superseded" }} [SUPERSEDED]{{ end }}
+# {{ .Title | plainify | htmlUnescape }}{{ if eq $status "obsolete" }} [OBSOLETE]{{ end }}
 
 > For the complete documentation index, see [llms.txt]({{ "llms.txt" | absLangURL }}) or the full site corpus at [llms-full.txt]({{ "llms-full.txt" | absLangURL }}).
 

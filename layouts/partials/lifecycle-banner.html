@@ -1,9 +1,7 @@
 {{- $status := lower (.Params.status | default "") -}}
-{{- if in (slice "deprecated" "superseded") $status -}}
+{{- if eq $status "obsolete" -}}
   {{- $site := .Site -}}
   {{- $current := . -}}
-  {{- $titleKey := cond (eq $status "deprecated") "lifecycle_deprecated_title" "lifecycle_superseded_title" -}}
-  {{- $defaultTitle := cond (eq $status "deprecated") "Historical / Deprecated Article" "Superseded Article" -}}
   {{- $targets := slice -}}
   {{- with .Params.superseded_by -}}
     {{- $refs := cond (reflect.IsSlice .) . (slice .) -}}
@@ -21,6 +19,9 @@
       {{- end -}}
     {{- end -}}
   {{- end -}}
+  {{- $hasTargets := gt (len $targets) 0 -}}
+  {{- $titleKey := cond $hasTargets "lifecycle_superseded_title" "lifecycle_obsolete_title" -}}
+  {{- $defaultTitle := cond $hasTargets "Obsolete Article (Superseded)" "Obsolete Article" -}}
   <aside
     class="not-prose mb-8 rounded-lg border border-amber-300/80 bg-amber-50/90 p-4 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/35 dark:text-amber-100"
     role="note"
@@ -31,8 +32,12 @@
     </div>
     {{- with .Params.status_note }}
       <p class="m-0 leading-relaxed">{{ . }}</p>
+    {{- else -}}
+      {{- if not $hasTargets }}
+        <p class="m-0 leading-relaxed">{{ i18n "lifecycle_obsolete_default_note" | default "This article is obsolete and kept for historical reference. Some APIs, tools, or recommendations may no longer apply." }}</p>
+      {{- end }}
     {{- end }}
-    {{- if gt (len $targets) 0 }}
+    {{- if $hasTargets }}
       <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span class="font-medium">{{ i18n "lifecycle_superseded_by_label" | default "Recommended replacement:" }}</span>
         {{- range $i, $t := $targets -}}

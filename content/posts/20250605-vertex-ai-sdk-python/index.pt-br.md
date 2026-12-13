@@ -21,7 +21,7 @@ dependencies:
   - "Python 3.10+"
   - "google-genai"
   - "Google Cloud Vertex AI"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20261120-ai-agents-from-scratch-with-google-adk"
   - "/posts/20260808-gemini-for-go-developers-part-1-model-family"

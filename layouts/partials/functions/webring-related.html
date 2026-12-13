@@ -1,0 +1,93 @@
+{{- $limit := .Site.Params.article.webringRelatedLimit | default 3 -}}
+{{- $selected := slice -}}
+{{- $webring := site.Data.webring -}}
+
+{{- if and $webring $webring.posts (gt $limit 0) -}}
+  {{- $pageTags := slice -}}
+  {{- range (.Params.tags | default slice) -}}
+    {{- $t := lower (printf "%v" .) -}}
+    {{- if and $t (not (in $pageTags $t)) -}}
+      {{- $pageTags = $pageTags | append $t -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $pageTokens := slice -}}
+  {{- range (findRE "[a-z0-9][a-z0-9-]{2,}" (lower .Title)) -}}
+    {{- if and (not (in $pageTags .)) (not (in $pageTokens .)) -}}
+      {{- $pageTokens = $pageTokens | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range (.Params.categories | default slice) -}}
+    {{- $catSlug := replace (lower (printf "%v" .)) " " "-" -}}
+    {{- if and $catSlug (not (in $pageTags $catSlug)) (not (in $pageTokens $catSlug)) -}}
+      {{- $pageTokens = $pageTokens | append $catSlug -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $candidates := slice -}}
+  {{- range $post := $webring.posts -}}
+    {{- $extTags := slice -}}
+    {{- range ($post.tags | default slice) -}}
+      {{- $extTags = $extTags | append (lower (printf "%v" .)) -}}
+    {{- end -}}
+    {{- $extKeywords := slice -}}
+    {{- range ($post.keywords | default slice) -}}
+      {{- $extKeywords = $extKeywords | append (lower (printf "%v" .)) -}}
+    {{- end -}}
+
+    {{- $score := 0 -}}
+    {{- range $pageTags -}}
+      {{- if in $extTags . -}}
+        {{- $score = add $score 10 -}}
+      {{- else if in $extKeywords . -}}
+        {{- $score = add $score 5 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range $pageTokens -}}
+      {{- if in $extTags . -}}
+        {{- $score = add $score 3 -}}
+      {{- else if in $extKeywords . -}}
+        {{- $score = add $score 1 -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if ge $score 5 -}}
+      {{- $sortKey := printf "%05d-%s" $score ($post.date | default "0000-00-00") -}}
+      {{- $candidates = $candidates | append (dict "sort_key" $sortKey "post" $post) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $sorted := sort $candidates "sort_key" "desc" -}}
+  {{- $seenSites := dict -}}
+  {{- $seenUrls := dict -}}
+
+  {{/* Pass 1: prefer diversity across DevRel webring blogs (max 1 per site) */}}
+  {{- range $sorted -}}
+    {{- if lt (len $selected) $limit -}}
+      {{- $post := .post -}}
+      {{- $siteId := $post.site_id | default $post.domain -}}
+      {{- $url := $post.url -}}
+      {{- if and $url (not (index $seenUrls $url)) (not (index $seenSites $siteId)) -}}
+        {{- $selected = $selected | append $post -}}
+        {{- $seenSites = merge $seenSites (dict $siteId true) -}}
+        {{- $seenUrls = merge $seenUrls (dict $url true) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Pass 2: fill any remaining slots with next highest-scoring matches */}}
+  {{- if lt (len $selected) $limit -}}
+    {{- range $sorted -}}
+      {{- if lt (len $selected) $limit -}}
+        {{- $post := .post -}}
+        {{- $url := $post.url -}}
+        {{- if and $url (not (index $seenUrls $url)) -}}
+          {{- $selected = $selected | append $post -}}
+          {{- $seenUrls = merge $seenUrls (dict $url true) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $selected -}}

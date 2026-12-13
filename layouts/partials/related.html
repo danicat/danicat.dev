@@ -1,23 +1,23 @@
 {{ if .Params.showRelatedContent | default (.Site.Params.article.showRelatedContent | default false) }}
   {{ $currentPage := . }}
   {{ $limit := .Site.Params.article.relatedContentLimit | default 3 }}
-  {{ $retiredStatuses := slice "deprecated" "superseded" }}
   {{ $finalRelated := slice }}
   {{ $seen := dict (.RelPermalink | default .Params.externalUrl) true }}
 
-  {{/* 1. Manual Frontmatter Pinning (`related: ["/posts/..."]`) */}}
+  {{/* 1. Manual Frontmatter Pinning (`related: ["/posts/..."]`), excluding codelabs */}}
   {{ range .Params.related }}
     {{ with $currentPage.Site.GetPage . }}
       {{ $key := .RelPermalink | default .Params.externalUrl }}
-      {{ if and $key (not (index $seen $key)) (not (in $retiredStatuses (lower (.Params.status | default "")))) }}
+      {{ if and $key (eq .Section "posts") (not (index $seen $key)) (ne (lower (.Params.status | default "")) "obsolete") }}
         {{ $finalRelated = $finalRelated | append . }}
         {{ $seen = merge $seen (dict $key true) }}
       {{ end }}
     {{ end }}
   {{ end }}
 
-  {{/* 2. Hugo Related Content with `superseded_by` replacement & retired status filtering */}}
-  {{ range (.Site.RegularPages.Related .) }}
+  {{/* 2. Hugo Related Content (blog posts only — never codelabs) with `superseded_by` replacement & retired status filtering */}}
+  {{ $postPages := where .Site.RegularPages "Section" "posts" }}
+  {{ range ($postPages.Related .) }}
     {{ if lt (len $finalRelated) $limit }}
       {{ with .Params.superseded_by }}
         {{ $refs := slice }}
@@ -26,7 +26,7 @@
           {{ if lt (len $finalRelated) $limit }}
             {{ with $currentPage.Site.GetPage . }}
               {{ $key := .RelPermalink | default .Params.externalUrl }}
-              {{ if and $key (not (in $retiredStatuses (lower (.Params.status | default "")))) (not (index $seen $key)) }}
+              {{ if and $key (eq .Section "posts") (ne (lower (.Params.status | default "")) "obsolete") (not (index $seen $key)) }}
                 {{ $finalRelated = $finalRelated | append . }}
                 {{ $seen = merge $seen (dict $key true) }}
               {{ end }}
@@ -35,12 +35,18 @@
         {{ end }}
       {{ else }}
         {{ $key := .RelPermalink | default .Params.externalUrl }}
-        {{ if and $key (not (in $retiredStatuses (lower (.Params.status | default "")))) (not (index $seen $key)) }}
+        {{ if and $key (eq .Section "posts") (ne (lower (.Params.status | default "")) "obsolete") (not (index $seen $key)) }}
           {{ $finalRelated = $finalRelated | append . }}
           {{ $seen = merge $seen (dict $key true) }}
         {{ end }}
       {{ end }}
     {{ end }}
+  {{ end }}
+
+  {{/* 3. External DevRel Webring Recommendations (for blog posts) */}}
+  {{ $webringRelated := slice }}
+  {{ if eq .Section "posts" }}
+    {{ $webringRelated = partial "functions/webring-related.html" . }}
   {{ end }}
 
   {{ with $finalRelated }}
@@ -50,5 +56,18 @@
         {{ partial "article-link/card-related.html" . }}
       {{ end }}
     </section>
+  {{ end }}
+
+  {{ with $webringRelated }}
+    <div class="not-prose webring-related-block mt-10">
+      <h3 class="webring-related-heading text-lg font-bold text-neutral-800 dark:text-neutral-100 mb-4">
+        {{ i18n "webring_related_heading" | default "From the DevRel Webring" }}
+      </h3>
+      <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {{ range . }}
+          {{ partial "article-link/card-webring.html" . }}
+        {{ end }}
+      </section>
+    </div>
   {{ end }}
 {{ end }}

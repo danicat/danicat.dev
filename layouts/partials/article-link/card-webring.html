@@ -1,0 +1,36 @@
+<article class="not-prose danicat-card webring-related-card relative flex flex-col min-h-full min-w-full overflow-hidden">
+  <div class="p-4 flex flex-col flex-grow">
+    <div class="webring-card-meta flex items-center justify-between gap-2 mb-2.5 text-xs">
+      <span class="webring-source-badge inline-flex items-center gap-1.5 font-semibold shrink-0">
+        <span class="webring-source-dot" aria-hidden="true"></span>
+        <span>{{ .domain }}</span>
+      </span>
+      {{ with .author }}
+        <span class="text-neutral-500 dark:text-neutral-400 truncate">{{ . }}</span>
+      {{ end }}
+    </div>
+    <header>
+      <a
+        href="{{ .url }}"
+        target="_blank"
+        rel="external noopener"
+        referrerpolicy="unsafe-url"
+        class="webring-card-link before:absolute before:inset-0 decoration-primary-500 text-neutral-800 dark:text-neutral hover:underline hover:underline-offset-2">
+        <h4 class="mt-0 mb-1.5 text-lg font-bold leading-snug line-clamp-2">
+          {{ .title }}
+          <span class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500" aria-hidden="true">&#8599;</span>
+        </h4>
+      </a>
+    </header>
+    {{ with .date }}
+      <div class="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
+        <time datetime="{{ . }}">{{ time.AsTime . | time.Format ":date_medium" }}</time>
+      </div>
+    {{ end }}
+    {{ with .summary }}
+      <p class="webring-related-summary mt-auto mb-0 text-sm text-neutral-600 dark:text-neutral-300 line-clamp-3">
+        {{ . | plainify }}
+      </p>
+    {{ end }}
+  </div>
+</article>

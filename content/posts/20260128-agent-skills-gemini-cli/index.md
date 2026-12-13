@@ -22,9 +22,9 @@ proficiencyLevel: "Intermediate"
 dependencies:
   - "Gemini CLI >= 0.1.0"
   - "Python 3.10+"
-status: "deprecated"
+status: "obsolete"
 superseded_by: "/posts/20260829-the-pragmatic-guide-to-agent-skills"
-status_note: "The SKILL.md folder structure, progressive disclosure model, and pairing agents with deterministic Python scripts remain foundational, while Gemini CLI setup and .gemini/skills paths are deprecated."
+status_note: "Gemini CLI is a deprecated product, and this guide has been superseded by The Pragmatic Guide to Agent Skills. The SKILL.md folder structure, progressive disclosure model, and pairing agents with deterministic Python scripts remain foundational."
 ---
 
 

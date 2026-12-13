@@ -343,7 +343,7 @@
   {{- if not (or (eq .Section "posts") (eq .Section "codelabs")) -}}
     {{- $schemaType = "Article" -}}
   {{- end -}}
-  {{- $statusMap := dict "evergreen" "Evergreen" "historical" "Historical" "superseded" "Superseded" "deprecated" "Deprecated" -}}
+  {{- $statusMap := dict "evergreen" "Evergreen" "historical" "Historical" "obsolete" "Obsolete" -}}
   {{- $creativeWorkStatus := index $statusMap (lower (.Params.status | default "")) | default "Published" -}}
   {{- $currentPage := . -}}
   {{- $predecessors := slice -}}

@@ -40,46 +40,23 @@
 {{- end }}
 
 {{- $site := .Site }}
-{{- $statusLabels := dict "evergreen" "Evergreen" "historical" "Historical" "superseded" "Superseded" "deprecated" "Deprecated" }}
+{{- $statusLabels := dict "evergreen" "Evergreen" "historical" "Historical" "obsolete" "Obsolete" }}
 
 # Interactive Codelabs & Workshops
 
 - **HTML URL**: {{ "codelabs/" | absLangURL }}
 {{- range (where .Site.RegularPages "Section" "codelabs").ByDate.Reverse }}
-{{- $desc := (.Params.description | default (.Params.summary | default "")) | replaceRE "\\s+" " " | plainify | htmlUnescape }}
 {{- $cStatus := lower (.Params.status | default "") }}
-{{- $cBadge := "" }}
-{{- if eq $cStatus "deprecated" }}{{- $cBadge = " [DEPRECATED]" }}{{- else if eq $cStatus "superseded" }}{{- $cBadge = " [SUPERSEDED]" }}{{- end }}
+{{- if ne $cStatus "obsolete" }}
+{{- $desc := (.Params.description | default (.Params.summary | default "")) | replaceRE "\\s+" " " | plainify | htmlUnescape }}
 {{- $cStatusMeta := "" }}
 {{- if eq $cStatus "evergreen" }}{{- $cStatusMeta = " · Status: Evergreen" }}{{- else if eq $cStatus "historical" }}{{- $cStatusMeta = " · Status: Historical" }}{{- end }}
-{{- $cSuperseded := "" }}
-{{- with .Params.superseded_by }}
-  {{- $refs := slice }}
-  {{- if reflect.IsSlice . }}{{- $refs = . }}{{- else }}{{- $refs = slice . }}{{- end }}
-  {{- $resolved := slice }}
-  {{- range $refs }}
-    {{- $ref := . }}
-    {{- with $site.GetPage $ref }}
-      {{- if .Permalink }}
-        {{- $resolved = $resolved | append (printf "[%s](%s) (%sindex.md)" (.Title | plainify | htmlUnescape) .Permalink .Permalink) }}
-      {{- else if .Params.externalUrl }}
-        {{- $resolved = $resolved | append (printf "[%s](%s)" (.Title | plainify | htmlUnescape) .Params.externalUrl) }}
-      {{- else }}
-        {{- $resolved = $resolved | append (.Title | plainify | htmlUnescape) }}
-      {{- end }}
-    {{- else }}
-      {{- $resolved = $resolved | append $ref }}
-    {{- end }}
-  {{- end }}
-  {{- if gt (len $resolved) 0 }}
-    {{- $cSuperseded = printf " · Superseded by: %s" (delimit $resolved ", ") }}
-  {{- end }}
-{{- end }}
 {{- $cNote := "" }}
 {{- with .Params.status_note }}
   {{- $cNote = printf " · Note: %s" (. | replaceRE "\\s+" " " | strings.TrimSpace) }}
 {{- end }}
-- **{{ .Title | plainify | htmlUnescape }}**{{ $cBadge }} ({{ .Date.Format "2006-01-02" }}{{ with .Params.proficiencyLevel }} · {{ . }}{{ end }}{{ with .Params.dependencies }} · Stack: {{ delimit . ", " }}{{ end }}{{ with .Params.externalUrl }} · Workshop URL: {{ . }}{{ end }}{{ $cStatusMeta }}{{ $cSuperseded }}{{ $cNote }}): {{ $desc }}
+- **{{ .Title | plainify | htmlUnescape }}** ({{ .Date.Format "2006-01-02" }}{{ with .Params.proficiencyLevel }} · {{ . }}{{ end }}{{ with .Params.dependencies }} · Stack: {{ delimit . ", " }}{{ end }}{{ with .Params.externalUrl }} · Workshop URL: {{ . }}{{ end }}{{ $cStatusMeta }}{{ $cNote }}): {{ $desc }}
+{{- end }}
 {{- end }}
 
 ---
@@ -103,11 +80,12 @@
 ---
 
 {{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
-{{- $summary := (.Params.description | default (.Summary | plainify | htmlUnescape)) | replaceRE "\\s+" " " }}
 {{- $status := lower (.Params.status | default "") }}
+{{- if ne $status "obsolete" }}
+{{- $summary := (.Params.description | default (.Summary | plainify | htmlUnescape)) | replaceRE "\\s+" " " }}
 {{- $seriesOrder := .Params.series_order }}
 
-# {{ .Title | plainify | htmlUnescape }}{{ if eq $status "deprecated" }} [DEPRECATED]{{ else if eq $status "superseded" }} [SUPERSEDED]{{ end }}
+# {{ .Title | plainify | htmlUnescape }}
 
 - **Markdown URL**: {{ .Permalink }}index.md
 - **HTML URL**: {{ .Permalink }}
@@ -191,4 +169,5 @@
 {{ $body }}
 
 ---
+{{- end }}
 {{- end }}

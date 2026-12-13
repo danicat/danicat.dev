@@ -17,7 +17,7 @@ proficiencyLevel: "Intermediate"
 dependencies:
   - "Gemini CLI"
   - "Terminal"
-status: "deprecated"
+status: "obsolete"
 superseded_by:
   - "/posts/20260521-the-hitchhikers-guide-to-antigravity-2-0"
   - "/posts/20260829-the-pragmatic-guide-to-agent-skills"

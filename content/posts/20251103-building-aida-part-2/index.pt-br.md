@@ -27,7 +27,7 @@ dependencies:
   - "Qwen 2.5"
   - "SQLite"
   - "sqlite-rag"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20261006-building-agentic-backends-with-genkit-go"
   - "/posts/20261120-ai-agents-from-scratch-with-google-adk"

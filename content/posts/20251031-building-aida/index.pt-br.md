@@ -25,7 +25,7 @@ dependencies:
   - "FastAPI"
   - "Uvicorn"
   - "Gemini CLI"
-status: "superseded"
+status: "obsolete"
 superseded_by:
   - "/posts/20261027-designing-agentic-interfaces-with-a2ui-and-genkit"
   - "/posts/20261120-ai-agents-from-scratch-with-google-adk"

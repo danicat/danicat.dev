@@ -22,9 +22,9 @@ proficiencyLevel: "Intermediate"
 dependencies:
   - "Gemini CLI >= 0.1.0"
   - "Python 3.10+"
-status: "deprecated"
+status: "obsolete"
 superseded_by: "/posts/20260829-the-pragmatic-guide-to-agent-skills"
-status_note: "A estrutura de pastas do SKILL.md, o modelo de progressive disclosure e a combinação de agentes com scripts determinísticos em Python continuam fundamentais, mas a configuração da Gemini CLI e os caminhos .gemini/skills foram descontinuados."
+status_note: "A Gemini CLI é um produto descontinuado, e este guia foi substituído por O Guia Pragmático para Agent Skills. A estrutura de pastas do SKILL.md, o modelo de progressive disclosure e a combinação de agentes com scripts determinísticos em Python continuam fundamentais."
 ---
 
 

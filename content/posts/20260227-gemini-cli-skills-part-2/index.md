@@ -22,9 +22,9 @@ dependencies:
   - "Gemini CLI >= 0.1.0"
   - "Node.js >= 18"
   - "Python 3.10+"
-status: "deprecated"
+status: "obsolete"
 superseded_by: "/posts/20260829-the-pragmatic-guide-to-agent-skills"
-status_note: "The triggers for authoring skills and concrete patterns (latest-version, pyhd, find-examples, de-sloppify) remain useful inspiration, while Gemini CLI's skill-creator flow is deprecated and superseded by /skill-optimizer, /learn, and kungfu."
+status_note: "Gemini CLI is a deprecated product, and this guide has been superseded by The Pragmatic Guide to Agent Skills. The skill-authoring triggers and concrete patterns (latest-version, pyhd, find-examples, de-sloppify) remain useful inspiration, while Gemini CLI's skill-creator flow has been replaced by /skill-optimizer, /learn, and kungfu."
 ---
 
 

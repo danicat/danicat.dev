@@ -63,6 +63,10 @@ jobs:
             hugo-
       - name: Configure Git
         run: git config core.quotepath false
+      - name: Refresh DevRel webring data
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/webring.py
       - name: Build with Hugo
         run: |
           hugo \
@@ -72,6 +76,7 @@ jobs:
             --cacheDir "${{ runner.temp }}/hugo_cache"
           mkdir -p public/en
           cp public/index.xml public/en/index.xml
+          cp data/webring.json public/webring.json
       - name: Run post-build smoke tests
         run: python3 scripts/smoke_test.py
       - name: Cache Save

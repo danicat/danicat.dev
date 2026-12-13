@@ -45,7 +45,7 @@
         const href = sanitizeUrl(url);
         if (href === "#") return label;
         const isExternal = !href.startsWith(window.location.origin + "/") && !href.startsWith("/");
-        const attrs = isExternal ? ' target="_blank" rel="noopener"' : "";
+        const attrs = isExternal ? ' target="_blank" rel="noopener" referrerpolicy="unsafe-url"' : "";
         return '<a href="' + escapeHtml(href) + '"' + attrs + ' class="chibi-link">' + label + "</a>";
       });
   }
