@@ -105,6 +105,7 @@ article_cta_rss: "Subscribe via RSS"
 article_cta_skills: "Browse Agent Skills"
 article_cta_chibi: "Ask Chibi Dani"
 webring_related_heading: "From the DevRel Webring"
+home_webring_heading: "New posts from Google Cloud Developer Relations"
 
 locale_prompt_pt_br: "Este artigo também está disponível em Português (Brasil)."
 locale_prompt_ja: "この記事は日本語版でもお読みいただけます。"

@@ -1,29 +1,49 @@
 {{ if .Params.showRelatedContent | default (.Site.Params.article.showRelatedContent | default false) }}
   {{ $currentPage := . }}
-  {{ $limit := .Site.Params.article.relatedContentLimit | default 3 }}
+  {{ $internalLimit := .Site.Params.article.relatedContentLimit | default 3 }}
+  {{ $webringLimit := .Site.Params.article.webringRelatedLimit | default 3 }}
+
+  {{/* 1. External DevRel Webring Recommendations (for blog posts) */}}
+  {{ $webringRelated := slice }}
+  {{ if eq .Section "posts" }}
+    {{ $webringRelated = partial "functions/webring-related.html" . }}
+  {{ end }}
+
+  {{/* Keep 2 full 3-column rows (6 cards) when webring matches exist, filling with internal posts if fewer than 3 webring matches */}}
+  {{ $internalTarget := $internalLimit }}
+  {{ if gt (len $webringRelated) 0 }}
+    {{ $combinedTarget := add $internalLimit $webringLimit }}
+    {{ $internalTarget = sub $combinedTarget (len $webringRelated) }}
+    {{ if lt $internalTarget $internalLimit }}
+      {{ $internalTarget = $internalLimit }}
+    {{ end }}
+  {{ end }}
+
   {{ $finalRelated := slice }}
   {{ $seen := dict (.RelPermalink | default .Params.externalUrl) true }}
 
-  {{/* 1. Manual Frontmatter Pinning (`related: ["/posts/..."]`), excluding codelabs */}}
+  {{/* 2. Manual Frontmatter Pinning (`related: ["/posts/..."]`), excluding codelabs and obsolete posts */}}
   {{ range .Params.related }}
-    {{ with $currentPage.Site.GetPage . }}
-      {{ $key := .RelPermalink | default .Params.externalUrl }}
-      {{ if and $key (eq .Section "posts") (not (index $seen $key)) (ne (lower (.Params.status | default "")) "obsolete") }}
-        {{ $finalRelated = $finalRelated | append . }}
-        {{ $seen = merge $seen (dict $key true) }}
+    {{ if lt (len $finalRelated) $internalTarget }}
+      {{ with $currentPage.Site.GetPage . }}
+        {{ $key := .RelPermalink | default .Params.externalUrl }}
+        {{ if and $key (eq .Section "posts") (not (index $seen $key)) (ne (lower (.Params.status | default "")) "obsolete") }}
+          {{ $finalRelated = $finalRelated | append . }}
+          {{ $seen = merge $seen (dict $key true) }}
+        {{ end }}
       {{ end }}
     {{ end }}
   {{ end }}
 
-  {{/* 2. Hugo Related Content (blog posts only — never codelabs) with `superseded_by` replacement & retired status filtering */}}
+  {{/* 3. Hugo Related Content (blog posts only — never codelabs or obsolete) with `superseded_by` replacement */}}
   {{ $postPages := where .Site.RegularPages "Section" "posts" }}
   {{ range ($postPages.Related .) }}
-    {{ if lt (len $finalRelated) $limit }}
+    {{ if lt (len $finalRelated) $internalTarget }}
       {{ with .Params.superseded_by }}
         {{ $refs := slice }}
         {{ if reflect.IsSlice . }}{{ $refs = . }}{{ else }}{{ $refs = slice . }}{{ end }}
         {{ range $refs }}
-          {{ if lt (len $finalRelated) $limit }}
+          {{ if lt (len $finalRelated) $internalTarget }}
             {{ with $currentPage.Site.GetPage . }}
               {{ $key := .RelPermalink | default .Params.externalUrl }}
               {{ if and $key (eq .Section "posts") (ne (lower (.Params.status | default "")) "obsolete") (not (index $seen $key)) }}
@@ -43,31 +63,30 @@
     {{ end }}
   {{ end }}
 
-  {{/* 3. External DevRel Webring Recommendations (for blog posts) */}}
-  {{ $webringRelated := slice }}
-  {{ if eq .Section "posts" }}
-    {{ $webringRelated = partial "functions/webring-related.html" . }}
+  {{/* 4. Interleave internal and DevRel webring cards into one unified grid starting with Daniela's top related post */}}
+  {{ $mixed := slice }}
+  {{ $maxLen := cond (gt (len $finalRelated) (len $webringRelated)) (len $finalRelated) (len $webringRelated) }}
+  {{ if gt $maxLen 0 }}
+    {{ range $i := seq 0 (sub $maxLen 1) }}
+      {{ if lt $i (len $finalRelated) }}
+        {{ $mixed = $mixed | append (dict "kind" "internal" "item" (index $finalRelated $i)) }}
+      {{ end }}
+      {{ if lt $i (len $webringRelated) }}
+        {{ $mixed = $mixed | append (dict "kind" "webring" "item" (index $webringRelated $i)) }}
+      {{ end }}
+    {{ end }}
   {{ end }}
 
-  {{ with $finalRelated }}
+  {{ with $mixed }}
     <h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "article.related_articles" | emojify }}</h2>
     <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
       {{ range . }}
-        {{ partial "article-link/card-related.html" . }}
+        {{ if eq .kind "webring" }}
+          {{ partial "article-link/card-webring.html" .item }}
+        {{ else }}
+          {{ partial "article-link/card-related.html" .item }}
+        {{ end }}
       {{ end }}
     </section>
-  {{ end }}
-
-  {{ with $webringRelated }}
-    <div class="not-prose webring-related-block mt-10">
-      <h3 class="webring-related-heading text-lg font-bold text-neutral-800 dark:text-neutral-100 mb-4">
-        {{ i18n "webring_related_heading" | default "From the DevRel Webring" }}
-      </h3>
-      <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-        {{ range . }}
-          {{ partial "article-link/card-webring.html" . }}
-        {{ end }}
-      </section>
-    </div>
   {{ end }}
 {{ end }}
