@@ -163,6 +163,12 @@ func TestParseLiveWebringJSON(t *testing.T) {
 			t.Fatalf("expected formatted output to preserve direct canonical URL %q", hit.URL)
 		}
 	}
+	if hits := idx.Search("java ai agent", "", 5); len(hits) == 0 || hits[0].Domain != "glaforge.dev" {
+		t.Fatalf("expected live data/webring.json query \"java ai agent\" to rank glaforge.dev first, got %+v", hits)
+	}
+	if hits := idx.Search("ai agent", "", 5); len(hits) == 0 {
+		t.Fatalf("expected live data/webring.json to return results for query \"ai agent\"")
+	}
 }
 
 func TestWebringSearchRankingAndFiltering(t *testing.T) {
@@ -197,6 +203,28 @@ func TestWebringSearchRankingAndFiltering(t *testing.T) {
 		hits := idx.Search("", "tomgreenaway.com", 5)
 		if len(hits) != 1 || hits[0].Author != "Tom Greenaway" {
 			t.Fatalf("expected 1 Tom Greenaway post, got %+v", hits)
+		}
+	})
+
+	t.Run("short tokens match whole words only (no substring false positives)", func(t *testing.T) {
+		// "go" must NOT match "google" in tags/keywords/title/summary.
+		if hits := idx.Search("go", "", 5); len(hits) != 0 {
+			t.Fatalf("expected 0 hits for \"go\" (must not substring-match \"google\"), got %+v", hits)
+		}
+		// "ai" must NOT match "aiventure" or "making" or "mail".
+		noiseIdx, err := parseWebringJSON(`{
+			"sites": [{"id": "tomgreenaway", "author": "Tom Greenaway", "domain": "tomgreenaway.com"}],
+			"posts": [
+				{"site_id": "tomgreenaway", "author": "Tom Greenaway", "domain": "tomgreenaway.com", "title": "Making Email Planners for AIventure", "url": "https://tomgreenaway.com/posts/noise", "date": "2026-12-01", "summary": "Training main container workloads.", "tags": ["web"], "keywords": ["web"]},
+				{"site_id": "tomgreenaway", "author": "Tom Greenaway", "domain": "tomgreenaway.com", "title": "Building an AI Agent", "url": "https://tomgreenaway.com/posts/real-ai", "date": "2026-11-01", "summary": "How to build an AI agent.", "tags": ["agents"], "keywords": ["agents"]}
+			]
+		}`)
+		if err != nil {
+			t.Fatalf("parse noise fixture: %v", err)
+		}
+		hits := noiseIdx.Search("ai", "", 5)
+		if len(hits) != 1 || hits[0].Title != "Building an AI Agent" {
+			t.Fatalf("expected only whole-word AI match, got %+v", hits)
 		}
 	})
 

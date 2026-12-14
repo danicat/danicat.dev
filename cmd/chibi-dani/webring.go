@@ -46,15 +46,18 @@ type WebringPost struct {
 }
 
 type indexedWebringPost struct {
-	post         WebringPost
-	siteNameLow  string
-	siteIDLow    string
-	authorLow    string
-	domainLow    string
-	titleLow     string
-	summaryLow   string
-	tagSet       map[string]struct{}
-	keywordSet   map[string]struct{}
+	post          WebringPost
+	siteNameLow   string
+	siteIDLow     string
+	authorLow     string
+	domainLow     string
+	titleLow      string
+	summaryLow    string
+	titleTokens   map[string]struct{}
+	summaryTokens map[string]struct{}
+	authorTokens  map[string]struct{}
+	tagSet        map[string]struct{}
+	keywordSet    map[string]struct{}
 }
 
 // WebringIndex holds a validated, immutable snapshot of DevRel webring posts.
@@ -156,16 +159,23 @@ func parseWebringJSON(raw string) (*WebringIndex, error) {
 			}
 		}
 
+		titleLow := strings.ToLower(post.Title)
+		summaryLow := strings.ToLower(post.Summary)
+		authorLow := strings.ToLower(post.Author)
+
 		entries = append(entries, indexedWebringPost{
-			post:        post,
-			siteNameLow: strings.ToLower(strings.TrimSpace(site.Name)),
-			siteIDLow:   strings.ToLower(post.SiteID),
-			authorLow:   strings.ToLower(post.Author),
-			domainLow:   post.Domain,
-			titleLow:    strings.ToLower(post.Title),
-			summaryLow:  strings.ToLower(post.Summary),
-			tagSet:      tagSet,
-			keywordSet:  keywordSet,
+			post:          post,
+			siteNameLow:   strings.ToLower(strings.TrimSpace(site.Name)),
+			siteIDLow:     strings.ToLower(post.SiteID),
+			authorLow:     authorLow,
+			domainLow:     post.Domain,
+			titleLow:      titleLow,
+			summaryLow:    summaryLow,
+			titleTokens:   extractWordSet(titleLow),
+			summaryTokens: extractWordSet(summaryLow),
+			authorTokens:  extractWordSet(authorLow + " " + post.Domain),
+			tagSet:        tagSet,
+			keywordSet:    keywordSet,
 		})
 	}
 
@@ -264,10 +274,10 @@ func scoreWebringEntry(e *indexedWebringPost, tokens []string, phrase, kebabPhra
 		}
 	}
 	if phrase != "" && len(tokens) > 1 {
-		if strings.Contains(e.titleLow, phrase) {
+		if containsWholePhrase(e.titleLow, phrase) {
 			score += 6
 		}
-		if strings.Contains(e.summaryLow, phrase) {
+		if containsWholePhrase(e.summaryLow, phrase) {
 			score += 3
 		}
 	}
@@ -279,17 +289,70 @@ func scoreWebringEntry(e *indexedWebringPost, tokens []string, phrase, kebabPhra
 		if _, ok := e.keywordSet[tok]; ok {
 			score += 6
 		}
-		if strings.Contains(e.titleLow, tok) {
+		if _, ok := e.titleTokens[tok]; ok {
 			score += 5
 		}
-		if strings.Contains(e.summaryLow, tok) {
+		if _, ok := e.summaryTokens[tok]; ok {
 			score += 2
 		}
-		if strings.Contains(e.authorLow, tok) || strings.Contains(e.domainLow, tok) {
+		if _, ok := e.authorTokens[tok]; ok || e.domainLow == tok {
 			score += 3
 		}
 	}
 	return score
+}
+
+func extractWordSet(s string) map[string]struct{} {
+	words := make(map[string]struct{})
+	var cur strings.Builder
+	flush := func() {
+		if cur.Len() == 0 {
+			return
+		}
+		w := cur.String()
+		cur.Reset()
+		words[w] = struct{}{}
+		if strings.Contains(w, "-") {
+			for _, part := range strings.Split(w, "-") {
+				if part != "" {
+					words[part] = struct{}{}
+				}
+			}
+		}
+	}
+	for _, r := range s {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-' {
+			cur.WriteRune(r)
+		} else {
+			flush()
+		}
+	}
+	flush()
+	return words
+}
+
+func containsWholePhrase(haystack, phrase string) bool {
+	if phrase == "" || len(phrase) > len(haystack) {
+		return false
+	}
+	isWordByte := func(b byte) bool {
+		return (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9')
+	}
+	offset := 0
+	for {
+		idx := strings.Index(haystack[offset:], phrase)
+		if idx < 0 {
+			return false
+		}
+		start := offset + idx
+		end := start + len(phrase)
+		leftOK := start == 0 || !isWordByte(haystack[start-1])
+		rightOK := end == len(haystack) || !isWordByte(haystack[end])
+		if leftOK && rightOK {
+			return true
+		}
+		offset = start + 1
+	}
 }
 
 func tokenizeWebringQuery(raw string) (tokens []string, phrase, kebabPhrase string) {
