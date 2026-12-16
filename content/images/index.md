@@ -63,6 +63,66 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Advent of Skills · Day 10: Swarm Coding (December 2026)
+- **Campaign:** *Advent of Skills · Day 10: Swarm Coding*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-10-swarm-coding.png`](https://danicat.dev/images/socials/2026-12-advent-day-10-swarm-coding.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 10 featuring a Christmas tree org-chart of cats with a Santa-hat Cream Cat coordinator at the top, two Domain Lead cats, and four Specialist cats building with miniature tools and laptops above a callout reading Spec-first contracts, Single writer, Map-Reduce`
+
+![Advent of Skills · Day 10: Swarm Coding](/images/socials/2026-12-advent-day-10-swarm-coding.png)
+
+---
+
+### Advent of Skills · Day 9: Skill Analytics (December 2026)
+- **Campaign:** *Advent of Skills · Day 9: Skill Analytics*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-09-skill-analytics.png`](https://danicat.dev/images/socials/2026-12-advent-day-09-skill-analytics.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 9 featuring the cream cat mascot inspecting pastel skill cards with a checklist and golden star above a callout reading Prompt-tax ROI, Trigger health, Prune shelfware`
+
+![Advent of Skills · Day 9: Skill Analytics](/images/socials/2026-12-advent-day-09-skill-analytics.png)
+
+---
+
+### Advent of Skills · Day 8: Google Analytics (December 2026)
+- **Campaign:** *Advent of Skills · Day 8: Google Analytics*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-08-google-analytics.png`](https://danicat.dev/images/socials/2026-12-advent-day-08-google-analytics.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 8 featuring the cream cat mascot holding a magnifying glass beside a rising pastel bar chart above a callout reading Traffic, Reading dwell time, Milestone impact`
+
+![Advent of Skills · Day 8: Google Analytics](/images/socials/2026-12-advent-day-08-google-analytics.png)
+
+---
+
+### Advent of Skills · Day 7: Plain English (December 2026)
+- **Campaign:** *Advent of Skills · Day 7: Plain English*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-07-plain-english.png`](https://danicat.dev/images/socials/2026-12-advent-day-07-plain-english.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 7 featuring the cream cat mascot in round glasses holding a strawberry fountain pen over an open notebook above a callout reading Cut noise, Zero assumed context, Clear prose`
+
+![Advent of Skills · Day 7: Plain English](/images/socials/2026-12-advent-day-07-plain-english.png)
+
+---
+
+### Advent of Skills · Day 6: GoDoctor (December 2026)
+- **Campaign:** *Advent of Skills · Day 6: GoDoctor*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-06-godoctor.png`](https://danicat.dev/images/socials/2026-12-advent-day-06-godoctor.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 6 featuring the cream cat mascot wearing a doctor head-mirror and stethoscope holding a green clipboard above a callout reading Atomic edits, Build & lint, Mutation testing`
+
+![Advent of Skills · Day 6: GoDoctor](/images/socials/2026-12-advent-day-06-godoctor.png)
+
+---
+
+### Advent of Skills · Day 5: Procedural Music (December 2026)
+- **Campaign:** *Advent of Skills · Day 5: Procedural Music*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-05-procedural-music.png`](https://danicat.dev/images/socials/2026-12-advent-day-05-procedural-music.png)
+- **Format:** PNG (3:4 portrait)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 5 featuring the cream cat mascot in periwinkle headphones playing a tiny pastel synth keyboard above a callout reading Plain-text .music scores, Zero external audio`
+
+![Advent of Skills · Day 5: Procedural Music](/images/socials/2026-12-advent-day-05-procedural-music.png)
+
+---
+
 ### Advent of Skills · Day 4: Parallel (December 2026)
 - **Campaign:** *Advent of Skills · Day 4: Parallel*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-04-parallel.png`](https://danicat.dev/images/socials/2026-12-advent-day-04-parallel.png)
