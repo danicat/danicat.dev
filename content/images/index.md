@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Dreams Open-Source Launch Card (December 2026)
+- **Campaign:** *Dreams: Open-Source Overnight Memory & Discovery Engine for Antigravity*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-dreams-launch-card.png`](https://danicat.dev/images/socials/2026-12-dreams-launch-card.png)
+- **Format:** PNG (3:4 portrait, ~1.2 MB)
+- **Alt Text:** `Cat-Verse pastel sticker launch card for Dreams featuring the Dreams wordmark logo and Princess Suyaa napping on a pastel pillow under a starry cloud halo, above a callout reading Project guides, Grounded insights, 3D Cosmos app and github.com/danicat/dreams`
+
+![Dreams Open-Source Launch Card](/images/socials/2026-12-dreams-launch-card.png)
+
+---
+
 ### Advent of Skills · Day 10: Swarm Coding (December 2026)
 - **Campaign:** *Advent of Skills · Day 10: Swarm Coding*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-10-swarm-coding.png`](https://danicat.dev/images/socials/2026-12-advent-day-10-swarm-coding.png)
