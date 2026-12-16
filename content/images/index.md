@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Advent of Skills · Day 1: KungFu (December 2026)
+- **Campaign:** *Advent of Skills · Day 1: KungFu*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-01-kungfu.png`](https://danicat.dev/images/socials/2026-12-advent-day-01-kungfu.png)
+- **Format:** PNG (3:4 portrait, ~1.1 MB)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 1 featuring the cream cat mascot in a plain strawberry-pink headband and holly sprig, above a pastel terminal card showing kungfu find go, kungfu load godoctor, and kungfu run buffer sync`
+
+![Advent of Skills · Day 1: KungFu](/images/socials/2026-12-advent-day-01-kungfu.png)
+
+---
+
 ### Peter Norton Assembly & 486 Story (August 2026)
 - **Campaign:** *Learning Software Engineering with AI vs. Old-School Trial & Error*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-08-norton-assembly.png`](https://danicat.dev/images/socials/2026-08-norton-assembly.png)
