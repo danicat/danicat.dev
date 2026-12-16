@@ -63,6 +63,36 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Advent of Skills · Day 4: Parallel (December 2026)
+- **Campaign:** *Advent of Skills · Day 4: Parallel*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-04-parallel.png`](https://danicat.dev/images/socials/2026-12-advent-day-04-parallel.png)
+- **Format:** PNG (3:4 portrait, ~1.1 MB)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 4 featuring the cream cat coordinator fanning out dotted lines to three tiny pastel cats working side-by-side on mini laptops above a callout reading Disjoint slices, Agent racing, Non-blocking`
+
+![Advent of Skills · Day 4: Parallel](/images/socials/2026-12-advent-day-04-parallel.png)
+
+---
+
+### Advent of Skills · Day 3: Less Is More (December 2026)
+- **Campaign:** *Advent of Skills · Day 3: Less Is More*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-03-less-is-more.png`](https://danicat.dev/images/socials/2026-12-advent-day-03-less-is-more.png)
+- **Format:** PNG (3:4 portrait, ~1.1 MB)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 3 featuring the cream cat mascot in a puffy white chef hat presenting a single spotless plate with one pastel treat above a callout reading One hero, 2-second check, Subtraction pass`
+
+![Advent of Skills · Day 3: Less Is More](/images/socials/2026-12-advent-day-03-less-is-more.png)
+
+---
+
+### Advent of Skills · Day 2: Uno-Reverse (December 2026)
+- **Campaign:** *Advent of Skills · Day 2: Uno-Reverse*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-02-uno-reverse.png`](https://danicat.dev/images/socials/2026-12-advent-day-02-uno-reverse.png)
+- **Format:** PNG (3:4 portrait, ~1.2 MB)
+- **Alt Text:** `Festive Cat-Verse pastel sticker card for Advent of Skills Day 2 featuring the cream cat mascot holding a pastel reverse card with swap arrows above a callout reading Isolated auditor, Cut 90%, Keep 10% MVP`
+
+![Advent of Skills · Day 2: Uno-Reverse](/images/socials/2026-12-advent-day-02-uno-reverse.png)
+
+---
+
 ### Advent of Skills · Day 1: KungFu (December 2026)
 - **Campaign:** *Advent of Skills · Day 1: KungFu*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-advent-day-01-kungfu.png`](https://danicat.dev/images/socials/2026-12-advent-day-01-kungfu.png)
