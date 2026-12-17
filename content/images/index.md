@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Cat-Verse 10 UI Design Principles (December 2026)
+- **Campaign:** *10 UI Design Principles from Cat-Verse Design*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-cat-verse-10-principles.png`](https://danicat.dev/images/socials/2026-12-cat-verse-10-principles.png)
+- **Format:** PNG (3:4 portrait, ~1.4 MB)
+- **Alt Text:** `Cat-Verse pastel sticker cheat-sheet poster listing Daniela Petruzalek's 10 UI Design Principles from the cat-verse-design skill: No Surprises, Keep Concepts Separate, Zero Meta-Commentary, Never Leak Internals, Do Not Over-Explain, Zero Vanity Metrics, Fail Fast and Visibly, Zero Silent Fallbacks, Intentional Setup, and Single-Focus Flows`
+
+![Cat-Verse 10 UI Design Principles](/images/socials/2026-12-cat-verse-10-principles.png)
+
+---
+
 ### Dreams Open-Source Launch Card (December 2026)
 - **Campaign:** *Dreams: Open-Source Overnight Memory & Discovery Engine for Antigravity*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-dreams-launch-card.png`](https://danicat.dev/images/socials/2026-12-dreams-launch-card.png)
