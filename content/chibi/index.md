@@ -1,6 +1,6 @@
 ---
 title: "Ask Chibi Dani"
-description: "Chat with Chibi Dani, the grounded danicat.dev blog companion powered by Genkit Go, Gemini 3.5 Flash-Lite, and Cloud Run."
+description: "Chat with Chibi Dani, the grounded danicat.dev blog companion powered by Genkit Go, Gemini 4 Hydrogen, and Cloud Run."
 summary: "Ask questions about Daniela's published articles, conference talks, codelabs, and Go projects with links straight to the source."
 type: "chibi"
 draft: false
