@@ -108,4 +108,6 @@ projects:
       external: true
 ---
 
-Daniela Petruzalek is an experienced IT professional with background in software engineering, pre-sales and developer relations, currently a Senior Developer Relations Engineer at Google. Her specialisation is data engineering and back end development and she is a former Google Developer Expert in Go and Google Cloud Platform. She's also a Google Cloud Certified Data Engineer and Oracle Certified Professional. In her spare time she contributes to open source, plays video games and pets random cats on the streets.
+Daniela Petruzalek is a London-based Senior Developer Relations Engineer at Google with over two decades of experience building software and distributed systems across banking and media. Before Google, she led engineering practices and private cloud architecture at JPMorgan Chase, built data infrastructure at GoCardless and Thoughtworks, and engineered recommendation platforms serving 100 million monthly users at Globo.com.
+
+Her current work focuses on production AI agents, Go systems, and agentic coding workflows. She pairs modern agent tooling (MCP, Agent Skills, and Google ADK) with classical software engineering rigour, automated verification, and testing. A regular speaker at international conferences including Devoxx, GopherCon, FOSDEM, and Google Cloud Next, she shares reference architectures and technical writing at danicat.dev. In her spare time, she contributes to open source, plays video games, and pets random cats on the street.
