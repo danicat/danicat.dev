@@ -108,4 +108,6 @@ projects:
       external: true
 ---
 
-ダニエラ・ペトルザレク（Daniela Petruzalek）は、ソフトウェアエンジニアリング、プリセールス、Developer Relations の経験を持つ IT プロフェッショナルで、現在は Google のシニア Developer Relations Engineer を務めています。専門はデータエンジニアリングとバックエンド開発で、Go 言語および Google Cloud Platform の元 Google Developer Expert（GDE）です。Google Cloud Certified Data Engineer および Oracle Certified Professional の資格も取得しています。空いた時間にはオープンソースに貢献したり、ビデオゲームを遊んだり、道端で出会う猫たちをなでたりしています。
+ダニエラ・ペトルザレク（Daniela Petruzalek）は、ロンドン在住の Google シニア Developer Relations Engineer です。金融やメディア業界で20年以上にわたりソフトウェアや分散システムの開発に携わってきました。Google 入社前は、JPMorgan Chase でエンジニアリングプラクティスとプライベートクラウドのアーキテクチャを主導し、GoCardless と Thoughtworks でデータ基盤を構築、Globo.com では月間1億人が利用するレコメンデーション基盤を開発しました。
+
+現在は、本番環境向けの AI エージェント、Go システム、エージェンティックなコーディングワークフローに注力しています。MCP、Agent Skills、Google ADK といった最新のエージェント向けツールと、古典的なソフトウェアエンジニアリングの厳密さ、自動検証、テストを組み合わせています。Devoxx、GopherCon、FOSDEM、Google Cloud Next などの国際カンファレンスに定期的に登壇しており、danicat.dev でリファレンスアーキテクチャや技術記事を公開しています。空いた時間にはオープンソースに貢献したり、ビデオゲームを遊んだり、道端で出会う猫たちをなでたりしています。
