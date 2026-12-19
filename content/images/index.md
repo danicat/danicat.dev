@@ -63,6 +63,36 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Persistent Agents · 01: Daily Agent Standup (January 2027)
+- **Campaign:** *Persistent Agents & Intercom in Antigravity*
+- **Direct URL:** [`https://danicat.dev/images/socials/2027-01-persistent-agents-01-standup.png`](https://danicat.dev/images/socials/2027-01-persistent-agents-01-standup.png)
+- **Format:** PNG (1200×896 px, ~1.2 MB)
+- **Alt Text:** `Cat-Verse pastel sticker illustration titled DAILY AGENT STANDUP showing a whiteboard with DONE, DOING, and BLOCKERS columns surrounded by six cats representing manager and owner agents (clipboard and coffee, crowned napping Dreams cat, angel Chibiten cat, visor-hat Speedgrapher cat with pencil, thoughtful cat, and megaphone Purrcast cat) above the footer =^.^= skills.danicat.dev`
+
+![Persistent Agents · Daily Agent Standup](/images/socials/2027-01-persistent-agents-01-standup.png)
+
+---
+
+### Persistent Agents · 02: Antigravity Standup Screenshot (January 2027)
+- **Campaign:** *Persistent Agents & Intercom in Antigravity*
+- **Direct URL:** [`https://danicat.dev/images/socials/2027-01-persistent-agents-02-screenshot.png`](https://danicat.dev/images/socials/2027-01-persistent-agents-02-screenshot.png)
+- **Format:** PNG (2000×1450 px, ~1.6 MB)
+- **Alt Text:** `Screenshot of Google Antigravity showing pinned persistent Manager and Owner conversations in the left sidebar (Socials, danicat.dev, Agent Skills, Cat Verse Apps, and nine plugin owners), the Cat-Verse Org Chart rendered inside Manager: Cat Verse Apps, and a drafted prompt asking the manager agent to run a standup with the team`
+
+![Persistent Agents · Antigravity Standup Screenshot](/images/socials/2027-01-persistent-agents-02-screenshot.png)
+
+---
+
+### Persistent Agents · 03: How Intercom Works (January 2027)
+- **Campaign:** *Persistent Agents & Intercom in Antigravity*
+- **Direct URL:** [`https://danicat.dev/images/socials/2027-01-persistent-agents-03-intercom.png`](https://danicat.dev/images/socials/2027-01-persistent-agents-03-intercom.png)
+- **Format:** PNG (1200×896 px, ~1.1 MB)
+- **Alt Text:** `Cat-Verse pastel diagram titled HOW INTERCOM WORKS (Direct agent-to-agent messaging across Antigravity workspaces) showing a pinned Manager Agent session waking Repo A, Repo B, and Repo C Owner agents directly through intercom with no polling, and a dashed return arrow labelled Status & blockers reply above =^.^= skills.danicat.dev/workflows/intercom`
+
+![Persistent Agents · How Intercom Works](/images/socials/2027-01-persistent-agents-03-intercom.png)
+
+---
+
 ### Cat-Verse 10 UI Design Principles (December 2026)
 - **Campaign:** *10 UI Design Principles from Cat-Verse Design*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-cat-verse-10-principles.png`](https://danicat.dev/images/socials/2026-12-cat-verse-10-principles.png)
