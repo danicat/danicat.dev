@@ -128,7 +128,7 @@ func run() error {
 	sessions := newBoundedSessionStore[any](defaultMaxSessions, defaultSessionTTL)
 	chibi := genkitx.DefineAgent(g, "chibi-dani",
 		aix.InlinePrompt{
-			ai.WithModelName("vertexai/gemini-4-hydrogen"),
+			ai.WithModelName("vertexai/gemini-helium"),
 			ai.WithConfig(&genai.GenerateContentConfig{
 				MaxOutputTokens: 3000,
 				ThinkingConfig: &genai.ThinkingConfig{

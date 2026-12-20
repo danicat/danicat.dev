@@ -71,7 +71,7 @@ article:
 
 chibi_nav_pill: "ちびダニに聞く"
 chibi_stage_title: "ちびダニ"
-chibi_scope_note: "ダニエラの記事・コードラボ・講演・オープンソースに基づく回答 · <a href=\"https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen\" target=\"_blank\" rel=\"noopener\">Gemini 4 Hydrogen</a> を搭載し、<a href=\"https://cloud.google.com/run\" target=\"_blank\" rel=\"noopener\">Cloud Run</a> にデプロイされ、<a href=\"https://cloud.google.com/security/products/model-armor\" target=\"_blank\" rel=\"noopener\">Google Cloud Model Armor</a> で保護されています。"
+chibi_scope_note: "ダニエラの記事・コードラボ・講演・オープンソースに基づく回答 · <a href=\"https://docs.cloud.google.com/gemini/platform/models/gemini/helium\" target=\"_blank\" rel=\"noopener\">Gemini Helium</a> を搭載し、<a href=\"https://cloud.google.com/run\" target=\"_blank\" rel=\"noopener\">Cloud Run</a> にデプロイされ、<a href=\"https://cloud.google.com/security/products/model-armor\" target=\"_blank\" rel=\"noopener\">Google Cloud Model Armor</a> で保護されています。"
 chibi_new_chat: "新しい会話"
 chibi_input_label: "ちびダニに質問する"
 chibi_input_placeholder: "記事、講演、コードラボ、Goツールについて質問してください..."

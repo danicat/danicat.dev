@@ -71,7 +71,7 @@ article:
 
 chibi_nav_pill: "Pergunte à Chibi"
 chibi_stage_title: "Chibi Dani"
-chibi_scope_note: "Baseada nos artigos, codelabs, palestras e projetos open source da Daniela · Desenvolvida com <a href=\"https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen\" target=\"_blank\" rel=\"noopener\">Gemini 4 Hydrogen</a>, publicada no <a href=\"https://cloud.google.com/run\" target=\"_blank\" rel=\"noopener\">Cloud Run</a> e protegida pelo <a href=\"https://cloud.google.com/security/products/model-armor\" target=\"_blank\" rel=\"noopener\">Google Cloud Model Armor</a>."
+chibi_scope_note: "Baseada nos artigos, codelabs, palestras e projetos open source da Daniela · Desenvolvida com <a href=\"https://docs.cloud.google.com/gemini/platform/models/gemini/helium\" target=\"_blank\" rel=\"noopener\">Gemini Helium</a>, publicada no <a href=\"https://cloud.google.com/run\" target=\"_blank\" rel=\"noopener\">Cloud Run</a> e protegida pelo <a href=\"https://cloud.google.com/security/products/model-armor\" target=\"_blank\" rel=\"noopener\">Google Cloud Model Armor</a>."
 chibi_new_chat: "Nova conversa"
 chibi_input_label: "Faça uma pergunta para a Chibi Dani"
 chibi_input_placeholder: "Pergunte sobre um artigo, palestra, codelab ou ferramenta Go..."
