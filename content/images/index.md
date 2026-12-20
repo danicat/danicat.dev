@@ -63,6 +63,66 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Countdown to 2027 · Dec 26: Intercom (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-26-intercom.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-26-intercom.png)
+- **Format:** PNG (896×1200 px, ~1.2 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 26 — INTERCOM: Cross-project agent collaboration, showing two party-hat cats at separate desks talking over walkie-talkies above a card reading Message peer sessions · Cross-repo handoffs · No polling and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 26: Intercom](/images/socials/2026-12-countdown-dec-26-intercom.png)
+
+---
+
+### Countdown to 2027 · Dec 27: Discovery (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-27-discovery.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-27-discovery.png)
+- **Format:** PNG (896×1200 px, ~1.1 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 27 — DISCOVERY: Widen the lens before you build, showing a pith-helmet cat looking through a spyglass beside a rolled map above a card reading 5 discovery angles · 6 proof tiers · Surface blind spots and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 27: Discovery](/images/socials/2026-12-countdown-dec-27-discovery.png)
+
+---
+
+### Countdown to 2027 · Dec 28: Ebitengineer (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-28-ebitengineer.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-28-ebitengineer.png)
+- **Format:** PNG (896×1200 px, ~1.2 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 28 — EBITENGINEER: Pure Go 2D game engineering, showing a party-hat cat playing a pastel handheld console surrounded by pixel hearts above a card reading Modular Go · 60 TPS physics · Native & WebAssembly and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 28: Ebitengineer](/images/socials/2026-12-countdown-dec-28-ebitengineer.png)
+
+---
+
+### Countdown to 2027 · Dec 29: MCP App Design (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-29-mcp-app-design.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-29-mcp-app-design.png)
+- **Format:** PNG (896×1200 px, ~1.2 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 29 — MCP APP DESIGN: Interactive UIs inside coding agents, showing a party-hat cat arranging modular pastel UI panels inside a side-pane wireframe above a card reading 4 surfaces · 4-zone layout · Safe workspaces and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 29: MCP App Design](/images/socials/2026-12-countdown-dec-29-mcp-app-design.png)
+
+---
+
+### Countdown to 2027 · Dec 30: Search Analytics (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-30-search-analytics.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-30-search-analytics.png)
+- **Format:** PNG (896×1200 px, ~1.1 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 30 — SEARCH ANALYTICS: Ask your agent about Google Search, showing a party-hat cat inspecting a search bar through a magnifying glass next to an upward trend arrow above a card reading Clicks & CTR · Keyword rankings · SEO opportunities and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 30: Search Analytics](/images/socials/2026-12-countdown-dec-30-search-analytics.png)
+
+---
+
+### Countdown to 2027 · Dec 31: Skill Optimizer (December 2026)
+- **Campaign:** *Countdown to 2027: Agent Skills Series*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-31-skill-optimizer.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-31-skill-optimizer.png)
+- **Format:** PNG (896×1200 px, ~1.3 MB)
+- **Alt Text:** `Cat-Verse pastel countdown poster titled COUNTDOWN TO 2027 · DEC 31 — SKILL OPTIMIZER: Less vanity, more usability, showing a party-hat cat with a party blower polishing a sleek skill card with a cloth above a card reading 3-tier disclosure · Sharp triggers · Zero plumbing leaks and footer =^.^= skills.danicat.dev`
+
+![Countdown to 2027 · Dec 31: Skill Optimizer](/images/socials/2026-12-countdown-dec-31-skill-optimizer.png)
+
+---
+
 ### Persistent Agents · 01: Daily Agent Standup (January 2027)
 - **Campaign:** *Persistent Agents & Intercom in Antigravity*
 - **Direct URL:** [`https://danicat.dev/images/socials/2027-01-persistent-agents-01-standup.png`](https://danicat.dev/images/socials/2027-01-persistent-agents-01-standup.png)
