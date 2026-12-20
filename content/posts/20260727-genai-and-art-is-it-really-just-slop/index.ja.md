@@ -8,11 +8,11 @@ summary: あらゆる技術的変革は、新たな規範（カノン）とし�
 tags:
   - ai
   - art
-title: "生成AIとアート：それは本当にただの「スロップ」なのか？"
+title: "生成AIアートは手抜きか？美術史から考える創作意図と表現"
 slug: "genai-and-art-is-it-really-just-slop"
 aliases:
   - "/ja/posts/20260727-genai-and-art-is-it-really-just-slop/"
-description: "生成AIアートは単なる手抜きのスロップなのか？歴史的変革の類似点、プロンプトのドメイン言語、創作意図とゲートキーピングの本質を考察。"
+description: "生成AIアートは粗悪な量産物（スロップ）なのか？写真やポップアートが辿った美術史の反発と、プロンプトに宿る専門言語・創作意図から境界線を問う。"
 proficiencyLevel: "Beginner"
 status: "evergreen"
 ---
