@@ -17,7 +17,7 @@ title: "Como Criar um Agente de Diagnóstico com o Agent Development Kit"
 slug: "diagnostic-agent-with-adk"
 aliases:
   - "/pt-br/posts/20251020-diagnostic-agent-with-adk/"
-description: "Construa um agente autônomo de diagnóstico de sistemas em Python usando o Google ADK, osquery e Vertex AI RAG para descoberta automatizada de schema e verificações de integridade em múltiplos níveis."
+description: "Crie um agente de diagnóstico em Python com Google ADK, osquery e Vertex AI RAG para descoberta de schema e verificações de integridade."
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Python 3.10+"

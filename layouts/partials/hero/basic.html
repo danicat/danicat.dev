@@ -60,8 +60,8 @@
     <img
       src="{{ . }}"
       {{ if gt $featuredWidth 0 }}width="{{ $featuredWidth }}" height="{{ $featuredHeight }}"{{ end }}
+      alt=""
       role="presentation"
-      decoding="async"
       fetchpriority="high"
       class="w-full h-full nozoom object-cover"
       {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>

@@ -13,7 +13,7 @@ tags:
 heroStyle: big
 slug: "the-death-and-rebirth-of-mcp"
 description: "MCPは終わったのか？いいえ。MCP Apps (SEP-1865) とSkills over MCP (SEP-2640) が、Agent Skillsと並びModel Context Protocolに第2の人生をもたらす仕組みを解説します。"
-summary: "MCPは終わったのか？いいえ。MCP Apps (SEP-1865) とSkills over MCP (SEP-2640) が、Agent Skillsと並びModel Context Protocolに第2の人生をもたらす仕組みを解説します。"
+summary: "Agent Skillsの普及でコンテキスト肥大化の原因と見なされたMCP。MCP AppsとSkills over MCPがプロトコルをどう蘇らせるかを紐解きます。"
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Model Context Protocol (SEP-1865 & SEP-2640)"

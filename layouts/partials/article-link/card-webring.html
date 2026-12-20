@@ -1,5 +1,26 @@
 {{- $siteId := .site_id | default "default" -}}
-{{- $hasImage := ne (.image | default "") "" -}}
+{{- $rawImage := .image | default "" -}}
+{{- $thumbURL := "" -}}
+{{- $thumbWidth := 500 -}}
+{{- $thumbHeight := 281 -}}
+{{- if ne $rawImage "" -}}
+  {{- with try (resources.GetRemote $rawImage) -}}
+    {{- if not .Err -}}
+      {{- with .Value -}}
+        {{- if eq .MediaType.MainType "image" -}}
+          {{- if eq .MediaType.SubType "svg" -}}
+            {{- $thumbURL = .RelPermalink -}}
+          {{- else -}}
+            {{- $thumb := .Fill "500x281 webp q75" -}}
+            {{- $thumbURL = $thumb.RelPermalink -}}
+            {{- $thumbWidth = $thumb.Width -}}
+            {{- $thumbHeight = $thumb.Height -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <article
   class="article-link--related webring-related-card relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
   <div class="flex-none relative overflow-hidden thumbnail_card_related webring-cover webring-cover--{{ $siteId }}">
@@ -9,14 +30,15 @@
         <span class="webring-cover-author">{{ . }}</span>
       {{ end }}
     </div>
-    {{ if $hasImage }}
+    {{ if ne $thumbURL "" }}
       <img
-        src="{{ .image }}"
+        src="{{ $thumbURL }}"
+        width="{{ $thumbWidth }}"
+        height="{{ $thumbHeight }}"
         alt=""
         role="presentation"
         loading="lazy"
         decoding="async"
-        onerror="this.remove()"
         class="not-prose webring-cover-img absolute inset-0 w-full h-full object-cover">
     {{ end }}
     <span class="webring-corner-pill not-prose" aria-hidden="true">

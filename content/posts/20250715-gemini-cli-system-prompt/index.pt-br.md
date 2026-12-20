@@ -8,7 +8,7 @@ tags:
   - gemini-cli
   - tutorial
   - vibe-coding
-title: "Proatividade considerada prejudicial?! Um mergulho profundo no system prompt do Gemini CLI"
+title: "Proatividade Prejudicial? O System Prompt do Gemini CLI"
 slug: "gemini-cli-system-prompt"
 aliases:
   - "/pt-br/posts/20250715-gemini-cli-system-prompt/"

@@ -64,7 +64,7 @@
   <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
     {{ i18n "footer_disclaimer" | default "Disclaimer: The views expressed on this site are my own and do not necessarily represent those of my employer." }}
   </p>
-  <p class="mt-2 text-xs text-neutral-400 dark:text-neutral-500 flex flex-wrap items-center gap-x-2 gap-y-1" data-markdown-ignore="true">
+  <p class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-1" data-markdown-ignore="true">
     <span>LLM &amp; Agent Resources:</span>
     {{- with .OutputFormats.Get "MarkDown" }}
       <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500 font-mono" href="{{ .RelPermalink }}">index.md</a>

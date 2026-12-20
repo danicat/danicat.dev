@@ -18,7 +18,7 @@ title: "ADK、Ollama、SQLite で完全オフラインなエージェントを�
 slug: "building-aida-part-2"
 aliases:
   - "/ja/posts/20251103-building-aida-part-2/"
-description: "Google ADK、Ollama/LiteLLM 経由のローカル Qwen 2.5、sqlite-rag によるローカル SQLite ベクトル RAG を用いて、100% オフラインで動作する AI エージェントを構築するステップバイステップガイド。"
+description: "Google ADK、OllamaのローカルQwen 2.5、sqlite-ragを使い、完全オフラインで動くAIエージェントを構築する実践ガイド。"
 proficiencyLevel: "Advanced"
 dependencies:
   - "Python 3.11+"

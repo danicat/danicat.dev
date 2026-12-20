@@ -5,7 +5,7 @@ date: 2025-08-11
 summary: Uma exploração sobre por que o tempo parece acelerar à medida que envelhecemos, usando um modelo matemático simples para revelar uma verdade surpreendente sobre a nossa percepção da vida.
 tags:
   - reflection
-title: "Um Modelo para a Percepção do Tempo: Por Que os Anos Passam Mais Rápido Conforme Envelhecemos"
+title: "Percepção do Tempo: Por Que os Anos Passam Mais Rápido?"
 slug: "a-model-for-perceived-time"
 aliases:
   - "/pt-br/posts/20250811-a-model-for-perceived-time/"

@@ -13,7 +13,7 @@ tags:
 heroStyle: big
 slug: "the-death-and-rebirth-of-mcp"
 description: "O MCP morreu? Não. Veja como o MCP Apps (SEP-1865) e o Skills over MCP (SEP-2640) dão uma segunda vida ao Model Context Protocol ao lado das Agent Skills."
-summary: "O MCP morreu? Não. Veja como o MCP Apps (SEP-1865) e o Skills over MCP (SEP-2640) dão uma segunda vida ao Model Context Protocol ao lado das Agent Skills."
+summary: "Muita gente deu o MCP como morto por causa do inchaço de contexto. Veja como o MCP Apps e o Skills over MCP recolocam o protocolo no jogo."
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Model Context Protocol (SEP-1865 & SEP-2640)"

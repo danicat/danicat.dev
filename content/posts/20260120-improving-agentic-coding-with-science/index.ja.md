@@ -16,7 +16,7 @@ title: "科学の力を借りてコーディングエージェントを改善す
 slug: "improving-agentic-coding-with-science"
 aliases:
   - "/ja/posts/20260120-improving-agentic-coding-with-science/"
-description: "Go製フレームワークTenkaiとウェルチのt検定、フィッシャーの正確確率検定、スピアマン相関などの統計的検定を用いて、AIコーディングエージェントの設定を客観的に評価・比較する方法を解説。"
+description: "Go製フレームワークTenkaiとウェルチのt検定などの統計手法で、AIコーディングエージェント設定を客観的に比較評価する方法。"
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Go 1.24+"

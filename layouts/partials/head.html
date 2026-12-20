@@ -11,8 +11,9 @@
 
   {{/* Title */}}
   {{ if .IsHome }}
-    <title>{{ .Site.Title | emojify }}</title>
-    <meta name="title" content="{{ .Site.Title | emojify }}">
+    {{ $homeTitle := .Title | default .Site.Title | emojify }}
+    <title>{{ $homeTitle }}</title>
+    <meta name="title" content="{{ $homeTitle }}">
   {{ else }}
     <title>{{ .Title | emojify }} &middot; {{ .Site.Title | emojify }}</title>
     <meta name="title" content="{{ .Title | emojify }} &middot; {{ .Site.Title | emojify }}">
@@ -30,12 +31,8 @@
   {{ else if and (in (slice "taxonomy" "term") .Kind) (in (slice "tags" "categories") .Data.Plural) }}
     <meta name="robots" content="noindex, follow">
   {{ else }}
-    {{ with .Site.Params.robots }}
-      <meta name="robots" content="{{ . }}">
-    {{ end }}
-    {{ with .Params.robots }}
-      <meta name="robots" content="{{ . }}">
-    {{ end }}
+    {{ $robots := .Params.robots | default .Site.Params.robots | default "max-image-preview:large" }}
+    <meta name="robots" content="{{ $robots }}">
   {{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AlternativeOutputFormats }}
@@ -71,6 +68,44 @@
           href="{{ $img600.RelPermalink }}"
           imagesrcset="{{ $img480.RelPermalink }} 480w, {{ $img600.RelPermalink }} 600w, {{ $img634.RelPermalink }} 634w, {{ $img960.RelPermalink }} 960w"
           imagesizes="(min-width: 1280px) 596px, (min-width: 853px) 50vw, 88vw"
+          fetchpriority="high"
+          type="image/webp">
+      {{ end }}
+    {{ end }}
+  {{ else if and .IsPage (eq .Type "posts") (.Params.showHero | default (.Site.Params.article.showHero | default false)) (not (.Site.Params.disableImageOptimization | default false)) }}
+    {{ $lcpImg := "" }}
+    {{ with .Params.featureimage }}
+      {{ if not (or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:")) }}
+        {{ $lcpImg = resources.Get . }}
+      {{ end }}
+    {{ end }}
+    {{ if not $lcpImg }}
+      {{ $imgs := .Resources.ByType "image" }}
+      {{ range slice "*background*" "*feature*" "*cover*" "*thumbnail*" }}
+        {{ if not $lcpImg }}{{ $lcpImg = $imgs.GetMatch . }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if and $lcpImg (not (eq $lcpImg.MediaType.SubType "svg")) }}
+      {{ $heroStyle := .Params.heroStyle | default .Site.Params.article.heroStyle | default "basic" }}
+      {{ if eq $heroStyle "big" }}
+        {{ $img680 := $lcpImg.Resize "680x webp q82" }}
+        {{ $img1024 := $lcpImg.Resize "1024x webp q82" }}
+        {{ $img1200 := $lcpImg.Resize "1200x webp q82" }}
+        <link
+          rel="preload"
+          as="image"
+          href="{{ $img1200.RelPermalink }}"
+          imagesrcset="{{ $img680.RelPermalink }} 680w, {{ $img1024.RelPermalink }} 1024w, {{ $img1200.RelPermalink }} 1200w"
+          imagesizes="(min-width: 1024px) 1024px, 95vw"
+          fetchpriority="high"
+          type="image/webp">
+      {{ else }}
+        {{ $size := site.Store.Get "backgroundImageWidth" | default "1200x" }}
+        {{ $imgHero := $lcpImg.Resize (printf "%s webp q82" $size) }}
+        <link
+          rel="preload"
+          as="image"
+          href="{{ $imgHero.RelPermalink }}"
           fetchpriority="high"
           type="image/webp">
       {{ end }}

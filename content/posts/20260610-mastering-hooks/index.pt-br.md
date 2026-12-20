@@ -9,7 +9,7 @@ tags:
   - automation
   - hooks
   - security
-title: "Hooks de Agentes: Adicionando Guardrails Determinísticos a Agentes de Programação"
+title: "Hooks de Agentes: Guardrails Determinísticos em Código"
 slug: "mastering-hooks-in-coding-agents"
 aliases:
   - "/pt-br/posts/20260610-mastering-hooks/"

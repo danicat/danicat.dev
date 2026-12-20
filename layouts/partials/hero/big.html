@@ -76,7 +76,6 @@
       {{ end }}
       {{ if gt $featuredWidth 0 }}width="{{ $featuredWidth }}" height="{{ $featuredHeight }}"{{ end }}
       alt="{{ $alt }}"
-      decoding="async"
       fetchpriority="high"
       class="w-full rounded-lg single_hero_round nozoom"
       {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>

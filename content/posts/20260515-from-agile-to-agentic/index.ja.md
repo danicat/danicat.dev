@@ -13,7 +13,7 @@ title: "アジャイルからエージェンティックへ：現代のエンタ
 slug: "from-agile-to-agentic"
 aliases:
   - "/ja/posts/20260515-from-agile-to-agentic/"
-description: "アジャイル開発プラクティスをエージェンティックなワークフローへ昇華させる実践ガイド。プロンプトとしてのストーリー作成、MCP による対話型アーキテクチャ、非コーディングエージェントの活用を詳解。"
+description: "アジャイル開発をエージェンティックなワークフローへ進化させるガイド。プロンプト設計、MCP連携、非コーディングエージェント活用を解説。"
 proficiencyLevel: "Intermediate"
 dependencies:
   - "Gemini CLI / Antigravity CLI"

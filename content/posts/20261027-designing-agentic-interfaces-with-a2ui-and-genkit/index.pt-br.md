@@ -17,7 +17,7 @@ series:
 series_order: 5
 heroStyle: big
 slug: "designing-agentic-interfaces-with-a2ui-and-genkit"
-description: "Aprenda a transformar um agente Genkit em Go de um simples chatbot de texto em uma interface generativa usando A2UI, catálogos de componentes personalizados e interrupções human-in-the-loop."
+description: "Transforme um agente Genkit em Go de chatbot de texto em UI generativa com A2UI, componentes customizados e pausas human-in-the-loop."
 summary: "Transforme a AIDA de um chatbot de terminal restrito a texto em uma UI generativa e interativa em Go usando o middleware A2UI do Genkit, catálogos customizados e interrupções de ferramentas."
 proficiencyLevel: "Advanced"
 dependencies:

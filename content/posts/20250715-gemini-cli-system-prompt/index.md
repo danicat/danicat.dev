@@ -9,7 +9,7 @@ tags:
   - gemini-cli
   - tutorial
   - vibe-coding
-title: "Proactiveness considered harmful?! A deep dive into the Gemini CLI system prompt"
+title: "Proactiveness Harmful? Inside the Gemini CLI System Prompt"
 slug: "gemini-cli-system-prompt"
 aliases:
   - "/posts/20250715-gemini-cli-system-prompt/"

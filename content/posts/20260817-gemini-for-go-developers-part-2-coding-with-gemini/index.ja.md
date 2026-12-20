@@ -14,7 +14,7 @@ tags:
   - godoctor
   - golang
   - mcp
-title: "なぜGoはコーディングエージェントに最適なのか（そしてそのチューニング方法）"
+title: "Goがコーディングエージェントに最適な理由と調整法"
 slug: "gemini-for-go-developers-part-2-coding-with-gemini"
 aliases:
   - "/ja/posts/20260817-gemini-for-go-developers-part-2-coding-with-gemini/"
