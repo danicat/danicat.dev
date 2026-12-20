@@ -127,11 +127,12 @@ while IFS= read -r file; do
   ADDED_LINES=$(git diff --cached -U0 -- "$file" | grep -E '^\+[^+]' || true)
   [[ -z "$ADDED_LINES" ]] && continue
 
-  # Check for internal machine hostnames / corporate domains / local home paths
-  LEAK_MATCH=$(echo "$ADDED_LINES" | grep -En '(__MACHINE_LOCAL_DENYLIST_ENFORCED_BY_PRIVATE_GLOBAL_HOOK__)' || true)
-  if [[ -n "$LEAK_MATCH" ]]; then
-    echo -e "${RED}[BLOCKED: INTERNAL PATH/HOSTNAME LEAK]${NC} Staged additions in '$file' contain internal workstation paths or hostnames:"
-    echo "$LEAK_MATCH" | sed 's/^/  /'
+  # Note: Machine-specific corporate hostname and workstation denylists live in the private global Git hook (~/.config/git/) outside this public repo.
+  # Check generically for local macOS/Linux user home directory paths (allowing standard placeholder names).
+  HOME_PATH_MATCH=$(echo "$ADDED_LINES" | grep -En '(file://)?/(Users|home)/[A-Za-z0-9._-]+/' | grep -Ev '/(Users|home)/(developer|user|alice|bob|example|runner|ubuntu|username)/' || true)
+  if [[ -n "$HOME_PATH_MATCH" ]]; then
+    echo -e "${RED}[BLOCKED: LOCAL USER PATH LEAK]${NC} Staged additions in '$file' appear to contain a local user home path:"
+    echo "$HOME_PATH_MATCH" | sed 's/^/  /'
     ERRORS=$((ERRORS + 1))
   fi
 
