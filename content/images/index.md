@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### 2026 Year in Review · Passpawrt (December 2026)
+- **Campaign:** *2026 Year in Review*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-year-in-review-passpawrt.png`](https://danicat.dev/images/socials/2026-12-year-in-review-passpawrt.png)
+- **Format:** PNG (1376×768 px, 1.3 MB)
+- **Alt Text:** `Cat-Verse pastel sticker passport spread titled 2026 IN NUMBERS with a danicat.dev stamp: left page ON STAGE & ON THE ROAD showing the cream cat with a microphone, train, suitcases, and stamps for 44 Sessions, 14 Cities, 10 Countries, and 29 Hotel Nights; right page BUILD & REACH showing the cream cat on a laptop beside badges for 26 Blog Posts, 40K Blog Reads, 1,238 Commits, 1,868 GitHub Stars, 876K+ Impressions, 83 Agent Skills, and 156 Countries Reached`
+
+![2026 Year in Review · Passpawrt](/images/socials/2026-12-year-in-review-passpawrt.png)
+
+---
+
 ### Tabby v0.1.0 Showcase Video (December 2026)
 - **Campaign:** *Tabby v0.1.0 Launch*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-tabby-v0-1-showcase-x.mp4`](https://danicat.dev/images/socials/2026-12-tabby-v0-1-showcase-x.mp4)
