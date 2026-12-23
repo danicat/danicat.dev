@@ -63,6 +63,26 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Merry Christmas · Option A: Cozy Tree (December 2026)
+- **Campaign:** *Merry Christmas Cat-Verse A/B Experiment*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-merry-christmas-tree.png`](https://danicat.dev/images/socials/2026-12-merry-christmas-tree.png)
+- **Format:** PNG (1376×768 px, 1.0 MB)
+- **Alt Text:** `Cat-Verse pastel card titled Merry Christmas! showing the cream cat in a strawberry Santa hat and knitted scarf holding a steaming mug beside a pastel Christmas tree, wrapped gifts, and a cat-sticker laptop on a periwinkle rug, above =^.^= danicat.dev`
+
+![Merry Christmas · Option A: Cozy Tree](/images/socials/2026-12-merry-christmas-tree.png)
+
+---
+
+### Merry Christmas · Option B: Window Seat (December 2026)
+- **Campaign:** *Merry Christmas Cat-Verse A/B Experiment*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-merry-christmas-window.png`](https://danicat.dev/images/socials/2026-12-merry-christmas-window.png)
+- **Format:** PNG (1376×768 px, 1.1 MB)
+- **Alt Text:** `Cat-Verse pastel card titled Merry Christmas! showing the cream cat in a strawberry Santa hat curled on a striped cushion by a garland-draped arched window with falling snow and a crescent moon outside, beside a heart mug and two wrapped gifts, above =^.^= danicat.dev`
+
+![Merry Christmas · Option B: Window Seat](/images/socials/2026-12-merry-christmas-window.png)
+
+---
+
 ### 2026 Year in Review · Passpawrt (December 2026)
 - **Campaign:** *2026 Year in Review*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-year-in-review-passpawrt.png`](https://danicat.dev/images/socials/2026-12-year-in-review-passpawrt.png)
