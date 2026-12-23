@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Happy New Year 2027 · Chibi Dani (December 2026)
+- **Campaign:** *Happy New Year 2027*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-happy-new-year-2027.png`](https://danicat.dev/images/socials/2026-12-happy-new-year-2027.png)
+- **Format:** PNG (1376×768 px, 1.1 MB)
+- **Alt Text:** `Cat-Verse pastel card titled Happy New Year! showing Chibi Dani raising a sparkling glass on a periwinkle rug surrounded by pastel confetti streamers and four balloons spelling 2027 in strawberry, lemon, pistachio, and periwinkle, above =^.^= danicat.dev`
+
+![Happy New Year 2027 · Chibi Dani](/images/socials/2026-12-happy-new-year-2027.png)
+
+---
+
 ### Merry Christmas · Option A: Cozy Tree (December 2026)
 - **Campaign:** *Merry Christmas Cat-Verse A/B Experiment*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-merry-christmas-tree.png`](https://danicat.dev/images/socials/2026-12-merry-christmas-tree.png)
