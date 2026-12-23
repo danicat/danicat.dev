@@ -63,6 +63,14 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Tabby v0.1.0 Showcase Video (December 2026)
+- **Campaign:** *Tabby v0.1.0 Launch*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-tabby-v0-1-showcase-x.mp4`](https://danicat.dev/images/socials/2026-12-tabby-v0-1-showcase-x.mp4)
+- **Format:** MP4 (1280×800 px, 1m 55s, 5.1 MB)
+- **Description:** `Tabby v0.1.0 showcase walkthrough video (X / social cut)`
+
+---
+
 ### Countdown to 2027 · Dec 26: Intercom (December 2026)
 - **Campaign:** *Countdown to 2027: Agent Skills Series*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-countdown-dec-26-intercom.png`](https://danicat.dev/images/socials/2026-12-countdown-dec-26-intercom.png)
