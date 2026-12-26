@@ -82,6 +82,36 @@ var webringStopWords = map[string]struct{}{
 	"the": {}, "this": {}, "to": {}, "with": {}, "about": {}, "what": {},
 }
 
+// webringSyndicatedHosts lists verified external publication hosts where DevRel
+// webring members legitimately syndicate guest posts and codelabs.
+var webringSyndicatedHosts = map[string]struct{}{
+	"cloud.google.com":               {},
+	"codelabs.developers.google.com": {},
+	"javapro.io":                     {},
+}
+
+func normalizeWebringHost(raw string) string {
+	host := strings.ToLower(strings.TrimSpace(raw))
+	host = strings.TrimSuffix(host, ".")
+	if host == "" || strings.HasPrefix(host, ".") || strings.HasSuffix(host, ".") || strings.Contains(host, "..") {
+		return ""
+	}
+	if strings.ContainsAny(host, "/:@\\ \t\r\n") {
+		return ""
+	}
+	return host
+}
+
+func isValidWebringSubdomainOrMatch(host, domain string) bool {
+	if host == "" || domain == "" {
+		return false
+	}
+	if host == domain {
+		return true
+	}
+	return len(host) > len(domain)+1 && strings.HasSuffix(host, "."+domain)
+}
+
 func parseWebringJSON(raw string) (*WebringIndex, error) {
 	if strings.TrimSpace(raw) == "" {
 		return nil, fmt.Errorf("empty webring JSON response")
@@ -100,9 +130,9 @@ func parseWebringJSON(raw string) (*WebringIndex, error) {
 	sitesByID := make(map[string]WebringSite, len(data.Sites))
 	allowedDomains := make(map[string]struct{}, len(data.Sites))
 	for _, site := range data.Sites {
-		domain := strings.ToLower(strings.TrimSpace(site.Domain))
+		domain := normalizeWebringHost(site.Domain)
 		if domain == "" {
-			return nil, fmt.Errorf("webring site %q missing domain", site.ID)
+			return nil, fmt.Errorf("webring site %q missing or invalid domain", site.ID)
 		}
 		allowedDomains[domain] = struct{}{}
 		if id := strings.ToLower(strings.TrimSpace(site.ID)); id != "" {
@@ -114,7 +144,15 @@ func parseWebringJSON(raw string) (*WebringIndex, error) {
 	for i, post := range data.Posts {
 		post.SiteID = strings.TrimSpace(post.SiteID)
 		post.Author = strings.TrimSpace(post.Author)
-		post.Domain = strings.ToLower(strings.TrimSpace(post.Domain))
+		rawDomain := strings.TrimSpace(post.Domain)
+		if rawDomain != "" {
+			post.Domain = normalizeWebringHost(rawDomain)
+			if post.Domain == "" {
+				return nil, fmt.Errorf("webring post[%d] has invalid domain %q", i, rawDomain)
+			}
+		} else {
+			post.Domain = ""
+		}
 		post.Title = strings.TrimSpace(post.Title)
 		post.URL = strings.TrimSpace(post.URL)
 		post.Date = strings.TrimSpace(post.Date)
@@ -124,19 +162,37 @@ func parseWebringJSON(raw string) (*WebringIndex, error) {
 			return nil, fmt.Errorf("webring post[%d] missing title", i)
 		}
 		parsedURL, err := url.Parse(post.URL)
-		if err != nil || (parsedURL.Scheme != "http" && parsedURL.Scheme != "https") || parsedURL.Host == "" {
+		scheme := ""
+		if parsedURL != nil {
+			scheme = strings.ToLower(parsedURL.Scheme)
+		}
+		if err != nil || (scheme != "http" && scheme != "https") || parsedURL.Host == "" || parsedURL.User != nil {
 			return nil, fmt.Errorf("webring post[%d] has invalid URL %q", i, post.URL)
+		}
+		urlHost := normalizeWebringHost(parsedURL.Hostname())
+		if urlHost == "" {
+			return nil, fmt.Errorf("webring post[%d] has invalid URL hostname %q", i, post.URL)
 		}
 
 		site, hasSite := sitesByID[strings.ToLower(post.SiteID)]
 		if post.Domain == "" && hasSite {
-			post.Domain = strings.ToLower(strings.TrimSpace(site.Domain))
+			post.Domain = normalizeWebringHost(site.Domain)
 		}
 		if post.Domain == "" {
-			post.Domain = strings.ToLower(parsedURL.Hostname())
+			post.Domain = urlHost
 		}
 		if !hostMatchesAllowedDomain(post.Domain, allowedDomains) {
 			return nil, fmt.Errorf("webring post[%d] domain %q is not in declared webring sites", i, post.Domain)
+		}
+
+		_, isSyndicated := webringSyndicatedHosts[urlHost]
+		if !isSyndicated {
+			if !hostMatchesAllowedDomain(urlHost, allowedDomains) {
+				return nil, fmt.Errorf("webring post[%d] URL host %q is not in allowed webring or syndicated hosts", i, urlHost)
+			}
+			if !isValidWebringSubdomainOrMatch(urlHost, post.Domain) {
+				return nil, fmt.Errorf("webring post[%d] URL host %q does not match declared domain %q", i, urlHost, post.Domain)
+			}
 		}
 
 		if post.Author == "" && hasSite {
@@ -187,11 +243,15 @@ func parseWebringJSON(raw string) (*WebringIndex, error) {
 }
 
 func hostMatchesAllowedDomain(host string, allowed map[string]struct{}) bool {
-	if _, ok := allowed[host]; ok {
+	norm := normalizeWebringHost(host)
+	if norm == "" {
+		return false
+	}
+	if _, ok := allowed[norm]; ok {
 		return true
 	}
 	for domain := range allowed {
-		if strings.HasSuffix(host, "."+domain) {
+		if isValidWebringSubdomainOrMatch(norm, domain) {
 			return true
 		}
 	}

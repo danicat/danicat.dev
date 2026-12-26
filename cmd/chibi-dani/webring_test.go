@@ -102,8 +102,21 @@ func TestParseWebringJSONValidation(t *testing.T) {
 		{name: "no posts", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[]}`},
 		{name: "missing site domain", body: `{"sites":[{"id":"glaforge","domain":""}],"posts":[{"title":"A","url":"https://glaforge.dev/a","author":"Guillaume"}]}`},
 		{name: "missing post title", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"title":"","url":"https://glaforge.dev/a","author":"Guillaume"}]}`},
-		{name: "invalid post scheme", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"title":"A","url":"javascript:alert(1)","author":"Guillaume"}]}`},
+		{name: "invalid post scheme javascript", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"title":"A","url":"javascript:alert(1)","author":"Guillaume"}]}`},
+		{name: "invalid post scheme file", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"domain":"glaforge.dev","title":"A","url":"file:///etc/passwd","author":"Guillaume"}]}`},
+		{name: "invalid post scheme data", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"domain":"glaforge.dev","title":"A","url":"data:text/html,<script>alert(1)</script>","author":"Guillaume"}]}`},
+		{name: "invalid post scheme ftp", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"domain":"glaforge.dev","title":"A","url":"ftp://glaforge.dev/a","author":"Guillaume"}]}`},
 		{name: "disallowed site domain", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"domain":"evil.example","title":"A","url":"https://evil.example/a","author":"Guillaume"}]}`},
+		{name: "spoofed post domain with untrusted url host", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"site_id":"glaforge","domain":"glaforge.dev","title":"A","url":"https://phishing.example/login","author":"Guillaume"}]}`},
+		{name: "spoofed site_id with untrusted url host", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"site_id":"glaforge","title":"A","url":"https://phishing.example/login","author":"Guillaume"}]}`},
+		{name: "cross-member domain and url host mismatch", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"},{"id":"atamel","domain":"atamel.dev"}],"posts":[{"site_id":"glaforge","domain":"glaforge.dev","title":"A","url":"https://atamel.dev/post","author":"Guillaume"}]}`},
+		{name: "suffix spoof danicat.dev.evil.com", body: `{"sites":[{"id":"danicat","domain":"danicat.dev"}],"posts":[{"site_id":"danicat","domain":"danicat.dev","title":"A","url":"https://danicat.dev.evil.com/post","author":"Daniela"}]}`},
+		{name: "prefix spoof evil-danicat.dev", body: `{"sites":[{"id":"danicat","domain":"danicat.dev"}],"posts":[{"site_id":"danicat","domain":"danicat.dev","title":"A","url":"https://evil-danicat.dev/post","author":"Daniela"}]}`},
+		{name: "userinfo spoof danicat.dev@evil.com", body: `{"sites":[{"id":"danicat","domain":"danicat.dev"}],"posts":[{"site_id":"danicat","domain":"danicat.dev","title":"A","url":"https://danicat.dev@evil.com/post","author":"Daniela"}]}`},
+		{name: "userinfo spoof on allowed host", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"site_id":"glaforge","domain":"glaforge.dev","title":"A","url":"https://evil.com@glaforge.dev/post","author":"Guillaume"}]}`},
+		{name: "untrusted subdomain of syndicated host", body: `{"sites":[{"id":"atamel","domain":"atamel.dev"}],"posts":[{"site_id":"atamel","domain":"atamel.dev","title":"A","url":"https://evil.cloud.google.com/post","author":"Mete Atamel"}]}`},
+		{name: "empty url hostname with port", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"site_id":"glaforge","domain":"glaforge.dev","title":"A","url":"https://:8080/post","author":"Guillaume"}]}`},
+		{name: "malformed post domain with valid site_id", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"site_id":"glaforge","domain":"evil/path","title":"A","url":"https://glaforge.dev/a","author":"Guillaume"}]}`},
 		{name: "missing post author", body: `{"sites":[{"id":"glaforge","domain":"glaforge.dev"}],"posts":[{"domain":"glaforge.dev","title":"A","url":"https://glaforge.dev/a"}]}`},
 	}
 
@@ -115,6 +128,31 @@ func TestParseWebringJSONValidation(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("accepts member subdomains, case-insensitive hosts, and verified syndicated guest posts", func(t *testing.T) {
+		t.Parallel()
+		validSyndicated := `{
+			"sites": [
+				{"id": "glaforge", "author": "Guillaume Laforge", "domain": "glaforge.dev"},
+				{"id": "atamel", "author": "Mete Atamel", "domain": "atamel.dev"},
+				{"id": "wietsevenema", "author": "Wietse Venema", "domain": "wietsevenema.eu"}
+			],
+			"posts": [
+				{"site_id": "glaforge", "domain": "glaforge.dev", "title": "Upper Case Host", "url": "HTTPS://GLAFORGE.DEV/posts/upper", "author": "Guillaume Laforge"},
+				{"site_id": "glaforge", "domain": "glaforge.dev", "title": "Member Subdomain", "url": "https://blog.glaforge.dev/posts/sub", "author": "Guillaume Laforge"},
+				{"site_id": "atamel", "domain": "atamel.dev", "title": "Cloud Blog Guest Post", "url": "https://cloud.google.com/blog/topics/developers-practitioners/guest-post", "author": "Mete Atamel"},
+				{"site_id": "atamel", "domain": "atamel.dev", "title": "JavaPro Guest Post", "url": "https://javapro.io/2025/05/14/evaluating-rag-pipelines-with-the-rag-triad/", "author": "Mete Atamel"},
+				{"site_id": "wietsevenema", "domain": "wietsevenema.eu", "title": "Google Codelab", "url": "https://codelabs.developers.google.com/codelabs/build-and-deploy-a-langchain-app-on-cloud-run", "author": "Wietse Venema"}
+			]
+		}`
+		got, err := parseWebringJSON(validSyndicated)
+		if err != nil {
+			t.Fatalf("expected valid member and syndicated posts to pass, got: %v", err)
+		}
+		if got.PostCount() != 5 {
+			t.Fatalf("expected 5 posts, got %d", got.PostCount())
+		}
+	})
 }
 
 func TestParseLiveWebringJSON(t *testing.T) {
@@ -136,9 +174,9 @@ func TestParseLiveWebringJSON(t *testing.T) {
 	}
 
 	wantDomains := map[string]bool{
-		"glaforge.dev":    false,
-		"atamel.dev":      false,
-		"wietsevenema.eu": false,
+		"glaforge.dev":     false,
+		"atamel.dev":       false,
+		"wietsevenema.eu":  false,
 		"tomgreenaway.com": false,
 	}
 	for _, s := range idx.Sites {
