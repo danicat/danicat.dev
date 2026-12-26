@@ -63,6 +63,16 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Antigravity Scientific Literature Plugin (December 2026)
+- **Campaign:** *Antigravity Scientific Literature Plugin*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-antigravity-scientific-literature-plugin.jpg`](https://danicat.dev/images/socials/2026-12-antigravity-scientific-literature-plugin.jpg)
+- **Format:** JPEG (2000×1402 px, 359 KB)
+- **Alt Text:** `Screenshot of an Antigravity agent reply summarizing an initial literature review scan for BETS-0052 and proactively suggesting the Scientific Literature plugin via an inline marketplace card marked Added, with Plugin installed: Scientific Literature below`
+
+![Antigravity Scientific Literature Plugin](/images/socials/2026-12-antigravity-scientific-literature-plugin.jpg)
+
+---
+
 ### Happy New Year 2027 · Chibi Dani (December 2026)
 - **Campaign:** *Happy New Year 2027*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-happy-new-year-2027.png`](https://danicat.dev/images/socials/2026-12-happy-new-year-2027.png)
