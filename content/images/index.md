@@ -63,6 +63,14 @@ This is an unlisted directory of profile photos, avatars, and campaign media ass
 
 ## 📢 Social Campaigns & Media Assets
 
+### Antigravity Cat-Verse Theme Showcase Video (December 2026)
+- **Campaign:** *Antigravity Cat-Verse Theme*
+- **Direct URL:** [`https://danicat.dev/images/socials/2026-12-antigravity-cat-verse-theme.mp4`](https://danicat.dev/images/socials/2026-12-antigravity-cat-verse-theme.mp4)
+- **Format:** MP4 (1280×904 px, H.264 Main L4.2, 12.16 MB)
+- **Description:** `Antigravity Cat-Verse UI theme showcase video`
+
+---
+
 ### Antigravity Scientific Literature Plugin (December 2026)
 - **Campaign:** *Antigravity Scientific Literature Plugin*
 - **Direct URL:** [`https://danicat.dev/images/socials/2026-12-antigravity-scientific-literature-plugin.jpg`](https://danicat.dev/images/socials/2026-12-antigravity-scientific-literature-plugin.jpg)
