@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danicat Arcade — Interface Mockup Comparison</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --radius: 0.75rem;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.14);
+      --emerald-bg: rgba(6, 95, 70, 0.35);
+      --emerald-text: #6ee7b7;
+      --amber-bg: rgba(146, 64, 14, 0.35);
+      --amber-text: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem;
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 2rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 68ch; }
+    .theme-btn {
+      padding: 0.5rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .badge.rec { background: var(--emerald-bg); color: var(--emerald-text); }
+    .badge.alt { background: var(--amber-bg); color: var(--amber-text); }
+    .card h2 { margin: 0; font-size: 1.25rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .mini-preview {
+      height: 120px; border-radius: 0.5rem; border: 1px solid var(--border);
+      overflow: hidden; position: relative; padding: 0.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prev-a { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); }
+    html.dark .prev-a { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .prev-b { background: linear-gradient(135deg, #090d16, #1b1138); color: #e2e8f0; border-color: #312e81; }
+    .prev-c { background: linear-gradient(135deg, #0f172a 55%, #1e293b 55%); color: #e2e8f0; }
+    .wire-bar { height: 10px; border-radius: 4px; background: currentColor; opacity: 0.18; width: 65%; }
+    .wire-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .wire-box { height: 48px; border-radius: 4px; background: currentColor; opacity: 0.14; }
+    .wire-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; height: 74px; }
+    .wire-screen { border-radius: 4px; background: #4f46e5; opacity: 0.45; border: 1px solid #818cf8; }
+    .wire-panel { border-radius: 4px; background: currentColor; opacity: 0.15; }
+    .cta {
+      margin-top: auto; display: inline-flex; justify-content: center; align-items: center; gap: 0.4rem;
+      padding: 0.65rem 1rem; border-radius: 0.5rem; background: var(--primary); color: #fff;
+      text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    }
+    .cta:hover { background: var(--primary-hover); }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--primary-soft); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    @media (max-width: 720px) {
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Danicat Arcade — Interface Mockups</h1>
+        <p class="subtitle">Three interactive design angles for hosting original-IP Ebitengine and Chibiten WebAssembly games on danicat.dev. Open any option to test the boot flow, playable canvas preview, controls, and theme modes.</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Toggle Dark Mode</button>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge">Option A</span>
+          <span class="badge rec">Lowest Maintenance</span>
+        </div>
+        <div class="mini-preview prev-a" aria-hidden="true">
+          <div class="wire-bar"></div>
+          <div class="wire-grid">
+            <div class="wire-box"></div><div class="wire-box"></div><div class="wire-box"></div>
+          </div>
+        </div>
+        <h2>Editorial Playbook</h2>
+        <p>Extends danicat.dev's native Blowfish card system. Games appear like articles and videos with engine filters and a clean click-to-play theater modal.</p>
+        <a class="cta" href="option-a-editorial-catalog.html">Open Option A Mockup →</a>
+      </article>
+
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge">Option B</span>
+          <span class="badge alt">Highest Memorability</span>
+        </div>
+        <div class="mini-preview prev-b" aria-hidden="true">
+          <div class="wire-bar" style="width:45%; background:#818cf8; opacity:0.6;"></div>
+          <div class="wire-screen" style="height:68px;"></div>
+        </div>
+        <h2>Cabinet Floor</h2>
+        <p>A dedicated dark-first retro arcade room. Features a cartridge shelf, CRT monitor bezel with scanline/integer-scale toggles, and an on-screen virtual gamepad.</p>
+        <a class="cta" href="option-b-retro-cabinet.html">Open Option B Mockup →</a>
+      </article>
+
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge">Option C</span>
+          <span class="badge rec">Recommended for DevRel</span>
+        </div>
+        <div class="mini-preview prev-c" aria-hidden="true">
+          <div class="wire-bar"></div>
+          <div class="wire-split">
+            <div class="wire-screen"></div>
+            <div class="wire-panel"></div>
+          </div>
+        </div>
+        <h2>Split-Pane Workbench</h2>
+        <p>Pairs a persistent playable canvas with a tabbed technical inspector (Controls, Engine Specs, Devlog &amp; Source, ROM &amp; Saves). Turns every game into a live conference demo.</p>
+        <a class="cta" href="option-c-studio-workbench.html">Open Option C Mockup →</a>
+      </article>
+    </section>
+
+    <h2 style="margin-bottom:0.8rem;">Trade-off Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>Option A: Editorial Playbook</th>
+          <th>Option B: Cabinet Floor</th>
+          <th>Option C: Split-Pane Workbench</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Visual Fit with danicat.dev</strong></td>
+          <td>Seamless (reuses <code>.danicat-card</code> &amp; Blowfish tokens)</td>
+          <td>Distinct microsite feel (dark-first retro shell)</td>
+          <td>High (matches Chibi Dani split-stage pattern)</td>
+        </tr>
+        <tr>
+          <td><strong>DevRel &amp; Technical Storytelling</strong></td>
+          <td>Good (links to articles &amp; repos on each card)</td>
+          <td>Moderate (play-first, specs tucked away)</td>
+          <td>Best (live hardware specs, ROM download, &amp; code beside canvas)</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile Usability</strong></td>
+          <td>Strong (clean card browsing + preview clips)</td>
+          <td>Strong for Chibiten (built-in virtual D-pad)</td>
+          <td>Good (stacks canvas above tabbed inspector)</td>
+        </tr>
+        <tr>
+          <td><strong>Build &amp; Maintenance Effort</strong></td>
+          <td>Lowest (~10–14h Hugo + JS)</td>
+          <td>Highest (~20–26h custom CRT &amp; pad UI)</td>
+          <td>Moderate (~14–18h Hugo + JS)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

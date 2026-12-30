@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option A: Editorial Playbook — Danicat Arcade Mockup</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --surface: rgba(30, 41, 59, 0.65);
+      --surface-muted: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --emerald-bg: rgba(6, 95, 70, 0.35);
+      --emerald-text: #6ee7b7;
+      --amber-bg: rgba(146, 64, 14, 0.35);
+      --amber-text: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--border); padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      max-width: 1080px; margin: 0 auto;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+    .nav { display: flex; gap: 1.1rem; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav a.active { color: var(--primary); font-weight: 700; }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+      padding: 0.38rem 0.75rem; border-radius: 0.5rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 2.25rem; letter-spacing: -0.025em; }
+    .lead { margin: 0 0 1.5rem; color: var(--muted); max-width: 66ch; }
+    .hero-banner {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .hero-banner p { margin: 0; font-size: 0.94rem; color: var(--muted); max-width: 62ch; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filter-pill {
+      border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+      padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .card-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .danicat-card {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 0.75rem;
+      padding: 1.25rem; display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .danicat-card:hover { border-color: var(--primary); box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12); }
+    .thumb {
+      width: 280px; aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 0.6rem;
+      border: 1px solid var(--border); overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .thumb canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+    .play-overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.38);
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+    }
+    .thumb:hover .play-overlay { background: rgba(15, 23, 42, 0.18); }
+    .play-circle {
+      width: 48px; height: 48px; border-radius: 999px; background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem; padding: 0.18rem 0.55rem; border-radius: 0.375rem; font-weight: 600;
+    }
+    .tag.ebiten { background: var(--primary-soft); color: var(--primary); }
+    .tag.chibiten { background: var(--emerald-bg); color: var(--emerald-text); }
+    .tag.size { background: var(--surface-muted); border: 1px solid var(--border); color: var(--muted); }
+    .card-body h2 { margin: 0; font-size: 1.3rem; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: 1px solid var(--primary);
+      padding: 0.45rem 0.95rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-action {
+      background: var(--surface-muted); color: var(--text); border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.82rem;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-action:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Theater Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 1.25rem; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(860px, 100%); background: var(--bg); border: 1px solid var(--border);
+      border-radius: 0.9rem; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-head {
+      padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+    .stage-wrap {
+      background: #020617; aspect-ratio: 16 / 10; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stage-wrap canvas {
+      width: 100%; height: 100%; max-width: 640px; max-height: 448px; image-rendering: pixelated;
+    }
+    .boot-screen {
+      position: absolute; inset: 0; background: rgba(2, 6, 23, 0.92); color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.5rem;
+      text-align: center;
+    }
+    .progress-track { width: min(320px, 80%); height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #818cf8; transition: width 0.12s linear; }
+    .modal-foot {
+      padding: 0.85rem 1.25rem; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .kbd {
+      display: inline-block; padding: 0.1rem 0.4rem; border: 1px solid var(--border);
+      border-radius: 0.3rem; font-family: monospace; font-size: 0.76rem; background: var(--surface-muted); color: var(--text);
+    }
+    @media (max-width: 720px) {
+      .danicat-card { flex-direction: column; }
+      .thumb { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="index.html">danicat.dev</a>
+    <nav class="nav">
+      <a href="#">Posts</a>
+      <a href="#">Videos</a>
+      <a href="#">Codelabs</a>
+      <a href="#" class="active">Arcade</a>
+      <a href="index.html">All Mockups</a>
+      <button class="btn-ghost" id="themeBtn" type="button">Dark Mode</button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <h1>Danicat Arcade</h1>
+    <p class="lead">Original-IP browser games written in Go with Ebitengine and Chibiten, compiled to WebAssembly. Click any title to stream and play directly in your browser.</p>
+
+    <section class="hero-banner">
+      <p><strong>Zero installs, isolated saves:</strong> WebAssembly binaries load only when you click Play. Chibiten titles also include downloadable Sega Mega Drive ROMs.</p>
+      <a class="btn-action" href="#catalog">Browse Games</a>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filter games by engine">
+      <button class="filter-pill active" data-filter="all" type="button">All Engines</button>
+      <button class="filter-pill" data-filter="ebitengine" type="button">Ebitengine</button>
+      <button class="filter-pill" data-filter="chibiten" type="button">Chibiten</button>
+    </div>
+
+    <section class="card-list" id="catalog"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Game Player</h3>
+        <div style="display:flex; gap:0.45rem;">
+          <button class="btn-ghost" id="muteBtn" type="button">Mute</button>
+          <button class="btn-ghost" id="resetBtn" type="button">Restart</button>
+          <button class="btn-ghost" id="closeBtn" type="button">Close</button>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="320" height="200"></canvas>
+        <div class="boot-screen" id="bootScreen">
+          <div id="bootLabel" style="font-weight:700;">Ready to stream WebAssembly</div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div style="font-size:0.82rem; color:#94a3b8;">User click unlocks Web Audio &amp; initializes isolated canvas</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div id="controlsHint">Move: <span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span> · Action: <span class="kbd">Z</span> <span class="kbd">X</span> · Pause: <span class="kbd">Enter</span></div>
+        <div id="statusNote">60 FPS · Local Save Ready</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAMES = [
+      {
+        slug: 'swarm-defense',
+        title: 'Swarm Defense',
+        engine: 'ebitengine',
+        engineLabel: 'Ebitengine v2',
+        size: '4.6 MB WASM',
+        genre: 'Tower Defense',
+        desc: 'Place autonomous turret nodes and survive escalating waves in a crisp 2D tactical defense game built in pure Go.',
+        controls: 'Mouse click to place turrets · Space to pause',
+        articleUrl: '#',
+        repoUrl: '#',
+        romUrl: null,
+        palette: ['#0f172a', '#6366f1', '#22d3ee', '#f43f5e']
+      },
+      {
+        slug: 'heart-of-the-labyrinth',
+        title: 'Heart of the Labyrinth',
+        engine: 'ebitengine',
+        engineLabel: 'Ebitengine v2',
+        size: '6.1 MB WASM',
+        genre: 'Dungeon RPG',
+        desc: 'Excavate labyrinth corridors, deploy arcane traps, and make morality choices that branch the story ending.',
+        controls: 'Mouse + Arrow keys · Enter to confirm',
+        articleUrl: '#',
+        repoUrl: '#',
+        romUrl: null,
+        palette: ['#1e1b4b', '#a855f7', '#fbbf24', '#38bdf8']
+      },
+      {
+        slug: 'awakening-in-orbit',
+        title: 'Awakening in Orbit (Chibiten CD BIOS)',
+        engine: 'chibiten',
+        engineLabel: 'Chibiten · Sega CD',
+        size: '3.4 MB WASM',
+        genre: 'Hardware Showcase',
+        desc: 'Clean-room Universal Sega CD BIOS running live in the browser via Chibiten VDP + YM2612/PSG simulation.',
+        controls: 'Arrows: D-Pad · Z/X/C: A/B/C · Enter: Start',
+        articleUrl: '#',
+        repoUrl: '#',
+        romUrl: '#download-bios',
+        palette: ['#020617', '#10b981', '#38bdf8', '#f8fafc']
+      },
+      {
+        slug: 'catverse-star-runner',
+        title: 'Cat-Verse Star Runner',
+        engine: 'chibiten',
+        engineLabel: 'Chibiten · Mega Drive',
+        size: '2.8 MB WASM',
+        genre: '16-Bit Action',
+        desc: 'Original Cat-Verse horizontal shooter compiled from Strict Hardware Go to both browser WebAssembly and a 68000 Mega Drive ROM.',
+        controls: 'Arrows: Move · Z: Fire · X: Dash · Enter: Start',
+        articleUrl: '#',
+        repoUrl: '#',
+        romUrl: '#download-md',
+        palette: ['#170b2b', '#f59e0b', '#ec4899', '#38bdf8']
+      }
+    ];
+
+    const catalogEl = document.getElementById('catalog');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const bootScreen = document.getElementById('bootScreen');
+    const bootLabel = document.getElementById('bootLabel');
+    const progressFill = document.getElementById('progressFill');
+    const controlsHint = document.getElementById('controlsHint');
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let activeGame = null;
+    let animId = null;
+    let player = { x: 160, y: 100, vx: 0, vy: 0 };
+    const keys = {};
+
+    function drawThumb(cvs, palette) {
+      const c = cvs.getContext('2d');
+      c.fillStyle = palette[0];
+      c.fillRect(0, 0, cvs.width, cvs.height);
+      for (let i = 0; i < 18; i++) {
+        c.fillStyle = palette[(i % 3) + 1];
+        c.fillRect((i * 23) % 260 + 10, (i * 19) % 120 + 15, 10, 10);
+      }
+      c.fillStyle = palette[2];
+      c.fillRect(36, 98, 208, 12);
+    }
+
+    function renderCatalog(filter = 'all') {
+      catalogEl.innerHTML = '';
+      GAMES.filter(g => filter === 'all' || g.engine === filter).forEach(game => {
+        const card = document.createElement('article');
+        card.className = 'danicat-card';
+        card.innerHTML = `
+          <div class="thumb" data-play="${game.slug}">
+            <canvas width="280" height="158"></canvas>
+            <div class="play-overlay"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag ${game.engine === 'chibiten' ? 'chibiten' : 'ebiten'}">${game.engineLabel}</span>
+              <span class="tag size">${game.genre}</span>
+              <span class="tag size">${game.size}</span>
+            </div>
+            <h2>${game.title}</h2>
+            <p>${game.desc}</p>
+            <div class="actions">
+              <button class="btn-primary" data-play="${game.slug}" type="button">Play in Browser</button>
+              <a class="btn-action" href="${game.articleUrl}">Companion Article</a>
+              <a class="btn-action" href="${game.repoUrl}">Source Code</a>
+              ${game.romUrl ? `<a class="btn-action" href="${game.romUrl}">Download ROM</a>` : ''}
+            </div>
+          </div>
+        `;
+        drawThumb(card.querySelector('canvas'), game.palette);
+        catalogEl.appendChild(card);
+      });
+    }
+
+    function bootGame(slug) {
+      activeGame = GAMES.find(g => g.slug === slug);
+      if (!activeGame) return;
+      modalTitle.textContent = activeGame.title;
+      controlsHint.textContent = activeGame.controls;
+      modalBackdrop.classList.add('open');
+      bootScreen.style.display = 'flex';
+      bootLabel.textContent = `Streaming ${activeGame.size}...`;
+      progressFill.style.width = '0%';
+      player = { x: 150, y: 92 };
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 25;
+        progressFill.style.width = pct + '%';
+        if (pct >= 100) {
+          clearInterval(timer);
+          bootScreen.style.display = 'none';
+          startLoop();
+        }
+      }, 110);
+    }
+
+    function startLoop() {
+      if (animId) cancelAnimationFrame(animId);
+      let tick = 0;
+      function frame() {
+        tick++;
+        if (keys.ArrowLeft) player.x = Math.max(8, player.x - 2.5);
+        if (keys.ArrowRight) player.x = Math.min(296, player.x + 2.5);
+        if (keys.ArrowUp) player.y = Math.max(8, player.y - 2.5);
+        if (keys.ArrowDown) player.y = Math.min(176, player.y + 2.5);
+        const pal = activeGame.palette;
+        ctx.fillStyle = pal[0];
+        ctx.fillRect(0, 0, 320, 200);
+        for (let i = 0; i < 24; i++) {
+          ctx.fillStyle = pal[2];
+          const sx = (i * 41 + tick * (1 + (i % 2))) % 320;
+          const sy = (i * 29) % 200;
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+        ctx.fillStyle = pal[1];
+        ctx.fillRect(Math.round(player.x), Math.round(player.y), 16, 16);
+        ctx.fillStyle = pal[3];
+        ctx.fillRect(Math.round(player.x) + 4, Math.round(player.y) + 4, 8, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '10px monospace';
+        ctx.fillText('LIVE CANVAS PREVIEW — USE ARROW KEYS', 10, 16);
+        animId = requestAnimationFrame(frame);
+      }
+      animId = requestAnimationFrame(frame);
+    }
+
+    catalogEl.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-play]');
+      if (trigger) bootGame(trigger.getAttribute('data-play'));
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      modalBackdrop.classList.remove('open');
+      if (animId) cancelAnimationFrame(animId);
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (activeGame) bootGame(activeGame.slug);
+    });
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      e.target.textContent = e.target.textContent === 'Mute' ? 'Unmute' : 'Mute';
+    });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && modalBackdrop.classList.contains('open')) {
+        e.preventDefault();
+      }
+      keys[e.key] = true;
+    });
+    window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+    renderCatalog();
+  </script>
+</body>
+</html>

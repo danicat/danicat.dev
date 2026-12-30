@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C: Split-Pane Workbench — Danicat Arcade Mockup</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.15);
+      --emerald: #6ee7b7;
+      --emerald-soft: rgba(6, 95, 70, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .topbar {
+      max-width: 1180px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand { font-weight: 800; color: var(--text); text-decoration: none; }
+    .nav { display: flex; gap: 1rem; align-items: center; font-size: 0.88rem; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav a.active { color: var(--primary); font-weight: 700; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 0.4rem 0.78rem; border-radius: 0.5rem; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-hover); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.5rem 3.5rem; }
+    .switcher {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem; margin-bottom: 1.25rem;
+    }
+    .game-tab {
+      text-align: left; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 0.7rem; padding: 0.75rem 0.9rem; cursor: pointer;
+      display: flex; flex-direction: column; gap: 0.2rem; color: var(--text);
+    }
+    .game-tab.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    .game-tab strong { font-size: 0.94rem; }
+    .game-tab span { font-size: 0.78rem; color: var(--muted); font-family: monospace; }
+
+    .workbench {
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 1.25rem;
+      align-items: start;
+    }
+    .stage-card, .inspector-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.85rem; overflow: hidden;
+    }
+    .stage-head {
+      padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+    .stage-head h1 { margin: 0; font-size: 1.15rem; }
+    .viewport {
+      background: #020617; aspect-ratio: 16 / 10; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .viewport canvas { width: 100%; height: 100%; max-width: 640px; max-height: 448px; image-rendering: pixelated; }
+    .gate {
+      position: absolute; inset: 0; background: rgba(2, 6, 23, 0.88); color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+      padding: 1.5rem; text-align: center;
+    }
+    .stage-bar {
+      padding: 0.75rem 1rem; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    .tabs {
+      display: flex; border-bottom: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .tab-btn {
+      flex: 1; padding: 0.72rem 0.6rem; border: none; background: transparent;
+      color: var(--muted); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--surface); }
+    .tab-body { padding: 1.15rem; font-size: 0.9rem; }
+    .spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .spec-item {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.6rem 0.75rem;
+    }
+    .spec-item small { display: block; color: var(--muted); font-size: 0.73rem; }
+    .spec-item strong { font-size: 0.86rem; font-family: monospace; }
+    .pill {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.16rem 0.5rem;
+      border-radius: 999px; background: var(--emerald-soft); color: var(--emerald);
+    }
+    .kbd {
+      display: inline-block; padding: 0.12rem 0.42rem; border-radius: 0.3rem;
+      border: 1px solid var(--border); background: var(--surface-alt); font-family: monospace; font-size: 0.78rem;
+    }
+    .link-stack { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.75rem; }
+
+    @media (max-width: 920px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">danicat.dev / arcade</a>
+    <nav class="nav">
+      <a href="#">Posts</a>
+      <a href="#">Chibi Dani</a>
+      <a href="#" class="active">Arcade</a>
+      <a href="index.html">All Mockups</a>
+      <button class="btn" id="themeBtn" type="button">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="switcher" id="switcher" aria-label="Choose a game"></section>
+
+    <section class="workbench">
+      <div class="stage-card">
+        <div class="stage-head">
+          <h1 id="stageTitle">Swarm Defense</h1>
+          <div style="display:flex; gap:0.45rem;">
+            <button class="btn" id="muteBtn" type="button">Mute</button>
+            <button class="btn" id="resetBtn" type="button">Restart</button>
+            <button class="btn" id="fsBtn" type="button">Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <canvas id="canvas" width="320" height="200"></canvas>
+          <div class="gate" id="gate">
+            <div style="font-weight:700; font-size:1.05rem;" id="gateTitle">Ready to Boot</div>
+            <div style="font-size:0.86rem; color:#94a3b8; max-width:40ch;" id="gateDesc"></div>
+            <button class="btn primary" id="playBtn" type="button">Launch WebAssembly</button>
+          </div>
+        </div>
+
+        <div class="stage-bar">
+          <span id="stageStatus">Idle · Click Launch to stream WASM</span>
+          <span id="sramBadge">SRAM Key: isolated</span>
+        </div>
+      </div>
+
+      <aside class="inspector-card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="play" type="button">Controls</button>
+          <button class="tab-btn" data-tab="specs" type="button">Engine</button>
+          <button class="tab-btn" data-tab="devlog" type="button">Devlog</button>
+          <button class="tab-btn" data-tab="rom" type="button">ROM &amp; Saves</button>
+        </div>
+        <div class="tab-body" id="tabBody"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const GAMES = [
+      {
+        slug: 'catverse-star-runner',
+        title: 'Cat-Verse Star Runner',
+        engine: 'Chibiten (Mega Drive)',
+        wasmSize: '2.8 MB Brotli',
+        res: '320×224 (H40)',
+        audio: 'YM2612 FM + SN76489 PSG',
+        sramKey: 'chibiten:sram:catverse-star-runner',
+        romFile: 'catverse-star-runner.md (512 KB)',
+        blurb: 'Original 16-bit action game written in Strict Hardware Go. Runs identically in this browser canvas and on a real Sega Mega Drive.',
+        controls: [['Move', 'Arrow Keys / D-Pad'], ['Fire', 'Z / Gamepad A'], ['Dash', 'X / Gamepad B'], ['Pause', 'Enter / Start']],
+        devlog: 'Part of the Chibiten showcase series demonstrating fixed-point physics, VBlank DMA sprite baking, and zero-heap Strict Hardware Go.',
+        colors: ['#120826', '#f59e0b', '#38bdf8', '#ec4899']
+      },
+      {
+        slug: 'swarm-defense',
+        title: 'Swarm Defense',
+        engine: 'Ebitengine v2',
+        wasmSize: '4.6 MB Brotli',
+        res: '640×480',
+        audio: 'Procedural Web Audio',
+        sramKey: 'danicat:save:swarm-defense',
+        romFile: null,
+        blurb: 'Feature-complete 2D tower defense survival game built in Go and Ebitengine.',
+        controls: [['Build Turret', 'Left Click'], ['Upgrade', 'Right Click'], ['Pause', 'Space'], ['Fast Forward', 'F']],
+        devlog: 'Explores clean game-loop architecture, wave balancing, and compiling Go desktop games cleanly to WebAssembly.',
+        colors: ['#0f172a', '#6366f1', '#22d3ee', '#f43f5e']
+      },
+      {
+        slug: 'awakening-in-orbit',
+        title: 'Awakening in Orbit (CD BIOS)',
+        engine: 'Chibiten (Sega CD)',
+        res: '320×224 (H40)',
+        wasmSize: '3.4 MB Brotli',
+        audio: 'RF5C164 PCM + YM2612',
+        sramKey: 'chibiten:sram:cdbios',
+        romFile: 'chibiten_cd_bios.bin (128 KB)',
+        blurb: 'Clean-room Universal Sega CD BIOS featuring HBlank raster aurora gradients and an interactive CD Player & Memory Manager.',
+        controls: [['Navigate', 'Arrow Keys'], ['Select', 'Z / C'], ['Back', 'X'], ['Debug HUD', 'F7']],
+        devlog: 'Demonstrates segacd.ConfigureManifestFS(embed.FS) running Sega CD assets natively inside browser WebAssembly.',
+        colors: ['#020617', '#10b981', '#38bdf8', '#f8fafc']
+      },
+      {
+        slug: 'heart-of-the-labyrinth',
+        title: 'Heart of the Labyrinth',
+        engine: 'Ebitengine v2',
+        wasmSize: '6.1 MB Brotli',
+        res: '640×480',
+        audio: 'Ebitengine Audio Mixer',
+        sramKey: 'danicat:save:labyrinth',
+        romFile: null,
+        blurb: 'Hybrid tactical dungeon defense and branching visual novel built with Go and Ebitengine.',
+        controls: [['Place Trap', 'Left Click'], ['Scroll Map', 'WASD / Arrows'], ['Confirm', 'Enter'], ['Mute', 'M']],
+        devlog: 'Companion prototype for G4Go Part 7 (AI Assisted Game Development), pairing procedural mechanics with branching narrative state.',
+        colors: ['#1e1b4b', '#a855f7', '#fbbf24', '#38bdf8']
+      }
+    ];
+
+    let active = GAMES[0];
+    let activeTab = 'play';
+    let running = false;
+    let pos = { x: 140, y: 90 };
+    const keys = {};
+
+    const switcher = document.getElementById('switcher');
+    const stageTitle = document.getElementById('stageTitle');
+    const gate = document.getElementById('gate');
+    const gateTitle = document.getElementById('gateTitle');
+    const gateDesc = document.getElementById('gateDesc');
+    const stageStatus = document.getElementById('stageStatus');
+    const sramBadge = document.getElementById('sramBadge');
+    const tabBody = document.getElementById('tabBody');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function renderSwitcher() {
+      switcher.innerHTML = '';
+      GAMES.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'game-tab' + (g.slug === active.slug ? ' active' : '');
+        b.innerHTML = `<strong>${g.title}</strong><span>${g.engine} · ${g.wasmSize}</span>`;
+        b.addEventListener('click', () => selectGame(g));
+        switcher.appendChild(b);
+      });
+    }
+
+    function renderTab() {
+      if (activeTab === 'play') {
+        tabBody.innerHTML = `
+          <p style="margin-top:0; color:var(--muted);">${active.blurb}</p>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            ${active.controls.map(([act, k]) => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:0.4rem;"><span>${act}</span><span class="kbd">${k}</span></div>`).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'specs') {
+        tabBody.innerHTML = `
+          <span class="pill">Original IP Verified</span>
+          <div class="spec-list">
+            <div class="spec-item"><small>Engine</small><strong>${active.engine}</strong></div>
+            <div class="spec-item"><small>Wire Size</small><strong>${active.wasmSize}</strong></div>
+            <div class="spec-item"><small>Resolution</small><strong>${active.res}</strong></div>
+            <div class="spec-item"><small>Audio Synth</small><strong>${active.audio}</strong></div>
+          </div>
+          <p style="margin:0; color:var(--muted); font-size:0.84rem;">Served from external CDN with Brotli compression and pinned <code>wasm_exec.js</code> to keep danicat.dev builds fast.</p>
+        `;
+      } else if (activeTab === 'devlog') {
+        tabBody.innerHTML = `
+          <p style="margin-top:0;">${active.devlog}</p>
+          <div class="link-stack">
+            <a class="btn" href="#">Read Companion Article on danicat.dev →</a>
+            <a class="btn" href="#">Browse Go Source on GitHub →</a>
+          </div>
+        `;
+      } else {
+        tabBody.innerHTML = `
+          <p style="margin-top:0; color:var(--muted);">Saves stay in your browser's <code>localStorage</code> under a game-specific namespace so titles never overwrite each other.</p>
+          <div class="spec-item" style="margin-bottom:0.85rem;"><small>Storage Key</small><strong>${active.sramKey}</strong></div>
+          <div class="link-stack">
+            ${active.romFile ? `<a class="btn primary" href="#">Download ${active.romFile}</a>` : `<span style="color:var(--muted); font-size:0.84rem;">WebAssembly-only Ebitengine build (no console ROM).</span>`}
+            <button class="btn" id="clearSaveBtn" type="button">Reset Local Save Slot</button>
+          </div>
+        `;
+        const clearBtn = document.getElementById('clearSaveBtn');
+        if (clearBtn) clearBtn.addEventListener('click', () => { clearBtn.textContent = 'Save Slot Cleared'; });
+      }
+    }
+
+    function selectGame(g) {
+      active = g;
+      running = false;
+      stageTitle.textContent = g.title;
+      gateTitle.textContent = `${g.title} (${g.wasmSize})`;
+      gateDesc.textContent = g.blurb;
+      sramBadge.textContent = `Save Key: ${g.sramKey}`;
+      stageStatus.textContent = 'Idle · Click Launch to stream WASM';
+      gate.style.display = 'flex';
+      renderSwitcher();
+      renderTab();
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      gate.style.display = 'none';
+      running = true;
+      pos = { x: 140, y: 90 };
+      stageStatus.textContent = 'Running · 60 FPS · Arrow keys move preview sprite';
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => { pos = { x: 140, y: 90 }; });
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      e.target.textContent = e.target.textContent === 'Mute' ? 'Unmute' : 'Mute';
+    });
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      const vp = document.getElementById('viewport');
+      if (vp.requestFullscreen) vp.requestFullscreen().catch(() => {});
+    });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        renderTab();
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (running && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+      keys[e.key] = true;
+    });
+    window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+    function tick() {
+      if (running) {
+        if (keys.ArrowLeft) pos.x = Math.max(8, pos.x - 2.4);
+        if (keys.ArrowRight) pos.x = Math.min(296, pos.x + 2.4);
+        if (keys.ArrowUp) pos.y = Math.max(8, pos.y - 2.4);
+        if (keys.ArrowDown) pos.y = Math.min(176, pos.y + 2.4);
+        const [bg, c1, c2, c3] = active.colors;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 320, 200);
+        ctx.fillStyle = c2;
+        for (let i = 0; i < 16; i++) {
+          ctx.fillRect(((i * 37 + Date.now() * 0.04) % 320), (i * 23) % 200, 3, 3);
+        }
+        ctx.fillStyle = c1;
+        ctx.fillRect(Math.round(pos.x), Math.round(pos.y), 16, 16);
+        ctx.fillStyle = c3;
+        ctx.fillRect(Math.round(pos.x) + 4, Math.round(pos.y) + 4, 8, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '10px monospace';
+        ctx.fillText(active.engine.toUpperCase() + ' // ACTIVE', 10, 16);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    selectGame(GAMES[0]);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

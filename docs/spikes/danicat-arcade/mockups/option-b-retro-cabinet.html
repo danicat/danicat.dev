@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option B: Cabinet Floor — Danicat Arcade Mockup</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --cabinet: #111827;
+      --bezel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172038 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh;
+    }
+    .header {
+      max-width: 1120px; margin: 0 auto; padding: 1.1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .logo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; letter-spacing: 0.08em; font-size: 1.05rem; color: var(--accent);
+      text-decoration: none;
+    }
+    .header-links { display: flex; gap: 0.85rem; align-items: center; font-size: 0.85rem; }
+    .header-links a { color: var(--muted); text-decoration: none; }
+    .header-links a:hover { color: var(--text); }
+
+    .floor {
+      max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.5rem 3.5rem;
+      display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start;
+    }
+    .shelf {
+      background: var(--cabinet); border: 1px solid var(--border); border-radius: 0.9rem;
+      padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .shelf-title {
+      font-family: monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin: 0 0 0.25rem;
+    }
+    .cart {
+      text-align: left; width: 100%; border: 1px solid var(--border); background: #0f172a;
+      color: var(--text); border-radius: 0.65rem; padding: 0.75rem 0.85rem; cursor: pointer;
+      display: flex; flex-direction: column; gap: 0.25rem; transition: border-color 0.15s, transform 0.15s;
+    }
+    .cart:hover { border-color: var(--accent); transform: translateX(2px); }
+    .cart.active { border-color: var(--amber); background: #1e1b4b; }
+    .cart-name { font-weight: 700; font-size: 0.95rem; }
+    .cart-meta { font-family: monospace; font-size: 0.74rem; color: var(--muted); }
+
+    .cabinet-shell {
+      background: var(--cabinet); border: 2px solid var(--border); border-radius: 1.1rem;
+      padding: 1.25rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .marquee {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.7rem 1rem; border-radius: 0.65rem; margin-bottom: 1rem;
+      background: linear-gradient(90deg, #1e1b4b, #0f172a); border: 1px solid #312e81;
+    }
+    .marquee h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+    .marquee-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pill {
+      font-family: monospace; font-size: 0.74rem; padding: 0.2rem 0.55rem; border-radius: 0.4rem;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .crt-bezel {
+      background: #020617; border: 10px solid var(--bezel); border-radius: 0.9rem;
+      aspect-ratio: 4 / 3; max-height: 460px; margin: 0 auto; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .crt-bezel canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+    .crt-bezel.scanlines::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.28) 3px,
+        rgba(0, 0, 0, 0.28) 4px
+      );
+    }
+    .coin-gate {
+      position: absolute; inset: 0; background: rgba(2, 6, 23, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.9rem; padding: 1.5rem; text-align: center;
+    }
+    .coin-btn {
+      background: var(--amber); color: #0f172a; border: none; border-radius: 0.55rem;
+      padding: 0.75rem 1.4rem; font-family: monospace; font-weight: 800; font-size: 0.95rem;
+      letter-spacing: 0.06em; cursor: pointer;
+    }
+    .coin-btn:hover { filter: brightness(1.08); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem;
+      margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border);
+    }
+    .tool-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tool-btn {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      padding: 0.42rem 0.75rem; border-radius: 0.45rem; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      text-decoration: none;
+    }
+    .tool-btn.on { border-color: var(--emerald); color: var(--emerald); }
+
+    .deck {
+      margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 0.75rem;
+      background: #0b1120; border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .dpad {
+      display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); gap: 4px;
+    }
+    .pad-btn {
+      background: #1e293b; color: var(--text); border: 1px solid #475569; border-radius: 0.4rem;
+      font-weight: 700; cursor: pointer; user-select: none;
+    }
+    .pad-btn:active { background: var(--accent); color: #0f172a; }
+    .ab-buttons { display: flex; gap: 0.6rem; align-items: center; }
+    .round-btn {
+      width: 46px; height: 46px; border-radius: 999px; border: 2px solid #475569;
+      background: #9f1239; color: #fff; font-weight: 800; font-family: monospace; cursor: pointer;
+    }
+    .round-btn.b { background: #1d4ed8; }
+    .round-btn.c { background: #047857; }
+    .deck-note { font-size: 0.82rem; color: var(--muted); max-width: 34ch; }
+
+    @media (max-width: 860px) {
+      .floor { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">DANICAT ARCADE // CABINET FLOOR</a>
+    <div class="header-links">
+      <a href="index.html">All Mockups</a>
+      <a href="#">Back to danicat.dev</a>
+    </div>
+  </header>
+
+  <main class="floor">
+    <aside class="shelf" aria-label="Cartridge shelf">
+      <p class="shelf-title">Select Cartridge</p>
+      <div id="cartList" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+    </aside>
+
+    <section class="cabinet-shell">
+      <div class="marquee">
+        <h1 id="cabTitle">Cat-Verse Star Runner</h1>
+        <div class="marquee-badges" id="cabBadges"></div>
+      </div>
+
+      <div class="crt-bezel scanlines" id="crtBezel">
+        <canvas id="crtCanvas" width="320" height="224"></canvas>
+        <div class="coin-gate" id="coinGate">
+          <div style="font-family:monospace; color:#38bdf8; letter-spacing:0.12em;">INSERT COIN TO UNLOCK AUDIO</div>
+          <button class="coin-btn" id="bootBtn" type="button">BOOT CARTRIDGE (2.8 MB)</button>
+          <div style="font-size:0.82rem; color:#94a3b8; max-width:40ch;">Runs Go WebAssembly inside an isolated sandbox. Keyboard, USB/Bluetooth Gamepad, and on-screen touch pad supported.</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-group">
+          <button class="tool-btn on" id="scanBtn" type="button">CRT Scanlines: On</button>
+          <button class="tool-btn" id="muteBtn" type="button">Audio: On</button>
+          <button class="tool-btn" id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="tool-group" id="cabLinks"></div>
+      </div>
+
+      <div class="deck" aria-label="Touch and keyboard controller">
+        <div class="dpad">
+          <div></div><button class="pad-btn" data-key="ArrowUp" type="button">▲</button><div></div>
+          <button class="pad-btn" data-key="ArrowLeft" type="button">◀</button><div></div><button class="pad-btn" data-key="ArrowRight" type="button">▶</button>
+          <div></div><button class="pad-btn" data-key="ArrowDown" type="button">▼</button><div></div>
+        </div>
+        <div class="deck-note">
+          <strong>Virtual Controller Bridge:</strong> Translates touch taps into keyboard events so Chibiten games stay playable on phones and tablets.
+        </div>
+        <div class="ab-buttons">
+          <button class="round-btn" data-key="z" type="button">A</button>
+          <button class="round-btn b" data-key="x" type="button">B</button>
+          <button class="round-btn c" data-key="c" type="button">C</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CARTS = [
+      {
+        slug: 'catverse-star-runner',
+        title: 'Cat-Verse Star Runner',
+        engine: 'Chibiten · Mega Drive',
+        res: '320×224 H40',
+        size: '2.8 MB',
+        rom: true,
+        colors: ['#0f0724', '#f59e0b', '#38bdf8', '#ec4899']
+      },
+      {
+        slug: 'awakening-in-orbit',
+        title: 'Awakening in Orbit',
+        engine: 'Chibiten · Sega CD',
+        res: '320×224 H40',
+        size: '3.4 MB',
+        rom: true,
+        colors: ['#020617', '#10b981', '#38bdf8', '#f8fafc']
+      },
+      {
+        slug: 'swarm-defense',
+        title: 'Swarm Defense',
+        engine: 'Ebitengine v2',
+        res: '640×480',
+        size: '4.6 MB',
+        rom: false,
+        colors: ['#0f172a', '#6366f1', '#22d3ee', '#f43f5e']
+      },
+      {
+        slug: 'heart-of-the-labyrinth',
+        title: 'Heart of the Labyrinth',
+        engine: 'Ebitengine v2',
+        res: '640×480',
+        size: '6.1 MB',
+        rom: false,
+        colors: ['#1e1b4b', '#a855f7', '#fbbf24', '#38bdf8']
+      }
+    ];
+
+    const cartList = document.getElementById('cartList');
+    const cabTitle = document.getElementById('cabTitle');
+    const cabBadges = document.getElementById('cabBadges');
+    const cabLinks = document.getElementById('cabLinks');
+    const coinGate = document.getElementById('coinGate');
+    const bootBtn = document.getElementById('bootBtn');
+    const canvas = document.getElementById('crtCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let current = CARTS[0];
+    let running = false;
+    let ship = { x: 48, y: 104 };
+    let bullets = [];
+    const held = {};
+
+    function renderShelf() {
+      cartList.innerHTML = '';
+      CARTS.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cart' + (c.slug === current.slug ? ' active' : '');
+        b.innerHTML = `<span class="cart-name">${c.title}</span><span class="cart-meta">${c.engine} · ${c.size}</span>`;
+        b.addEventListener('click', () => selectCart(c));
+        cartList.appendChild(b);
+      });
+    }
+
+    function selectCart(c) {
+      current = c;
+      running = false;
+      cabTitle.textContent = c.title;
+      cabBadges.innerHTML = `<span class="pill">${c.engine}</span><span class="pill">${c.res}</span><span class="pill">${c.size}</span>`;
+      cabLinks.innerHTML = `<a class="tool-btn" href="#">Source</a><a class="tool-btn" href="#">Article</a>` + (c.rom ? `<a class="tool-btn" href="#">Download .md ROM</a>` : '');
+      bootBtn.textContent = `BOOT CARTRIDGE (${c.size})`;
+      coinGate.style.display = 'flex';
+      renderShelf();
+    }
+
+    function loop() {
+      if (running) {
+        if (held.ArrowUp) ship.y = Math.max(12, ship.y - 2.5);
+        if (held.ArrowDown) ship.y = Math.min(196, ship.y + 2.5);
+        if (held.ArrowLeft) ship.x = Math.max(12, ship.x - 2.5);
+        if (held.ArrowRight) ship.x = Math.min(288, ship.x + 2.5);
+        const [bg, c1, c2, c3] = current.colors;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 320, 224);
+        ctx.fillStyle = c2;
+        for (let i = 0; i < 20; i++) {
+          ctx.fillRect(((i * 53 - Date.now() * 0.08) % 320 + 320) % 320, (i * 31) % 224, 3, 2);
+        }
+        bullets.forEach(b => { b.x += 5; });
+        bullets = bullets.filter(b => b.x < 320);
+        ctx.fillStyle = c3;
+        bullets.forEach(b => ctx.fillRect(b.x, b.y, 8, 3));
+        ctx.fillStyle = c1;
+        ctx.fillRect(Math.round(ship.x), Math.round(ship.y), 18, 12);
+        ctx.fillStyle = '#fff';
+        ctx.font = '10px monospace';
+        ctx.fillText('1P ACTIVE · PRESS A OR Z TO FIRE', 10, 16);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    bootBtn.addEventListener('click', () => {
+      coinGate.style.display = 'none';
+      ship = { x: 48, y: 104 };
+      bullets = [];
+      running = true;
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      ship = { x: 48, y: 104 };
+      bullets = [];
+    });
+    document.getElementById('scanBtn').addEventListener('click', (e) => {
+      const bezel = document.getElementById('crtBezel');
+      const on = bezel.classList.toggle('scanlines');
+      e.target.classList.toggle('on', on);
+      e.target.textContent = on ? 'CRT Scanlines: On' : 'CRT Scanlines: Off';
+    });
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      e.target.textContent = e.target.textContent === 'Audio: On' ? 'Audio: Muted' : 'Audio: On';
+    });
+
+    function triggerAction(k) {
+      if (k === 'z' || k === 'x' || k === 'c') {
+        bullets.push({ x: ship.x + 18, y: ship.y + 4 });
+      }
+    }
+
+    document.querySelectorAll('[data-key]').forEach(btn => {
+      const k = btn.dataset.key;
+      const down = (e) => { e.preventDefault(); held[k] = true; triggerAction(k); };
+      const up = () => { held[k] = false; };
+      btn.addEventListener('mousedown', down);
+      btn.addEventListener('mouseup', up);
+      btn.addEventListener('mouseleave', up);
+      btn.addEventListener('touchstart', down, { passive: false });
+      btn.addEventListener('touchend', up);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (running && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+      held[e.key] = true;
+      triggerAction(e.key.toLowerCase());
+    });
+    window.addEventListener('keyup', (e) => { held[e.key] = false; });
+
+    selectCart(CARTS[0]);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
