@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option A: Editorial Catalog Rows — Cat-Verse Plugins</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-muted: #f8fafc;
+      --code-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --surface: rgba(30, 41, 59, 0.65);
+      --surface-muted: #1e293b;
+      --code-bg: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --success-bg: rgba(6, 95, 70, 0.35);
+      --success-text: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar-wrap { border-bottom: 1px solid var(--border); }
+    .topbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .nav { display: flex; gap: 1.15rem; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav a:hover { color: var(--primary); }
+    .nav a.active { color: var(--primary); font-weight: 700; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    h1 { margin: 0 0 0.45rem; font-size: 2.2rem; letter-spacing: -0.025em; }
+    .lead { margin: 0 0 1.5rem; color: var(--muted); max-width: 68ch; font-size: 1rem; }
+    .marketplace-bar {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .marketplace-bar p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .marketplace-bar strong { color: var(--text); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .card-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .danicat-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .danicat-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14);
+    }
+    .danicat-card[hidden] { display: none; }
+    .thumb-btn {
+      flex-shrink: 0;
+      width: 300px;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 0;
+      background: var(--code-bg);
+      cursor: pointer;
+      position: relative;
+      display: block;
+    }
+    .thumb-btn svg { width: 100%; height: 100%; display: block; }
+    .thumb-label {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+    }
+    .card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+    .card-head { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .card-head h2 { margin: 0; font-size: 1.3rem; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.16rem 0.55rem;
+      border-radius: 0.375rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .summary { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .install-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.6rem 0.45rem 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .install-box code {
+      overflow-x: auto;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .copy-btn.copied {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: transparent;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.15rem; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .modal-head h3 { margin: 0; font-size: 1.25rem; }
+    .modal-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+    .modal-stage svg { width: 100%; height: 100%; display: block; }
+    @media (max-width: 780px) {
+      .danicat-card { flex-direction: column; }
+      .thumb-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">danicat.dev</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Posts</a>
+        <a href="index.html">Videos</a>
+        <a href="index.html">Skills</a>
+        <a class="active" href="#">Plugins</a>
+        <a class="btn-ghost" href="index.html">All Mockups</a>
+        <button class="btn-ghost" id="themeToggle" type="button">Dark Mode</button>
+      </nav>
+    </header>
+  </div>
+
+  <main class="container">
+    <h1>Cat-Verse Plugins</h1>
+    <p class="lead">Open-source Antigravity plugins built for everyday coding, drawing, 2D game development, session memory, and technical writing. Install any plugin directly from GitHub with one command.</p>
+
+    <div class="marketplace-bar">
+      <p><strong>One-command install:</strong> Every plugin downloads and verifies its release binary automatically on first launch. No local build tools required.</p>
+      <a class="btn-ghost" href="https://plugins.danicat.dev/marketplace.json" target="_blank" rel="noopener">Marketplace JSON</a>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Plugin categories">
+      <button class="filter-pill active" data-cat="all" type="button">All</button>
+      <button class="filter-pill" data-cat="workflow" type="button">Tasks &amp; Memory</button>
+      <button class="filter-pill" data-cat="creative" type="button">Art &amp; Games</button>
+      <button class="filter-pill" data-cat="writing" type="button">Writing</button>
+    </div>
+
+    <section class="card-list" id="pluginList"></section>
+  </main>
+
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Plugin Preview</h3>
+        <button class="btn-ghost" id="closeModal" type="button">Close</button>
+      </div>
+      <div class="modal-stage" id="modalStage"></div>
+      <p class="summary" id="modalDesc"></p>
+      <div class="install-box">
+        <code id="modalCmd"></code>
+        <button class="copy-btn" id="modalCopy" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PLUGINS = [
+      {
+        id: 'tabby',
+        name: 'Tabby',
+        category: 'workflow',
+        role: 'Tasks & Agents',
+        summary: 'Personal Kanban board for Antigravity that runs fresh, isolated coding agents on each task card and checks real build and Git gates before asking for your review.',
+        repo: 'https://github.com/danicat/tabby',
+        install: 'agy plugin install https://github.com/danicat/tabby',
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#111827"/>
+          <rect x="0" y="0" width="640" height="42" fill="#1f2937"/>
+          <circle cx="24" cy="21" r="6" fill="#f59e0b"/><text x="42" y="26" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Tabby Kanban</text>
+          <rect x="20" y="60" width="140" height="280" rx="10" fill="#1e293b" stroke="#334155"/>
+          <text x="34" y="84" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="700">READY</text>
+          <rect x="32" y="98" width="116" height="58" rx="8" fill="#0f172a" stroke="#475569"/>
+          <rect x="42" y="112" width="84" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="42" y="128" width="60" height="6" rx="3" fill="#64748b"/>
+          <rect x="174" y="60" width="140" height="280" rx="10" fill="#1e293b" stroke="#6366f1"/>
+          <text x="188" y="84" fill="#a5b4fc" font-family="sans-serif" font-size="12" font-weight="700">EXECUTE (AUTO)</text>
+          <rect x="186" y="98" width="116" height="74" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+          <rect x="196" y="112" width="92" height="8" rx="4" fill="#f8fafc"/>
+          <rect x="196" y="128" width="76" height="6" rx="3" fill="#a5b4fc"/>
+          <rect x="196" y="146" width="54" height="14" rx="7" fill="#4f46e5"/>
+          <rect x="328" y="60" width="140" height="280" rx="10" fill="#1e293b" stroke="#334155"/>
+          <text x="342" y="84" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="700">QA GATE</text>
+          <rect x="340" y="98" width="116" height="66" rx="8" fill="#0f172a" stroke="#10b981"/>
+          <rect x="350" y="112" width="86" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="350" y="132" width="68" height="16" rx="4" fill="#064e3b"/>
+          <text x="358" y="144" fill="#6ee7b7" font-family="monospace" font-size="10">checks pass</text>
+          <rect x="482" y="60" width="138" height="280" rx="10" fill="#1e293b" stroke="#334155"/>
+          <text x="496" y="84" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">APPROVAL</text>
+          <rect x="494" y="98" width="114" height="66" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+          <rect x="504" y="112" width="82" height="8" rx="4" fill="#f8fafc"/>
+          <rect x="504" y="130" width="62" height="6" rx="3" fill="#fcd34d"/>
+        </svg>`
+      },
+      {
+        id: 'paint-studio',
+        name: 'Paint Studio',
+        category: 'creative',
+        role: 'Drawing & Art',
+        summary: 'Side-pane multi-layer drawing, PSD editing, and Gemini image refinement studio built directly into Antigravity.',
+        repo: 'https://github.com/danicat/paint-studio',
+        install: 'agy plugin install https://github.com/danicat/paint-studio',
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#18181b"/>
+          <rect x="0" y="0" width="640" height="40" fill="#27272a"/>
+          <circle cx="24" cy="20" r="6" fill="#ec4899"/><text x="42" y="25" fill="#fafafa" font-family="sans-serif" font-size="14" font-weight="700">Paint Studio — mascot.psd</text>
+          <rect x="16" y="56" width="44" height="284" rx="8" fill="#27272a"/>
+          <circle cx="38" cy="84" r="10" fill="#f472b6"/><circle cx="38" cy="116" r="10" fill="#38bdf8"/><circle cx="38" cy="148" r="10" fill="#facc15"/><circle cx="38" cy="180" r="10" fill="#a78bfa"/>
+          <rect x="76" y="56" width="388" height="232" rx="10" fill="#fafafa"/>
+          <circle cx="270" cy="170" r="68" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <polygon points="218,125 232,88 256,112" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <polygon points="322,125 308,88 284,112" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <circle cx="246" cy="166" r="7" fill="#18181b"/><circle cx="294" cy="166" r="7" fill="#18181b"/>
+          <path d="M256 190 Q270 202 284 190" stroke="#18181b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="76" y="300" width="388" height="40" rx="8" fill="#27272a" stroke="#52525b"/>
+          <text x="92" y="324" fill="#d4d4d8" font-family="sans-serif" font-size="12">Refine lineart and add soft daylight shading...</text>
+          <rect x="480" y="56" width="144" height="284" rx="8" fill="#27272a"/>
+          <text x="494" y="80" fill="#a1a1aa" font-family="sans-serif" font-size="12" font-weight="700">LAYERS</text>
+          <rect x="492" y="94" width="120" height="32" rx="6" fill="#3f3f46" stroke="#ec4899"/>
+          <text x="502" y="114" fill="#fafafa" font-family="sans-serif" font-size="12">Lineart</text>
+          <rect x="492" y="134" width="120" height="32" rx="6" fill="#3f3f46"/>
+          <text x="502" y="154" fill="#d4d4d8" font-family="sans-serif" font-size="12">Flat Colours</text>
+          <rect x="492" y="174" width="120" height="32" rx="6" fill="#3f3f46"/>
+          <text x="502" y="194" fill="#d4d4d8" font-family="sans-serif" font-size="12">Sketch</text>
+        </svg>`
+      },
+      {
+        id: 'game-studio',
+        name: 'Game Studio',
+        category: 'creative',
+        role: '2D Game Dev',
+        summary: '2D game development studio for Go and Ebitengine with live WebAssembly playtesting, rolling 2-minute DVR video capture, and Sprite Studio.',
+        repo: 'https://github.com/danicat/game-studio',
+        install: 'agy plugin install https://github.com/danicat/game-studio',
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#0f172a"/>
+          <rect x="0" y="0" width="640" height="40" fill="#1e293b"/>
+          <circle cx="24" cy="20" r="6" fill="#10b981"/><text x="42" y="25" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Game Studio — Playtest &amp; Sprites</text>
+          <rect x="24" y="56" width="420" height="224" rx="10" fill="#172554" stroke="#3b82f6"/>
+          <rect x="24" y="232" width="420" height="48" fill="#1e3a8a"/>
+          <rect x="110" y="196" width="28" height="36" rx="4" fill="#38bdf8"/>
+          <rect x="220" y="182" width="90" height="16" rx="4" fill="#60a5fa"/>
+          <circle cx="265" cy="162" r="10" fill="#fbbf24"/>
+          <rect x="24" y="294" width="420" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+          <rect x="42" y="313" width="320" height="6" rx="3" fill="#334155"/>
+          <rect x="42" y="313" width="210" height="6" rx="3" fill="#10b981"/>
+          <circle cx="252" cy="316" r="7" fill="#f8fafc"/>
+          <text x="374" y="320" fill="#94a3b8" font-family="monospace" font-size="11">DVR 1:18</text>
+          <rect x="460" y="56" width="156" height="282" rx="10" fill="#1e293b" stroke="#334155"/>
+          <text x="476" y="82" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="700">SPRITE FRAMES</text>
+          <rect x="476" y="96" width="56" height="56" rx="6" fill="#0f172a" stroke="#10b981"/>
+          <rect x="544" y="96" width="56" height="56" rx="6" fill="#0f172a" stroke="#334155"/>
+          <rect x="476" y="164" width="56" height="56" rx="6" fill="#0f172a" stroke="#334155"/>
+          <rect x="544" y="164" width="56" height="56" rx="6" fill="#0f172a" stroke="#334155"/>
+          <rect x="476" y="246" width="124" height="32" rx="6" fill="#10b981"/>
+          <text x="502" y="266" fill="#022c22" font-family="sans-serif" font-size="12" font-weight="700">Attach Clip</text>
+        </svg>`
+      },
+      {
+        id: 'dreams',
+        name: 'Dreams',
+        category: 'workflow',
+        role: 'Memory & Research',
+        summary: 'Coding-session memory engine that distills past transcripts into project architecture guides, cross-project playbooks, and external discovery cards.',
+        repo: 'https://github.com/danicat/dreams',
+        install: 'agy plugin install https://github.com/danicat/dreams',
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#13111c"/>
+          <rect x="0" y="0" width="640" height="40" fill="#1f1b2e"/>
+          <circle cx="24" cy="20" r="6" fill="#c084fc"/><text x="42" y="25" fill="#faf5ff" font-family="sans-serif" font-size="14" font-weight="700">Dreams — Insights &amp; Atlas</text>
+          <rect x="24" y="58" width="286" height="126" rx="10" fill="#1f1b2e" stroke="#a855f7"/>
+          <text x="40" y="84" fill="#e9d5ff" font-family="sans-serif" font-size="13" font-weight="700">HTTP Conditional Caching Playbook</text>
+          <rect x="40" y="98" width="220" height="8" rx="4" fill="#7e22ce"/>
+          <rect x="40" y="114" width="180" height="6" rx="3" fill="#6b21a8"/>
+          <rect x="40" y="142" width="96" height="22" rx="11" fill="#3b0764"/>
+          <text x="52" y="157" fill="#d8b4fe" font-family="monospace" font-size="11">3 episodes</text>
+          <rect x="330" y="58" width="286" height="126" rx="10" fill="#1f1b2e" stroke="#3b3556"/>
+          <text x="346" y="84" fill="#e9d5ff" font-family="sans-serif" font-size="13" font-weight="700">Go WASM Asset Loader Guide</text>
+          <rect x="346" y="98" width="210" height="8" rx="4" fill="#4c1d95"/>
+          <rect x="346" y="114" width="160" height="6" rx="3" fill="#4c1d95"/>
+          <rect x="346" y="142" width="84" height="22" rx="11" fill="#2e1065"/>
+          <text x="358" y="157" fill="#c4b5fd" font-family="monospace" font-size="11">atlas card</text>
+          <rect x="24" y="204" width="592" height="132" rx="10" fill="#1a1626" stroke="#3b3556"/>
+          <text x="40" y="232" fill="#a78bfa" font-family="sans-serif" font-size="12" font-weight="700">NIGHTLY ROUTINE &amp; PROVENANCE</text>
+          <circle cx="100" cy="284" r="18" fill="#4c1d95"/><circle cx="260" cy="284" r="18" fill="#7c3aed"/><circle cx="420" cy="284" r="18" fill="#a855f7"/><circle cx="540" cy="284" r="18" fill="#10b981"/>
+          <line x1="118" y1="284" x2="242" y2="284" stroke="#6d28d9" stroke-width="3"/>
+          <line x1="278" y1="284" x2="402" y2="284" stroke="#8b5cf6" stroke-width="3"/>
+          <line x1="438" y1="284" x2="522" y2="284" stroke="#34d399" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        id: 'speedgrapher',
+        name: 'Speedgrapher',
+        category: 'writing',
+        role: 'Writing & Editing',
+        summary: 'Side-pane Markdown writing studio with Reader, Editor, Reviewer, and Raw modes plus Fog, Slop, Vale, and SEO lenses for clean technical prose.',
+        repo: 'https://github.com/danicat/speedgrapher',
+        install: 'agy plugin install https://github.com/danicat/speedgrapher',
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#f8fafc"/>
+          <rect x="0" y="0" width="640" height="42" fill="#ffffff"/>
+          <line x1="0" y1="42" x2="640" y2="42" stroke="#e2e8f0"/>
+          <circle cx="24" cy="21" r="6" fill="#0ea5e9"/><text x="42" y="26" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">Speedgrapher — article.md</text>
+          <rect x="380" y="10" width="54" height="22" rx="6" fill="#e0f2fe"/><text x="390" y="25" fill="#0369a1" font-family="sans-serif" font-size="11" font-weight="700">Editor</text>
+          <rect x="442" y="10" width="64" height="22" rx="6" fill="#f1f5f9"/><text x="451" y="25" fill="#475569" font-family="sans-serif" font-size="11">Reviewer</text>
+          <rect x="514" y="10" width="44" height="22" rx="6" fill="#f1f5f9"/><text x="524" y="25" fill="#475569" font-family="sans-serif" font-size="11">Raw</text>
+          <rect x="48" y="64" width="544" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <rect x="76" y="90" width="260" height="16" rx="4" fill="#0f172a"/>
+          <rect x="76" y="124" width="460" height="10" rx="4" fill="#64748b"/>
+          <rect x="76" y="146" width="410" height="10" rx="4" fill="#64748b"/>
+          <rect x="76" y="176" width="220" height="24" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="86" y="192" fill="#92400e" font-family="sans-serif" font-size="11" font-weight="600">Vale: simplify passive phrase</text>
+          <rect x="76" y="216" width="440" height="10" rx="4" fill="#94a3b8"/>
+          <rect x="76" y="238" width="350" height="10" rx="4" fill="#94a3b8"/>
+          <rect x="48" y="298" width="544" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="64" y="308" width="110" height="20" rx="10" fill="#e0f2fe"/><text x="74" y="322" fill="#0369a1" font-family="sans-serif" font-size="11" font-weight="600">Review Notes</text>
+          <rect x="514" y="306" width="64" height="24" rx="6" fill="#0284c7"/><text x="530" y="322" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">Send</text>
+        </svg>`
+      }
+    ];
+
+    const listEl = document.getElementById('pluginList');
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStage = document.getElementById('modalStage');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalCmd = document.getElementById('modalCmd');
+    const modalCopy = document.getElementById('modalCopy');
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+
+    function openPreview(plugin) {
+      modalTitle.textContent = plugin.name;
+      modalStage.innerHTML = plugin.svg;
+      modalDesc.textContent = plugin.summary;
+      modalCmd.textContent = plugin.install;
+      modalCopy.onclick = () => copyText(plugin.install, modalCopy);
+      modal.classList.add('open');
+    }
+
+    PLUGINS.forEach((p) => {
+      const card = document.createElement('article');
+      card.className = 'danicat-card';
+      card.dataset.cat = p.category;
+      card.innerHTML = `
+        <button class="thumb-btn" type="button" aria-label="Preview ${p.name}">
+          ${p.svg}
+          <span class="thumb-label">Preview</span>
+        </button>
+        <div class="card-body">
+          <div class="card-head">
+            <h2>${p.name}</h2>
+            <span class="tag">${p.role}</span>
+          </div>
+          <p class="summary">${p.summary}</p>
+          <div class="install-box">
+            <code>${p.install}</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="actions">
+            <button class="btn-primary preview-trigger" type="button">Open Preview</button>
+            <a class="btn-ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      `;
+      card.querySelector('.thumb-btn').addEventListener('click', () => openPreview(p));
+      card.querySelector('.preview-trigger').addEventListener('click', () => openPreview(p));
+      const copyBtn = card.querySelector('.copy-btn');
+      copyBtn.addEventListener('click', () => copyText(p.install, copyBtn));
+      listEl.appendChild(card);
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.danicat-card').forEach((card) => {
+          card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+        });
+      });
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    });
+  </script>
+</body>
+</html>

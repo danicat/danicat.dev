@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C: Split-Pane Explorer — Cat-Verse Plugins</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-soft: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --success-bg: rgba(6, 95, 70, 0.35);
+      --success-text: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar-wrap { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .nav { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 1.75rem 1.5rem 3.5rem; }
+    .page-head { margin-bottom: 1.5rem; }
+    .page-head h1 { margin: 0 0 0.35rem; font-size: 2rem; letter-spacing: -0.02em; }
+    .page-head p { margin: 0; color: var(--muted); max-width: 68ch; }
+    .workbench {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .rail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .rail-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .rail-item:hover { background: var(--surface-soft); }
+    .rail-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .rail-item strong { font-size: 0.98rem; }
+    .rail-item span { font-size: 0.8rem; color: var(--muted); }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      overflow: hidden;
+    }
+    .stage-preview {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-preview svg { width: 100%; height: 100%; display: block; }
+    .stage-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.15rem; }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .stage-head h2 { margin: 0 0 0.25rem; font-size: 1.55rem; }
+    .stage-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stage-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .summary { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .install-block {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .install-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .install-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    .install-row code { overflow-x: auto; white-space: nowrap; color: var(--text); }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .copy-btn.copied { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
+    .prompts-title { margin: 0 0 0.5rem; font-size: 0.9rem; font-weight: 700; }
+    .prompts-list { display: flex; flex-direction: column; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+    .prompts-list li {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    @media (max-width: 860px) {
+      .workbench { grid-template-columns: 1fr; }
+      .rail { flex-direction: row; overflow-x: auto; }
+      .rail-item { min-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">Cat-Verse Plugins</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="btn-ghost" href="index.html">All Mockups</a>
+        <button class="btn-ghost" id="themeToggle" type="button">Dark Mode</button>
+      </nav>
+    </header>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Explore Cat-Verse Plugins</h1>
+      <p>Select any plugin on the left to inspect its preview, starter prompts, and one-line Antigravity install command.</p>
+    </div>
+
+    <section class="workbench">
+      <aside class="rail" id="rail" aria-label="Plugin selector"></aside>
+      <article class="stage" id="stage" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <script>
+    const PLUGINS = [
+      {
+        id: 'tabby',
+        name: 'Tabby',
+        role: 'Tasks & Agents',
+        summary: 'Personal Kanban board for Antigravity that runs fresh, isolated coding agents on each task card and checks real build and Git gates before asking for your review.',
+        repo: 'https://github.com/danicat/tabby',
+        install: 'agy plugin install https://github.com/danicat/tabby',
+        prompts: [
+          'Open my task board and help me add my project folders',
+          'Turn this rough feature idea into a task card with clear acceptance criteria',
+          'Show me what is running or waiting for my approval on my task board'
+        ],
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#111827"/>
+          <rect width="640" height="40" fill="#1f2937"/>
+          <circle cx="24" cy="20" r="6" fill="#f59e0b"/><text x="42" y="25" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Tabby Kanban</text>
+          <rect x="24" y="58" width="184" height="278" rx="10" fill="#1e293b" stroke="#6366f1"/>
+          <text x="40" y="84" fill="#a5b4fc" font-family="sans-serif" font-size="12" font-weight="700">EXECUTE</text>
+          <rect x="38" y="100" width="156" height="82" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+          <rect x="52" y="118" width="112" height="8" rx="4" fill="#f8fafc"/>
+          <rect x="52" y="136" width="84" height="6" rx="3" fill="#a5b4fc"/>
+          <rect x="228" y="58" width="184" height="278" rx="10" fill="#1e293b" stroke="#10b981"/>
+          <text x="244" y="84" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">QA GATE</text>
+          <rect x="242" y="100" width="156" height="82" rx="8" fill="#064e3b"/>
+          <rect x="256" y="118" width="118" height="8" rx="4" fill="#ecfdf5"/>
+          <text x="256" y="152" fill="#6ee7b7" font-family="monospace" font-size="11">checks pass</text>
+          <rect x="432" y="58" width="184" height="278" rx="10" fill="#1e293b" stroke="#f59e0b"/>
+          <text x="448" y="84" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">APPROVAL</text>
+          <rect x="446" y="100" width="156" height="82" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+          <rect x="460" y="118" width="108" height="8" rx="4" fill="#f8fafc"/>
+        </svg>`
+      },
+      {
+        id: 'paint-studio',
+        name: 'Paint Studio',
+        role: 'Drawing & Art',
+        summary: 'Side-pane multi-layer drawing, PSD editing, and Gemini image refinement studio inside Antigravity.',
+        repo: 'https://github.com/danicat/paint-studio',
+        install: 'agy plugin install https://github.com/danicat/paint-studio',
+        prompts: [
+          'Open a blank canvas so I can sketch',
+          'Open logo.png so we can refine it',
+          'Create a sketch of a cat wearing headphones on a new canvas'
+        ],
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#18181b"/>
+          <rect width="640" height="40" fill="#27272a"/>
+          <circle cx="24" cy="20" r="6" fill="#ec4899"/><text x="42" y="25" fill="#fafafa" font-family="sans-serif" font-size="14" font-weight="700">Paint Studio</text>
+          <rect x="24" y="56" width="424" height="276" rx="10" fill="#fafafa"/>
+          <circle cx="236" cy="196" r="76" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <polygon points="180,145 196,104 222,130" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <polygon points="292,145 276,104 250,130" fill="#fde68a" stroke="#18181b" stroke-width="5"/>
+          <circle cx="210" cy="192" r="7" fill="#18181b"/><circle cx="262" cy="192" r="7" fill="#18181b"/>
+          <rect x="464" y="56" width="152" height="276" rx="10" fill="#27272a"/>
+          <text x="480" y="84" fill="#a1a1aa" font-family="sans-serif" font-size="12" font-weight="700">LAYERS</text>
+          <rect x="478" y="98" width="124" height="34" rx="6" fill="#3f3f46" stroke="#ec4899"/>
+          <rect x="478" y="142" width="124" height="34" rx="6" fill="#3f3f46"/>
+          <rect x="478" y="186" width="124" height="34" rx="6" fill="#3f3f46"/>
+        </svg>`
+      },
+      {
+        id: 'game-studio',
+        name: 'Game Studio',
+        role: '2D Game Dev',
+        summary: '2D game development studio for Go and Ebitengine with live WebAssembly playtesting, rolling 2-minute DVR capture, and Sprite Studio.',
+        repo: 'https://github.com/danicat/game-studio',
+        install: 'agy plugin install https://github.com/danicat/game-studio',
+        prompts: [
+          'Build a playable 2D platformer in Go and launch it so I can playtest it',
+          'Create a character sprite sheet with walk and jump animations for my game',
+          'Playtest my 2D game and record a short video clip of any bugs we find'
+        ],
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#0f172a"/>
+          <rect width="640" height="40" fill="#1e293b"/>
+          <circle cx="24" cy="20" r="6" fill="#10b981"/><text x="42" y="25" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Game Studio</text>
+          <rect x="24" y="56" width="592" height="222" rx="10" fill="#172554" stroke="#3b82f6"/>
+          <rect x="24" y="226" width="592" height="52" fill="#1e3a8a"/>
+          <rect x="130" y="190" width="30" height="36" rx="4" fill="#38bdf8"/>
+          <rect x="290" y="176" width="120" height="16" rx="4" fill="#60a5fa"/>
+          <circle cx="350" cy="154" r="11" fill="#fbbf24"/>
+          <rect x="24" y="294" width="592" height="44" rx="8" fill="#1e293b"/>
+          <rect x="44" y="313" width="460" height="6" rx="3" fill="#334155"/>
+          <rect x="44" y="313" width="300" height="6" rx="3" fill="#10b981"/>
+          <text x="520" y="320" fill="#94a3b8" font-family="monospace" font-size="11">DVR 1:24</text>
+        </svg>`
+      },
+      {
+        id: 'dreams',
+        name: 'Dreams',
+        role: 'Memory & Research',
+        summary: 'Coding-session memory engine that distills transcripts into project architecture guides, cross-project playbooks, and external discovery cards.',
+        repo: 'https://github.com/danicat/dreams',
+        install: 'agy plugin install https://github.com/danicat/dreams',
+        prompts: [
+          'Show what I learned from my recent coding sessions',
+          'Search past sessions for architecture decisions in this repo',
+          'Set up my nightly memory schedule'
+        ],
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#13111c"/>
+          <rect width="640" height="40" fill="#1f1b2e"/>
+          <circle cx="24" cy="20" r="6" fill="#c084fc"/><text x="42" y="25" fill="#faf5ff" font-family="sans-serif" font-size="14" font-weight="700">Dreams</text>
+          <rect x="24" y="60" width="286" height="270" rx="10" fill="#1f1b2e" stroke="#a855f7"/>
+          <text x="42" y="90" fill="#e9d5ff" font-family="sans-serif" font-size="14" font-weight="700">Insights</text>
+          <rect x="42" y="110" width="248" height="54" rx="8" fill="#2e1065"/>
+          <rect x="42" y="178" width="248" height="54" rx="8" fill="#2e1065"/>
+          <rect x="42" y="246" width="248" height="54" rx="8" fill="#2e1065"/>
+          <rect x="330" y="60" width="286" height="270" rx="10" fill="#1f1b2e" stroke="#3b3556"/>
+          <text x="348" y="90" fill="#c4b5fd" font-family="sans-serif" font-size="14" font-weight="700">Project Atlas</text>
+          <circle cx="473" cy="202" r="64" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="473" cy="202" r="22" fill="#a855f7"/>
+          <circle cx="409" cy="202" r="12" fill="#34d399"/><circle cx="537" cy="202" r="12" fill="#38bdf8"/>
+        </svg>`
+      },
+      {
+        id: 'speedgrapher',
+        name: 'Speedgrapher',
+        role: 'Writing & Editing',
+        summary: 'Side-pane Markdown writing studio with Reader, Editor, Reviewer, and Raw modes plus Fog, Slop, Vale, and SEO lenses.',
+        repo: 'https://github.com/danicat/speedgrapher',
+        install: 'agy plugin install https://github.com/danicat/speedgrapher',
+        prompts: [
+          'Open README.md for editing',
+          'Review my draft for clarity and structure and add inline notes',
+          'Check my draft for readability issues and suggest tighter phrasing'
+        ],
+        svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="360" fill="#f8fafc"/>
+          <rect width="640" height="40" fill="#ffffff"/>
+          <circle cx="24" cy="20" r="6" fill="#0ea5e9"/><text x="42" y="25" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">Speedgrapher</text>
+          <rect x="44" y="58" width="552" height="276" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <rect x="74" y="88" width="260" height="16" rx="4" fill="#0f172a"/>
+          <rect x="74" y="124" width="480" height="10" rx="4" fill="#64748b"/>
+          <rect x="74" y="148" width="430" height="10" rx="4" fill="#64748b"/>
+          <rect x="74" y="180" width="240" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="86" y="197" fill="#92400e" font-family="sans-serif" font-size="11" font-weight="600">Plain English: tighten phrasing</text>
+          <rect x="74" y="226" width="450" height="10" rx="4" fill="#94a3b8"/>
+          <rect x="74" y="250" width="380" height="10" rx="4" fill="#94a3b8"/>
+        </svg>`
+      }
+    ];
+
+    const rail = document.getElementById('rail');
+    const stage = document.getElementById('stage');
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+    }
+
+    function renderStage(plugin) {
+      stage.innerHTML = `
+        <div class="stage-preview">${plugin.svg}</div>
+        <div class="stage-body">
+          <div class="stage-head">
+            <div>
+              <h2>${plugin.name}</h2>
+              <span class="stage-role">${plugin.role}</span>
+            </div>
+            <div class="stage-actions">
+              <a class="btn-primary" href="${plugin.repo}" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn-ghost" href="${plugin.repo}#readme" target="_blank" rel="noopener">Read Docs</a>
+            </div>
+          </div>
+          <p class="summary">${plugin.summary}</p>
+          <div class="install-block">
+            <span class="install-label">Install with Antigravity</span>
+            <div class="install-row">
+              <code>${plugin.install}</code>
+              <button class="copy-btn" id="stageCopy" type="button">Copy</button>
+            </div>
+          </div>
+          <div>
+            <p class="prompts-title">Try asking Antigravity</p>
+            <ul class="prompts-list">
+              ${plugin.prompts.map((item) => `<li>“${item}”</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      const btn = document.getElementById('stageCopy');
+      btn.addEventListener('click', () => copyText(plugin.install, btn));
+    }
+
+    function selectPlugin(id) {
+      const target = PLUGINS.find((p) => p.id === id) || PLUGINS[0];
+      document.querySelectorAll('.rail-item').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === target.id);
+      });
+      renderStage(target);
+      history.replaceState(null, '', '#' + target.id);
+    }
+
+    PLUGINS.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rail-item';
+      btn.dataset.id = p.id;
+      btn.innerHTML = `<strong>${p.name}</strong><span>${p.role}</span>`;
+      btn.addEventListener('click', () => selectPlugin(p.id));
+      rail.appendChild(btn);
+    });
+
+    selectPlugin(location.hash.replace('#', '') || PLUGINS[0].id);
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    });
+  </script>
+</body>
+</html>
