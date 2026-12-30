@@ -15,6 +15,10 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-text: #4f46e5;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: #ecfdf5;
       --success-text: #047857;
     }
@@ -25,9 +29,13 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(129, 140, 248, 0.16);
+      --primary: #a5b4fc;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --primary-text: #c7d2fe;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: rgba(6, 95, 70, 0.35);
       --success-text: #6ee7b7;
     }
@@ -130,20 +138,20 @@
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--primary-text);
     }
     .stage-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bg);
       padding: 0.45rem 0.95rem;
       border-radius: 0.5rem;
       font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
     .summary { margin: 0; color: var(--muted); font-size: 0.98rem; }
     .install-block {
       background: var(--surface-soft);
@@ -412,7 +420,9 @@
     function selectPlugin(id) {
       const target = PLUGINS.find((p) => p.id === id) || PLUGINS[0];
       document.querySelectorAll('.rail-item').forEach((el) => {
-        el.classList.toggle('active', el.dataset.id === target.id);
+        const isActive = el.dataset.id === target.id;
+        el.classList.toggle('active', isActive);
+        el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
       renderStage(target);
       history.replaceState(null, '', '#' + target.id);

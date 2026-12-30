@@ -15,6 +15,10 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-text: #4f46e5;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --emerald-bg: #ecfdf5;
       --emerald-text: #047857;
       --amber-bg: #fef3c7;
@@ -28,9 +32,13 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(129, 140, 248, 0.16);
+      --primary: #a5b4fc;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --primary-text: #c7d2fe;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --emerald-bg: rgba(6, 95, 70, 0.35);
       --emerald-text: #6ee7b7;
       --amber-bg: rgba(146, 64, 14, 0.35);
@@ -91,7 +99,7 @@
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--primary-text);
     }
     .badge.rec { background: var(--emerald-bg); color: var(--emerald-text); }
     .badge.alt { background: var(--amber-bg); color: var(--amber-text); }
@@ -164,13 +172,13 @@
       align-items: center;
       padding: 0.65rem 1rem;
       border-radius: 0.5rem;
-      background: var(--primary);
-      color: #fff;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
     }
-    .cta:hover { background: var(--primary-hover); }
+    .cta:hover { background: var(--btn-primary-hover); }
     .section-title { margin: 0 0 1rem; font-size: 1.25rem; }
     table {
       width: 100%;

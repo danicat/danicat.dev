@@ -15,6 +15,10 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-text: #4f46e5;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: #ecfdf5;
       --success-text: #047857;
     }
@@ -25,9 +29,13 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(129, 140, 248, 0.16);
+      --primary: #a5b4fc;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --primary-text: #c7d2fe;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: rgba(6, 95, 70, 0.35);
       --success-text: #6ee7b7;
     }
@@ -88,7 +96,7 @@
       flex-direction: column;
       gap: 0.55rem;
     }
-    .hero-cmd label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-cmd-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .cmd-row {
       display: flex;
       align-items: center;
@@ -124,8 +132,20 @@
       border-right: 0;
       border-top: 0;
       width: 100%;
+      display: block;
     }
     .preview-wrap svg { width: 100%; height: 100%; display: block; }
+    .preview-badge {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+    }
     .card-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
     .card-top h2 { margin: 0; font-size: 1.25rem; }
@@ -135,7 +155,7 @@
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--primary-text);
       white-space: nowrap;
     }
     .summary { margin: 0; color: var(--muted); font-size: 0.94rem; }
@@ -168,9 +188,9 @@
     .copy-btn.copied { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
     .card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bg);
       padding: 0.42rem 0.85rem;
       border-radius: 0.5rem;
       font-size: 0.84rem;
@@ -178,7 +198,40 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .modal-head h3 { margin: 0; font-size: 1.25rem; }
+    .modal-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .modal-stage svg { width: 100%; height: 100%; display: block; }
     .coming-card {
       background: transparent;
       border: 1.5px dashed var(--border);
@@ -219,7 +272,7 @@
         <p>Focused side-pane tools for coding, drawing, 2D game development, memory, and technical writing. Pick a plugin below, copy the install command, and run it directly inside Antigravity.</p>
       </div>
       <div class="hero-cmd">
-        <label>Add the full marketplace</label>
+        <span class="hero-cmd-label">Add the full marketplace</span>
         <div class="cmd-row">
           <code id="mktUrl">https://plugins.danicat.dev/marketplace.json</code>
           <button class="copy-btn" id="copyMkt" type="button">Copy</button>
@@ -229,6 +282,21 @@
 
     <section class="grid" id="grid"></section>
   </main>
+
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Plugin Demo</h3>
+        <button class="btn-ghost" id="closeModal" type="button">Close</button>
+      </div>
+      <div class="modal-stage" id="modalStage"></div>
+      <p class="summary" id="modalDesc"></p>
+      <div class="install-strip">
+        <code id="modalCmd"></code>
+        <button class="copy-btn" id="modalCopy" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const PLUGINS = [
@@ -356,11 +424,30 @@
     }
 
     const grid = document.getElementById('grid');
+    const modal = document.getElementById('demoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStage = document.getElementById('modalStage');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalCmd = document.getElementById('modalCmd');
+    const modalCopy = document.getElementById('modalCopy');
+
+    function openDemo(plugin) {
+      modalTitle.textContent = plugin.name;
+      modalStage.innerHTML = plugin.svg;
+      modalDesc.textContent = plugin.summary;
+      modalCmd.textContent = plugin.install;
+      modalCopy.onclick = () => copyText(plugin.install, modalCopy);
+      modal.classList.add('open');
+    }
+
     PLUGINS.forEach((p) => {
       const card = document.createElement('article');
       card.className = 'card';
       card.innerHTML = `
-        <div class="preview-wrap">${p.svg}</div>
+        <button class="preview-wrap" type="button" aria-label="Open ${p.name} demo">
+          ${p.svg}
+          <span class="preview-badge">Demo</span>
+        </button>
         <div class="card-body">
           <div class="card-top">
             <h2>${p.name}</h2>
@@ -373,14 +460,20 @@
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn-ghost" href="${p.repo}#readme" target="_blank" rel="noopener">Docs</a>
+            <button class="btn-ghost demo-trigger" type="button">Demo</button>
           </div>
         </div>
       `;
+      card.querySelector('.preview-wrap').addEventListener('click', () => openDemo(p));
+      card.querySelector('.demo-trigger').addEventListener('click', () => openDemo(p));
       const btn = card.querySelector('.copy-btn');
       btn.addEventListener('click', () => copyText(p.install, btn));
       grid.appendChild(card);
     });
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
     const more = document.createElement('article');
     more.className = 'coming-card';

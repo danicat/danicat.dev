@@ -16,6 +16,10 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-text: #4f46e5;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: #ecfdf5;
       --success-text: #047857;
     }
@@ -27,9 +31,13 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(129, 140, 248, 0.16);
+      --primary: #a5b4fc;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --primary-text: #c7d2fe;
+      --btn-primary-bg: #4f46e5;
+      --btn-primary-hover: #4338ca;
+      --btn-primary-text: #ffffff;
       --success-bg: rgba(6, 95, 70, 0.35);
       --success-text: #6ee7b7;
     }
@@ -101,9 +109,9 @@
       cursor: pointer;
     }
     .filter-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
     }
     .card-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .danicat-card {
@@ -155,7 +163,7 @@
       padding: 0.16rem 0.55rem;
       border-radius: 0.375rem;
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--primary-text);
     }
     .summary { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .install-box {
@@ -194,9 +202,9 @@
     }
     .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.15rem; }
     .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bg);
       padding: 0.42rem 0.85rem;
       border-radius: 0.5rem;
       font-size: 0.84rem;
@@ -204,7 +212,7 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -269,10 +277,10 @@
     </div>
 
     <div class="filter-bar" role="tablist" aria-label="Plugin categories">
-      <button class="filter-pill active" data-cat="all" type="button">All</button>
-      <button class="filter-pill" data-cat="workflow" type="button">Tasks &amp; Memory</button>
-      <button class="filter-pill" data-cat="creative" type="button">Art &amp; Games</button>
-      <button class="filter-pill" data-cat="writing" type="button">Writing</button>
+      <button class="filter-pill active" role="tab" aria-selected="true" data-cat="all" type="button">All</button>
+      <button class="filter-pill" role="tab" aria-selected="false" data-cat="workflow" type="button">Tasks &amp; Memory</button>
+      <button class="filter-pill" role="tab" aria-selected="false" data-cat="creative" type="button">Art &amp; Games</button>
+      <button class="filter-pill" role="tab" aria-selected="false" data-cat="writing" type="button">Writing</button>
     </div>
 
     <section class="card-list" id="pluginList"></section>
@@ -522,8 +530,12 @@
 
     document.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const cat = btn.dataset.cat;
         document.querySelectorAll('.danicat-card').forEach((card) => {
           card.hidden = cat !== 'all' && card.dataset.cat !== cat;
