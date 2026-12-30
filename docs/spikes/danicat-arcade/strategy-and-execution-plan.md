@@ -50,43 +50,47 @@ Treat Danicat Arcade as a **playable engineering portfolio**, not a casual game 
 ### Target Architecture
 
 ```text
-danicat.dev/arcade/ (Hugo Static Page on GitHub Pages)
-├── data/arcade.json                  # Game catalog metadata (slug, engine, controls, URLs, ROM link)
-├── content/arcade/_index.{en,pt-br,ja}.md
-├── layouts/arcade/list.html          # Catalog & Arcade Shell UI
-└── assets/js/arcade-runner.js        # Click-to-boot loader, virtual touch pad, GA4 events
+danicat.dev/arcade/ (Native Hugo Section & Content Bundles on GitHub Pages)
+├── content/arcade/_index.{en,pt-br,ja}.md           # Localized section landing page
+├── content/arcade/<slug>/                           # Native Hugo leaf bundle per game
+│   ├── index.{en,pt-br,ja}.md                       # Frontmatter: engine, wire size, controls, versioned runner URL, ROM & repo links
+│   └── cover.webp                                   # Static cover art (plus optional muted preview clip)
+├── layouts/arcade/list.html                         # Server-rendered catalog using .danicat-card + Hugo engine taxonomy links
+├── layouts/arcade/single.html                       # Per-game page: specs, controls, companion links, & click-to-boot iframe stage
+└── assets/js/arcade-boot.js                         # Minimal click-to-boot iframe loader + GA4 click events (no SPA or postMessage)
         │
-        ▼ (mounts isolated <iframe sandbox="allow-scripts allow-same-origin">)
-cdn.danicat.dev/arcade/<slug>/        # Cloudflare R2 or GCS + Cloud CDN (Brotli + immutable cache)
-├── runner.html                       # Minimal canvas host + postMessage bridge
-├── wasm_exec.js                      # Exact Go version matched to this game's binary
-├── game.wasm                         # Compiled GOOS=js GOARCH=wasm binary (Brotli-compressed)
-└── game.md (optional)                # Downloadable Mega Drive ROM for Chibiten titles
+        ▼ (user click swaps static cover for <iframe sandbox="allow-scripts allow-same-origin">)
+cdn.danicat.dev/arcade/<slug>/<version>/             # Cloudflare R2 or GCS + Cloud CDN (Brotli + immutable cache on versioned URLs)
+├── runner.html                                      # Same-origin WASM streamer, progress bar, virtual touch pad, & SRAM save UI
+├── wasm_exec.js                                     # Exact Go version matched to this game release
+├── game.<hash>.wasm                                 # Versioned GOOS=js GOARCH=wasm binary (Brotli-compressed, immutable cache)
+└── game-<version>.md (optional)                     # Downloadable Mega Drive ROM for Chibiten titles
 ```
 
 **Why this split works:**
+- **Native Hugo, minimal client JavaScript.** Each game is a standard Hugo leaf bundle with its own canonical URL (`/arcade/<slug>/`), trilingual markdown, OpenGraph metadata, and `VideoGame` JSON-LD. The parent page needs only a tiny click-to-boot script to mount the iframe—no client-side SPA router, JSON catalog loader, or cross-origin `postMessage` bridge.
 - **Keeps `danicat.dev` Git repo tiny.** No 15 MB `.wasm` diffs in Git history.
-- **Solves Go version drift.** Each game ships its own matching `wasm_exec.js` inside its CDN folder, so upgrading Go for Game #4 never breaks Game #1.
+- **Solves Go version drift and cache invalidation.** Every game release publishes to a versioned path (`/<slug>/<version>/`) with a content-hashed `.wasm` filename (`game.<hash>.wasm`) and its matching `wasm_exec.js`. Because URLs are versioned, the CDN can safely serve `.wasm` and `wasm_exec.js` with `Cache-Control: public, max-age=31536000, immutable` without ever stranding users on stale binaries.
+- **Respects browser origin boundaries.** `danicat.dev` and `cdn.danicat.dev` are cross-origin, so anything that touches the running canvas or its `window.localStorage`—streaming progress, virtual touch controls, and SRAM save export/import/clear—lives inside `runner.html` on the `cdn.danicat.dev` origin.
 - **Unlocks Brotli compression.** Cloudflare R2 / GCS + Cloud CDN serve `.wasm` with `Content-Encoding: br` (~65–75% size reduction, turning a 16 MB Go WASM binary into ~4.5 MB over the wire).
-- **Protects `danicat.dev` stability.** A panic or runaway loop inside a game stays trapped in the iframe and can be killed with one "Reset" button.
+- **Protects `danicat.dev` stability.** A panic or runaway loop inside a game stays trapped in the iframe and can be cleared with a single Reset button that reloads the iframe `src`.
 
 ---
 
 ## 3. Functionalities (Scoped by Phase)
 
 ### MVP (Phase 1 — Ship First)
-- **Catalog Grid / Shelf:** Filter by engine (`All`, `Ebitengine`, `Chibiten`) and input type (`Keyboard`, `Mouse`, `Gamepad`).
-- **Click-to-Boot Theater:** Never auto-download `.wasm` on page load. Show crisp cover art, download size badge (e.g., `4.2 MB`), and a **Play** button that satisfies the browser Web Audio gesture requirement and displays a streaming download progress bar (`WebAssembly.instantiateStreaming`).
-- **Player Controls Bar:** Mute/unmute, Fullscreen toggle, Reset/Restart game, Integer-scale / CRT toggle (for Chibiten 320x224 games), and live Keyboard + Gamepad reference strip.
-- **Companion Links:** Direct links to Source Code, Companion Article, and Download `.md` ROM (for Chibiten titles).
-- **Deep Linking:** Direct URLs (`/arcade/#swarm-defense` or `/arcade/swarm-defense/`) for sharing individual games on social media and conference slides.
-- **Flat GA4 Telemetry:** `arcade_game_boot`, `arcade_game_ready`, `arcade_game_play_60s`, `arcade_rom_download`, `arcade_fullscreen`.
+- **Native Hugo Catalog & Per-Game Pages:** Server-rendered catalog at `/arcade/` using `.danicat-card`, with native Hugo taxonomy links for engine filtering (`Ebitengine`, `Chibiten`) and canonical per-game pages (`/arcade/<slug>/`) for sharing on social media and conference slides.
+- **Click-to-Boot Stage:** Never auto-download `.wasm` on page load. Show static cover art, download size badge (e.g., `4.2 MB`), and a **Play** button that mounts the versioned `cdn.danicat.dev` `runner.html` iframe. Inside `runner.html`, the user gesture unlocks Web Audio and streams the binary via `WebAssembly.instantiateStreaming` with a real progress bar.
+- **Player Controls Bar:** Fullscreen toggle and Reset (reloads iframe `src`) on the Hugo page; Mute/unmute and integer-scale / CRT toggle inside `runner.html`; static Keyboard + Gamepad reference strip rendered from bundle frontmatter.
+- **Companion Links:** Direct links to Source Code, Companion Article, and Download `.md` ROM (for Chibiten titles) rendered natively from bundle frontmatter.
+- **Flat GA4 Telemetry:** Parent-page events (`arcade_game_boot`, `arcade_rom_download`, `arcade_fullscreen`) with no cross-origin `postMessage` plumbing required.
 
 ### V1 Polish (Phase 2)
-- **On-Screen Virtual Touch Pad:** Responsive D-pad + `A/B/C/Start` overlay in the runner shell that dispatches synthetic `KeyboardEvent`s to the iframe so Chibiten and keyboard Ebitengine games are playable on phones and tablets.
-- **Trilingual Catalog Copy:** Localised titles, blurbs, and UI chrome in `en`, `pt-br`, and `ja` via `i18n/` and `data/arcade.json`.
-- **Save Management UI:** Export/import/clear `localStorage` SRAM saves per game (with per-game namespaced keys).
-- **Schema.org `VideoGame` JSON-LD:** Extend `layouts/partials/schema.html` so each game is indexed cleanly by search engines and AI crawlers.
+- **Same-Origin Virtual Touch Pad (Inside `runner.html`):** Responsive D-pad + `A/B/C/Start` overlay built directly into `cdn.danicat.dev`'s `runner.html` so synthetic `KeyboardEvent`s dispatch within the same origin as the game canvas, making Chibiten and keyboard Ebitengine games playable on phones and tablets.
+- **Trilingual Content Bundles:** Standard Hugo localized bundles (`index.en.md`, `index.pt-br.md`, `index.ja.md`) plus `i18n/` strings for UI labels.
+- **Same-Origin Save Management UI (Inside `runner.html`):** Export/import/clear `window.localStorage` SRAM saves inside the CDN iframe origin, scoped to each game's unique `SetSRAMPath("<slug>")` key.
+- **Schema.org `VideoGame` JSON-LD:** Extend `layouts/partials/schema.html` so each game bundle page is indexed cleanly by search engines and AI crawlers.
 
 ### Future / Optional (Phase 3 — Only if Traction Justifies It)
 - **Daily / Weekly Scoreboards:** Lightweight Firebase Firestore or Cloud Run endpoint (reusing existing `danicat-dev` Firebase project) with anonymous arcade initials (3-letter `AAA` scores) and basic anti-tamper rate limits.
@@ -100,11 +104,11 @@ cdn.danicat.dev/arcade/<slug>/        # Cloudflare R2 or GCS + Cloud CDN (Brotli
 
 | Challenge | Root Cause | Concrete Mitigation |
 | :--- | :--- | :--- |
-| **Large Go WASM payloads (8–25 MB raw)** | Go runtime + Ebitengine + embedded sprites/audio compile into one `.wasm`. | Build with `-ldflags="-s -w"`, serve via Cloudflare R2 / Cloud CDN with Brotli compression (~3.5–6 MB wire size), stream with `WebAssembly.instantiateStreaming`, and show a real progress bar. |
+| **Large Go WASM payloads (8–25 MB raw) & cache staleness** | Go runtime + Ebitengine + embedded sprites/audio compile into one `.wasm`; unversioned immutable URLs freeze stale builds. | Build with `-ldflags="-s -w"`, publish versioned/hashed URLs (`/<slug>/<version>/game.<hash>.wasm`) before setting `Cache-Control: public, max-age=31536000, immutable` + Brotli compression (~3.5–6 MB wire size), stream with `WebAssembly.instantiateStreaming`, and show a progress bar. |
 | **GitHub Pages limits** | 1 GB site cap, 100 MB file cap, no custom Brotli or COOP/COEP headers. | Host `.wasm` bundles on `cdn.danicat.dev` (R2 or GCS), never inside the `danicat.dev` Git repo. |
-| **Web Audio autoplay blocking** | Browsers mute `AudioContext` created before a user click (affects `chibiten/internal/host/ebiten/host.go`). | Gate WASM boot behind an explicit **Play** click inside the user gesture handler; resume audio on canvas focus. |
-| **Chibiten SRAM key collisions** | `sram_persist_wasm.go` defaults to `chibiten:sram:default` on shared origins. | Enforce unique `SetSRAMPath("<slug>")` per Chibiten game (or host each game's runner on a unique subpath with prefixed storage wrapper). |
-| **Mobile & touch unplayability** | Chibiten host polls only keyboard and standard gamepad; many Ebitengine games assume mouse hover or arrow keys. | Tag games with `mobile_ready: true|false`; provide a wrapper virtual D-pad for Chibiten games and a "Play on Desktop / Watch Clip" fallback for mouse-heavy games. |
+| **Web Audio autoplay blocking** | Browsers mute `AudioContext` created before a user click (affects `chibiten/internal/host/ebiten/host.go`). | Gate iframe boot behind an explicit **Play** click; ensure the audio context resumes on the first gesture inside `runner.html`. |
+| **Chibiten SRAM key collisions** | `window.localStorage` is scoped by origin (`https://cdn.danicat.dev`), not URL subpath, and `sram_persist_wasm.go` defaults to `chibiten:sram:default`. | Enforce a unique `SetSRAMPath("<slug>")` in every Chibiten game (writing `chibiten:sram:<slug>`) and a unique per-game key prefix (`danicat:save:<slug>`) in Ebitengine games. Do not rely on URL subpaths for storage isolation. |
+| **Mobile & touch unplayability (cross-origin constraint)** | Chibiten host polls only keyboard and standard gamepad; `danicat.dev` cannot inject synthetic key events or read `localStorage` across origins into `cdn.danicat.dev`. | Tag games with `mobile_ready: true|false`; host the virtual D-pad and save-management UI inside `cdn.danicat.dev`'s `runner.html` (same origin as the canvas), and show a "Play on Desktop / Watch Clip" fallback for mouse-heavy games. |
 | **Keyboard scroll hijacking & `F12` clash** | Arrow keys and Space scroll the parent page; `F12` opens DevTools instead of Chibiten debug HUD. | Call `event.preventDefault()` on Arrow/Space keys when the game iframe is focused; document `F7` (not `F12`) for debug HUD in browser builds. |
 | **Sega CD bundle size** | `segacd.ConfigureManifestFS(embed.FS)` embeds disc files + CD-DA audio inside `.wasm`. | Keep browser Sega CD demos to compressed OGG/Vorbis tracks or FM/PSG `.csb` banks; avoid uncompressed WAV tracks inside `.wasm`. |
 
@@ -124,7 +128,7 @@ cdn.danicat.dev/arcade/<slug>/        # Cloudflare R2 or GCS + Cloud CDN (Brotli
 
 | Phase | Duration | Concrete Deliverables | Exit Criteria |
 | :--- | :--- | :--- | :--- |
-| **Phase 0: Infrastructure & Runner** | Week 1 (6–8h) | Set up `cdn.danicat.dev` bucket (Cloudflare R2 or GCS) with Brotli + CORS; build reusable `runner.html` + `arcade-runner.js` + `Makefile` WASM build recipe; fix Chibiten unique SRAM key convention. | One test Chibiten binary (`cdbios.wasm`) boots in <3s on broadband with working audio and isolated `localStorage`. |
-| **Phase 1: MVP Launch** | Weeks 2–3 (15–20h) | Compile & QA 3 original-IP games (`swarm-defense`, `dungeon-manager`, and 1 Chibiten showcase); build `/arcade/` Hugo layout + `data/arcade.json` + GA4 events; update `scripts/smoke_test.py` and site navigation. | All 3 games boot cleanly on Chrome, Firefox, and Safari desktop; `hugo --minify` and `smoke_test.py` pass; zero `.wasm` files committed to Git. |
-| **Phase 2: Mobile, i18n & Content Flywheel** | Weeks 4–5 (8–12h) | Add virtual touch gamepad for Chibiten titles; translate catalog to `pt-br` and `ja`; add `VideoGame` JSON-LD; publish launch blog post & short gameplay clips tied to *G4Go Part 7*. | Mobile visitors can play at least 1 Chibiten game or watch instant preview clips; all 3 site locales pass `smoke_test.py`. |
-| **Phase 3: Evaluate & Iterate** | Day 90 (2h review) | Review GA4 `arcade_*` funnel (visits -> boots -> 60s play -> ROM/repo clicks). Decide whether to add more games, article embed shortcodes, or lightweight scoreboards. | Data-backed go/no-go decision on further investment. |
+| **Phase 0: Infrastructure & Runner** | Week 1 (6–8h) | Set up `cdn.danicat.dev` bucket (Cloudflare R2 or GCS) with Brotli + versioned/hashed paths + immutable cache headers; build same-origin `runner.html` + minimal `arcade-boot.js` + `Makefile` WASM build recipe; enforce `SetSRAMPath("<slug>")` in Chibiten builds. | One test Chibiten binary (`cdbios.<hash>.wasm`) boots in <3s on broadband with working audio and isolated `chibiten:sram:<slug>` storage. |
+| **Phase 1: MVP Launch** | Weeks 2–3 (15–20h) | Compile & QA 3 original-IP games (`swarm-defense`, `dungeon-manager`, and 1 Chibiten showcase); create native Hugo bundles (`content/arcade/<slug>/`), `layouts/arcade/{list,single}.html`, and flat GA4 events; update `scripts/smoke_test.py` and site navigation. | All 3 games boot cleanly on Chrome, Firefox, and Safari desktop; `hugo --minify` and `smoke_test.py` pass; zero `.wasm` files committed to Git. |
+| **Phase 2: Mobile, i18n & Content Flywheel** | Weeks 4–5 (8–12h) | Add same-origin virtual touch gamepad and SRAM save UI inside `cdn.danicat.dev`'s `runner.html`; localize game bundles to `pt-br` and `ja`; add `VideoGame` JSON-LD; publish launch blog post & short gameplay clips tied to *G4Go Part 7*. | Mobile visitors can play at least 1 Chibiten game or watch instant preview clips; all 3 site locales pass `smoke_test.py`. |
+| **Phase 3: Evaluate & Iterate** | Day 90 (2h review) | Review GA4 `arcade_*` funnel (visits -> boots -> ROM/repo clicks). Decide whether to add more games, article embed shortcodes, or lightweight scoreboards. | Data-backed go/no-go decision on further investment. |

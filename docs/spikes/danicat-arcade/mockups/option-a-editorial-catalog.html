@@ -14,7 +14,11 @@
       --muted: #475569;
       --primary: #4f46e5;
       --primary-hover: #4338ca;
+      --primary-btn-bg: #4f46e5;
+      --primary-btn-hover: #4338ca;
+      --primary-btn-text: #ffffff;
       --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-badge-text: #4338ca;
       --emerald-bg: #ecfdf5;
       --emerald-text: #047857;
       --amber-bg: #fef3c7;
@@ -22,18 +26,22 @@
     }
     html.dark {
       --bg: #0f172a;
-      --surface: rgba(30, 41, 59, 0.65);
+      --surface: rgba(30, 41, 59, 0.85);
       --surface-muted: #1e293b;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #6366f1;
-      --primary-soft: rgba(129, 140, 248, 0.16);
-      --emerald-bg: rgba(6, 95, 70, 0.35);
+      --primary: #a5b4fc;
+      --primary-hover: #c7d2fe;
+      --primary-btn-bg: #4f46e5;
+      --primary-btn-hover: #4338ca;
+      --primary-btn-text: #ffffff;
+      --primary-soft: rgba(99, 102, 241, 0.24);
+      --primary-badge-text: #c7d2fe;
+      --emerald-bg: rgba(6, 95, 70, 0.45);
       --emerald-text: #6ee7b7;
-      --amber-bg: rgba(146, 64, 14, 0.35);
-      --amber-text: #fcd34d;
+      --amber-bg: rgba(146, 64, 14, 0.45);
+      --amber-text: #fde68a;
     }
     * { box-sizing: border-box; }
     body {
@@ -68,7 +76,7 @@
       padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .filter-pill.active {
-      background: var(--primary); border-color: var(--primary); color: #fff;
+      background: var(--primary-btn-bg); border-color: var(--primary-btn-bg); color: var(--primary-btn-text);
     }
     .card-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .danicat-card {
@@ -89,7 +97,7 @@
     }
     .thumb:hover .play-overlay { background: rgba(15, 23, 42, 0.18); }
     .play-circle {
-      width: 48px; height: 48px; border-radius: 999px; background: var(--primary); color: #fff;
+      width: 48px; height: 48px; border-radius: 999px; background: var(--primary-btn-bg); color: var(--primary-btn-text);
       display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     }
     .card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.55rem; }
@@ -98,17 +106,17 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.74rem; padding: 0.18rem 0.55rem; border-radius: 0.375rem; font-weight: 600;
     }
-    .tag.ebiten { background: var(--primary-soft); color: var(--primary); }
+    .tag.ebiten { background: var(--primary-soft); color: var(--primary-badge-text); }
     .tag.chibiten { background: var(--emerald-bg); color: var(--emerald-text); }
     .tag.size { background: var(--surface-muted); border: 1px solid var(--border); color: var(--muted); }
     .card-body h2 { margin: 0; font-size: 1.3rem; }
     .card-body p { margin: 0; color: var(--muted); font-size: 0.94rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
     .btn-primary {
-      background: var(--primary); color: #fff; border: 1px solid var(--primary);
+      background: var(--primary-btn-bg); color: var(--primary-btn-text); border: 1px solid var(--primary-btn-bg);
       padding: 0.45rem 0.95rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--primary-btn-hover); border-color: var(--primary-btn-hover); }
     .btn-action {
       background: var(--surface-muted); color: var(--text); border: 1px solid var(--border);
       padding: 0.45rem 0.8rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.82rem;
@@ -399,9 +407,17 @@
       });
     });
 
-    document.getElementById('closeBtn').addEventListener('click', () => {
+    function closeModal() {
       modalBackdrop.classList.remove('open');
-      if (animId) cancelAnimationFrame(animId);
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    document.getElementById('closeBtn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
     });
     document.getElementById('resetBtn').addEventListener('click', () => {
       if (activeGame) bootGame(activeGame.slug);
@@ -413,6 +429,10 @@
       document.documentElement.classList.toggle('dark');
     });
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+        closeModal();
+        return;
+      }
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && modalBackdrop.classList.contains('open')) {
         e.preventDefault();
       }
